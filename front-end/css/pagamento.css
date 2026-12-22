@@ -56,6 +56,32 @@ textarea {
     font-size: 14px;
 }
 
+.acoes-cabecalho-pagamento {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.link-termos {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 1px solid var(--verde);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--verde-escuro);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color .2s, color .2s;
+}
+
+.link-termos:hover {
+    background: var(--verde);
+    color: #fff;
+}
+
 .voltar {
     display: inline-flex;
     align-items: center;

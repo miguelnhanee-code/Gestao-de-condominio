@@ -116,7 +116,9 @@ function escaparPagamentoRenda($valor)
             <div>
                 <h1 class="titulo-pagina">EFECTUAR PAGAMENTO</h1>
             </div>
-            <a href="pagamentoRenda.php?cancelar=1">Voltar</a>
+            <div class="acoes-cabecalho-pagamento">
+                <a href="pagamentoRenda.php?cancelar=1">Voltar</a>
+            </div>
         </header>
 
         <div class="pagamento-grelha">
@@ -128,7 +130,7 @@ function escaparPagamentoRenda($valor)
                 <div class="resumo-detalhes">
                     <div class="resumo-linha">
                         <p class="resumo-rotulo">Residência</p>
-                        <p class="resumo-valor"><?= escaparPagamentoRenda($residencia->getTipologia()) ?> · Residência #<?= escaparPagamentoRenda($idResidencia) ?></p>
+                        <p class="resumo-valor"><?= escaparPagamentoRenda($residencia->getTipologia()) ?> · Residência <?= escaparPagamentoRenda($idResidencia) ?></p>
                         <br>
                     </div>
                     <div class="resumo-linha">
@@ -178,8 +180,18 @@ function escaparPagamentoRenda($valor)
                         <a class="botao" href="pagamentoRenda.php?cancelar=1">Cancelar</a>
                     </div>
                 </form>
+
             </section>
         </div>
+        <section>
+            <a class="link-termos" href="termosAcordos.php" >Ler termos e acordos</a>
+
+            <label class="termos-declaracao" for="confirmar-termos">
+                <input id="confirmar-termos" type="checkbox" required>
+                <span>Declaro que li e compreendi o conteúdo deste documento e concordo com os termos e condições apresentados.</span>
+            </label>
+        </section>
+
     </main>
 </body>
 

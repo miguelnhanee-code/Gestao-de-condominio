@@ -71,7 +71,7 @@ $arrendamentos = listarArrendamento();
           <tr>
             <th>ID</th>
             <th>ID utilizador</th>
-            <th>ID da residência</th>
+            <th>Nome da residência</th>
             <th>Data do arrendamento</th>
             <th>Estado</th>
             <th>Ações</th>
@@ -87,7 +87,7 @@ $arrendamentos = listarArrendamento();
               <tr>
                 <td><?= $arrendamento->getIdArrendamento() ?></td>
                 <td><?= $arrendamento->getIdUtilizador() ?></td>
-                <td><?= $arrendamento->getIdResidencia() ?></td>
+                <td>Residencia<?= $arrendamento->getIdResidencia() ?></td>
                 <td><?= date('d/m/Y', strtotime($arrendamento->getData_arrendamento())) ?></td>
                 <td><?= $arrendamento->getEstado() ?></td>
                 <td>
