@@ -1,0 +1,114 @@
+/* Início do residente: gráfico + avisos */
+.painel-inferior {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+    align-items: center;
+    margin-bottom: 48px;
+}
+
+.grafico {
+    border: 1px solid #111;
+    border-radius: 16px;
+    padding: 32px 40px 16px;
+}
+
+.grafico h2 {
+    font: 700 17.6px var(--fonte-texto);
+    text-transform: uppercase;
+}
+
+.grafico__area {
+    display: grid;
+    grid-template-columns: 41.6px 1fr;
+    margin-top: 19.2px;
+    font-size: 9.6px;
+}
+
+.grafico__eixo {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    height: 176px;
+    text-align: right;
+    padding-right: 9.6px;
+    margin-bottom: 20.8px;
+}
+
+.grafico__barras {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 176px;
+    border-bottom: 1px solid #ddd;
+    background: repeating-linear-gradient(to top, #eee 0 1px, transparent 1px 44px);
+    position: relative;
+    margin-bottom: 20.8px;
+}
+
+.grafico__mes {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 100%;
+    position: relative;
+}
+
+.grafico__mes span {
+    width: 67.2px;
+    border-radius: 8px 8px 0 0;
+    height: var(--h);
+    background: var(--verde);
+}
+
+.grafico__mes span+span {
+    background: var(--verde-claro);
+}
+
+.grafico__mes small {
+    position: absolute;
+    bottom: -20.8px;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+
+.avisos {
+    border: 1px solid #111;
+    background: #fff;
+}
+
+.avisos h2 {
+    background: var(--verde);
+    color: #fff;
+    font: 700 17.6px var(--fonte-texto);
+    padding: 20.8px 48px;
+    text-transform: uppercase;
+}
+
+.avisos__linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12.8px 48px 16px 38.4px;
+    border-top: 1px solid #111;
+    font: 700 17.6px var(--fonte-texto);
+    text-transform: uppercase;
+}
+
+.avisos__linha:first-of-type {
+    border-top: 0;
+}
+
+.avisos__linha small {
+    font-weight: 400;
+    font-size: 8.8px;
+    margin-left: auto;
+    margin-right: 32px;
+}
+
+.avisos__linha strong {
+    font-size: 38.4px;
+    font-weight: 800;
+}
+

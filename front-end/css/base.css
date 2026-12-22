@@ -1,0 +1,152 @@
+/* ==========================================================================
+   KAYA HINA – Estilos partilhados (variáveis, base e navbar)
+   ========================================================================== */
+
+/* ---------- Variáveis ---------- */
+:root {
+  --color-green: #6a8e22;
+  --color-ink: #111111;
+  --color-navbar-border: #1b3a4d;
+  --color-white: #ffffff;
+
+  --font-main: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-script: "Mrs Saint Delafield", "Brush Script MT", cursive;
+
+  --navbar-top: 48px;
+  --navbar-height: 75px;
+  --anchor-offset: 130px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--color-ink);
+  background: var(--color-white);
+  line-height: 1.4;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.subtitulo-pagina {
+  margin-bottom: 4px;
+  color: #777;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Evita que as âncoras fiquem escondidas atrás da navbar fixa */
+.about,
+.rent,
+.footer {
+  scroll-margin-top: var(--anchor-offset);
+}
+
+/* ==========================================================================
+   NAVBAR (fixa)
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  top: var(--navbar-top);
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.navbar__inner {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  width: 80%;
+  max-width: 1080px;
+  height: var(--navbar-height);
+  padding: 0 clamp(20px, 3.9vw, 53px) 0 clamp(20px, 5.4vw, 73px);
+  border: 1px solid var(--color-navbar-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.navbar__logo img {
+  width: clamp(44px, 5vw, 68px);
+  height: auto;
+}
+
+.navbar__links {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  margin-left: clamp(16px, 5.8vw, 78px);
+}
+
+.navbar__links a {
+  font-size: clamp(11px, 1.5vw, 20px);
+  font-weight: 300;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.navbar__links a:hover {
+  opacity: 0.6;
+}
+
+
+/* ----- Navbar: responsividade ----- */
+
+
+
+
+

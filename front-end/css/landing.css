@@ -1,0 +1,32 @@
+/* Landing page */
+.heroi { position: relative; min-height: 496px; padding-top: 30.4px; background: url("../assets/img/hero.jpg") center top / cover no-repeat; }
+.heroi__navegacao { display: flex; align-items: center; justify-content: space-between; border: 1px solid #333; border-radius: 999px; padding: 5.6px 40px 5.6px 24px; gap: 16px; flex-wrap: wrap; }
+.heroi__navegacao img { height: 38.4px; width: auto; }
+.heroi__navegacao ul { display: flex; flex: 1; justify-content: space-around; gap: 16px; flex-wrap: wrap; }
+.heroi__navegacao a { font: 400 15.2px var(--fonte-texto); text-transform: uppercase; letter-spacing: .3px; }
+.heroi .contentor { position: relative; min-height: 448px; }
+.heroi__marca { position: absolute; left: 0; bottom: 35.2px; width: min(384px, 62%); }
+
+.sobre { padding-block: 64px 96px; }
+.sobre__grelha { display: grid; grid-template-columns: 1fr 1fr; }
+.sobre__texto h2 { font: 400 40px var(--fonte-titulo); letter-spacing: 2px; margin: 0 0 19.2px 16px; }
+.sobre__texto p { font-size: 12px; text-transform: uppercase; line-height: 1.55; }
+.sobre__linha { width: 55%; border: 0; border-top: 3px solid #444; margin-top: 22.4px; }
+
+.filtro { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid #333; border-radius: 999px; padding: 6.4px 48px 6.4px 40px; max-width: 672px; margin-inline: auto; flex-wrap: wrap; }
+.filtro__titulo { display: flex; align-items: center; gap: 12.8px; font-size: 9.6px; text-transform: uppercase; }
+.filtro__titulo img { height: 32px; width: auto; }
+.filtro a { font-size: 14.4px; text-transform: uppercase; }
+
+.casas { display: flex; gap: 54.4px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 41.6px 0 16px; margin-left: -64px; scrollbar-width: none; }
+.casas::-webkit-scrollbar { display: none; }
+.casa-cartao { flex: 0 0 280px; scroll-snap-align: start; }
+.casa-cartao__foto { aspect-ratio: 213 / 240; object-fit: cover; width: 100%; border-radius: 22px; }
+.casa-cartao__topo { display: flex; justify-content: space-between; align-items: center; margin-top: 9.6px; }
+.casa-cartao__nome { font: 400 19.2px var(--fonte-texto); }
+.casa-cartao__preco { font: 700 15.2px var(--fonte-texto); }
+.casa-cartao__base { display: flex; justify-content: space-between; align-items: center; margin-top: 4.8px; }
+.casa-cartao__info { display: flex; gap: 14.4px; font: 700 16px var(--fonte-texto); }
+.casa-cartao__info span { display: flex; align-items: center; gap: 4.8px; }
+.casa-cartao__info i { color: var(--verde); font-size: 28.8px; }
+
