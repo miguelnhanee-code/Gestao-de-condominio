@@ -1,112 +1,55 @@
+
 <?php
 
+include_once(__DIR__ . "/../api/bd.php");
 include_once(__DIR__ . "/../Model/solicitarManutencaoModel.php");
-
-$conexao = mysqli_connect("localhost", "root", "", "gestaocondominio");
-
-// Devolve NULL (sem aspas) quando o valor está vazio, senão 'valor'
-if (!function_exists('valorOuNull')) {
-    function valorOuNull($valor)
-    {
-        if ($valor === null || $valor === '' || $valor === 0 || $valor === '0') {
-            return "NULL";
-        }
-        return "'" . $valor . "'";
-    }
-}
 
 function listarPedidoManutencao()
 {
-    global $conexao;
-    $pedidos = array();
-    $sql = "select * from pedido_manutencao";
-    $result = mysqli_query($conexao, $sql);
-
-    if ($result) {
-        while ($rs = mysqli_fetch_assoc($result)) {
-            $pedido = new PedidoManutencao(
-                $rs['idPedidoManutencao'],
-                $rs['idUtilizador'],
-                $rs['idResidencia'],
-                $rs['descricao'],
-                $rs['data_pedido'],
-                $rs['estado'],
-                $rs['idTecnico']
-            );
-            array_push($pedidos, $pedido);
-        }
-    }
-
+    $pedidos = PedidoManutencao::getAll();
     return $pedidos;
 }
 
 function criacaoPedidoManutencao($pedido)
 {
-    global $conexao;
-    $idTecnico = valorOuNull($pedido->getIdTecnico());
+    $resultado = $pedido->save();
 
-    $sql = "insert into pedido_manutencao
-        (idUtilizador, idResidencia, descricao, data_pedido, estado, idTecnico)
-        values ('{$pedido->getIdUtilizador()}',
-        '{$pedido->getIdResidencia()}',
-        '{$pedido->getDescricao()}',
-        '{$pedido->getData_pedido()}',
-        '{$pedido->getEstado()}',
-        $idTecnico)";
-    $result = mysqli_query($conexao, $sql);
-
-    if ($result) {
+    if ($resultado) {
         echo "Pedido de manutenção inserido";
     } else {
-        echo "Ocorreu um erro ao gravar os dados: " . mysqli_error($conexao);
+        echo "Ocorreu um erro ao gravar os dados";
     }
+
+    return $resultado;
 }
 
 function remocaoPedidoManutencao($idPedidoManutencao)
 {
-    global $conexao;
-    $sql = "delete from pedido_manutencao where idPedidoManutencao=" . $idPedidoManutencao;
-    mysqli_query($conexao, $sql);
+    $pedido = PedidoManutencao::getPedidoManutencao($idPedidoManutencao);
+
+    if ($pedido != null) {
+        $resultado = $pedido->deleta();
+        return $resultado;
+    }
+
+    return false;
 }
 
 function edicaoPedidoManutencao($pedido)
 {
-    global $conexao;
-    $idTecnico = valorOuNull($pedido->getIdTecnico());
+    $resultado = $pedido->update();
 
-    $sql = "update pedido_manutencao set
-        idUtilizador='{$pedido->getIdUtilizador()}',
-        idResidencia='{$pedido->getIdResidencia()}',
-        descricao='{$pedido->getDescricao()}',
-        data_pedido='{$pedido->getData_pedido()}',
-        estado='{$pedido->getEstado()}',
-        idTecnico=$idTecnico
-        where idPedidoManutencao={$pedido->getIdPedidoManutencao()}";
-    $result = mysqli_query($conexao, $sql);
-
-    if (!$result) {
-        echo "Ocorreu um erro ao atualizar os dados: " . mysqli_error($conexao);
+    if ($resultado) {
+        echo "Pedido de manutenção actualizado";
+    } else {
+        echo "Ocorreu um erro ao actualizar os dados";
     }
+
+    return $resultado;
 }
 
-function encontraPedidoManutencao($id)
+function encontraPedidoManutencao($idPedidoManutencao)
 {
-    global $conexao;
-    $sql = "select * from pedido_manutencao where idPedidoManutencao=" . $id;
-    $result = mysqli_query($conexao, $sql);
-
-    if ($result && mysqli_num_rows($result) > 0) {
-        $rs = mysqli_fetch_assoc($result);
-        return new PedidoManutencao(
-            $rs['idPedidoManutencao'],
-            $rs['idUtilizador'],
-            $rs['idResidencia'],
-            $rs['descricao'],
-            $rs['data_pedido'],
-            $rs['estado'],
-            $rs['idTecnico']
-        );
-    }
-
-    return null;
+    $pedido = PedidoManutencao::getPedidoManutencao($idPedidoManutencao);
+    return $pedido;
 }

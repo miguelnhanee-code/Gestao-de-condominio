@@ -1,141 +1,97 @@
+
 <?php
 
-include_once(__DIR__ . "/../model/residenciaModel.php");
-// include_once(__DIR__ . "/controllerLog.php");
+include_once(__DIR__ . "/../api/bd.php");
+include_once(__DIR__ . "/../Model/residenciaModel.php");
 
-$conexao = mysqli_connect("localhost", "root", "", "gestaocondominio");
+$idResidenciaCriada = 0;
+
 function listarResidencia()
 {
-    global $conexao;
-    $residencias = array();
-    $sql = "select * from residencia";
-    $result = mysqli_query($conexao, $sql);
-
-    if ($result) {
-        while ($rs = mysqli_fetch_assoc($result)) {
-            $residencia = new Residencia(
-                $rs['idResidencia'],
-                $rs['tipologia'],
-                $rs['descricao'],
-                $rs['valor_mensal'],
-                $rs['contador_agua'],
-                $rs['foto'],
-                $rs['estado']
-            );
-            array_push($residencias, $residencia);
-        }
-    }
+    $residencias = Residencia::getAll();
     return $residencias;
 }
 
 function criacaoResidencia($residencia)
 {
-    global $conexao;
-    $sql = "select * from residencia where tipologia='{$residencia->getTipologia()}'";
-    $result = mysqli_query($conexao, $sql);
-    if ($result && mysqli_num_rows($result) > 0) {
-        echo "A residência já existe";
+    global $idResidenciaCriada;
+
+    $idResidenciaCriada = $residencia->save();
+
+    if ($idResidenciaCriada) {
+        echo "Residência inserida";
     } else {
-        $sql = "insert into residencia (tipologia, descricao, valor_mensal, contador_agua, foto, estado) values ('{$residencia->getTipologia()}', '{$residencia->getDescricao()}', '{$residencia->getValorMensal()}', '{$residencia->getContadorAgua()}', '{$residencia->getFoto()}', '{$residencia->getEstado()}')";
-        $result = mysqli_query($conexao, $sql);
-        if ($result) {
-            echo "Residência inserida";
-            // registarAccao("Cadastrou residencia");
-        } else {
-            echo "Ocorreu um erro ao gravar os dados: " . mysqli_error($conexao);
-        }
+        echo "Ocorreu um erro ao gravar os dados";
     }
+
+    return $idResidenciaCriada;
 }
 
 function remocaoResidencia($idResidencia)
 {
-    global $conexao;
-    $sql = "delete from residencia where idResidencia=" . $idResidencia;
-    $result = mysqli_query($conexao, $sql);
-    if ($result) {
-        // registarAccao("Removeu residencia");
+    $residencia = Residencia::getResidencia($idResidencia);
+
+    if ($residencia != null) {
+        $resultado = $residencia->deleta();
+        return $resultado;
     }
+
+    return false;
 }
 
 function edicaoResidencia($residencia)
 {
-    global $conexao;
-    $sql = "update residencia set tipologia='{$residencia->getTipologia()}', descricao='{$residencia->getDescricao()}', valor_mensal='{$residencia->getValorMensal()}', contador_agua='{$residencia->getContadorAgua()}', foto='{$residencia->getFoto()}', estado='{$residencia->getEstado()}' where idResidencia={$residencia->getIdResidencia()}";
-    $result = mysqli_query($conexao, $sql);
-    if ($result) {
-        // registarAccao("Editou residencia");
+    $resultado = $residencia->update();
+
+    if ($resultado) {
+        echo "Residência actualizada";
     } else {
-        echo "Ocorreu um erro ao atualizar os dados: " . mysqli_error($conexao);
+        echo "Ocorreu um erro ao actualizar os dados";
     }
+
+    return $resultado;
 }
 
-function encontraResidencia($id)
+function encontraResidencia($idResidencia)
 {
-    global $conexao;
-    $sql = "select * from residencia where idResidencia=" . $id;
-    $result = mysqli_query($conexao, $sql);
-
-    if ($result && mysqli_num_rows($result) > 0) {
-        $rs = mysqli_fetch_assoc($result);
-        return new Residencia(
-            $rs['idResidencia'],
-            $rs['tipologia'],
-            $rs['descricao'],
-            $rs['valor_mensal'],
-            $rs['contador_agua'],
-            $rs['foto'],
-            $rs['estado']
-        );
-    }
-
-    return null;
+    $residencia = Residencia::getResidencia($idResidencia);
+    return $residencia;
 }
 
 function listarImagensResidencia($idResidencia)
 {
-    global $conexao;
-    $imagens = array();
-    $idResidencia = (int) $idResidencia;
-    $sql = "select caminhoImagem from imagem_residencia
-        where idResidencia={$idResidencia}
-        order by ordem";
-    $result = mysqli_query($conexao, $sql);
-
-    if ($result) {
-        while ($rs = mysqli_fetch_assoc($result)) {
-            array_push($imagens, $rs['caminhoImagem']);
-        }
-    }
-
+    $imagens = Residencia::getImagens((int) $idResidencia);
     return $imagens;
 }
-
 
 function guardarImagem($campo)
 {
     if (!isset($_FILES[$campo]) || $_FILES[$campo]['error'] !== UPLOAD_ERR_OK) {
         return "";
     }
+
     $pasta = __DIR__ . "/../../front-end/uploads/residencias/";
+
     if (!is_dir($pasta)) {
         mkdir($pasta, 0777, true);
     }
+
     $extensao = pathinfo($_FILES[$campo]['name'], PATHINFO_EXTENSION);
     $nome = uniqid() . "." . $extensao;
+
     move_uploaded_file($_FILES[$campo]['tmp_name'], $pasta . $nome);
+
     return "uploads/residencias/" . $nome;
 }
 
 function ultimoIdResidencia()
 {
-    global $conexao;
-    return mysqli_insert_id($conexao);
+    global $idResidenciaCriada;
+    return $idResidenciaCriada;
 }
 
 function criacaoImagemResidencia($idResidencia, $caminho, $ordem)
 {
-    global $conexao;
-    $sql = "insert into imagem_residencia (idResidencia, caminhoImagem, ordem)
-        values ('{$idResidencia}', '{$caminho}', '{$ordem}')";
-    mysqli_query($conexao, $sql);
+    $resultado = Residencia::guardarImagemResidencia($idResidencia, $caminho, $ordem);
+    return $resultado;
 }

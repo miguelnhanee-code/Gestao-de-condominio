@@ -1,3 +1,4 @@
+
 <?php
 
 class PedidoManutencao
@@ -9,6 +10,8 @@ class PedidoManutencao
     private $data_pedido;
     private $estado;
     private $idTecnico;
+
+    private MySQL $banco;
 
     public function __construct($idPedidoManutencao, $idUtilizador, $idResidencia, $descricao, $data_pedido, $estado, $idTecnico)
     {
@@ -29,7 +32,6 @@ class PedidoManutencao
     public function setIdPedidoManutencao($idPedidoManutencao)
     {
         $this->idPedidoManutencao = $idPedidoManutencao;
-        return $this;
     }
 
     public function getIdUtilizador()
@@ -40,7 +42,6 @@ class PedidoManutencao
     public function setIdUtilizador($idUtilizador)
     {
         $this->idUtilizador = $idUtilizador;
-        return $this;
     }
 
     public function getIdResidencia()
@@ -51,7 +52,6 @@ class PedidoManutencao
     public function setIdResidencia($idResidencia)
     {
         $this->idResidencia = $idResidencia;
-        return $this;
     }
 
     public function getDescricao()
@@ -62,7 +62,6 @@ class PedidoManutencao
     public function setDescricao($descricao)
     {
         $this->descricao = $descricao;
-        return $this;
     }
 
     public function getData_pedido()
@@ -73,7 +72,6 @@ class PedidoManutencao
     public function setData_pedido($data_pedido)
     {
         $this->data_pedido = $data_pedido;
-        return $this;
     }
 
     public function getEstado()
@@ -84,7 +82,6 @@ class PedidoManutencao
     public function setEstado($estado)
     {
         $this->estado = $estado;
-        return $this;
     }
 
     public function getIdTecnico()
@@ -95,6 +92,131 @@ class PedidoManutencao
     public function setIdTecnico($idTecnico)
     {
         $this->idTecnico = $idTecnico;
-        return $this;
+    }
+
+    public static function getPedidoManutencao($id)
+    {
+        $banco = new MySQL("gestaocondominio");
+
+        $resultado = $banco->consulta("
+            SELECT * FROM pedido_manutencao
+            WHERE idPedidoManutencao={$id}
+        ");
+
+        if ($banco->nrLinhas($resultado) == 1) {
+            $dados = $banco->fetch_assoc($resultado);
+
+            return new PedidoManutencao(
+                $dados['idPedidoManutencao'],
+                $dados['idUtilizador'],
+                $dados['idResidencia'],
+                $dados['descricao'],
+                $dados['data_pedido'],
+                $dados['estado'],
+                $dados['idTecnico']
+            );
+        }
+    }
+
+    public static function getPedidoManutencaoById($id)
+    {
+        $pedido = self::getPedidoManutencao($id);
+
+        if ($pedido != null) {
+            return get_object_vars($pedido);
+        }
+    }
+
+    public static function getAll()
+    {
+        $banco = new MySQL("gestaocondominio");
+
+        $pedidos = array();
+
+        $resultado = $banco->consulta("SELECT * FROM pedido_manutencao");
+
+        if ($banco->nrLinhas($resultado) > 0) {
+            while ($dados = $banco->fetch_assoc($resultado)) {
+                $pedido = new PedidoManutencao(
+                    $dados['idPedidoManutencao'],
+                    $dados['idUtilizador'],
+                    $dados['idResidencia'],
+                    $dados['descricao'],
+                    $dados['data_pedido'],
+                    $dados['estado'],
+                    $dados['idTecnico']
+                );
+
+                array_push($pedidos, get_object_vars($pedido));
+            }
+        }
+
+        return $pedidos;
+    }
+
+    public function save()
+    {
+        $this->banco = new MySQL("gestaocondominio");
+
+        $idTecnico = $this->getIdTecnico();
+
+        if ($idTecnico === null || $idTecnico === '' || $idTecnico === 0 || $idTecnico === '0') {
+            $idTecnico = "NULL";
+        } else {
+            $idTecnico = "'{$idTecnico}'";
+        }
+
+        $resultado = $this->banco->consulta("
+            INSERT INTO pedido_manutencao
+            (idUtilizador, idResidencia, descricao, data_pedido, estado, idTecnico)
+            VALUES (
+                '{$this->getIdUtilizador()}',
+                '{$this->getIdResidencia()}',
+                '{$this->getDescricao()}',
+                '{$this->getData_pedido()}',
+                '{$this->getEstado()}',
+                {$idTecnico}
+            )
+        ");
+
+        return $resultado;
+    }
+
+    public function update()
+    {
+        $this->banco = new MySQL("gestaocondominio");
+
+        $idTecnico = $this->getIdTecnico();
+
+        if ($idTecnico === null || $idTecnico === '' || $idTecnico === 0 || $idTecnico === '0') {
+            $idTecnico = "NULL";
+        } else {
+            $idTecnico = "'{$idTecnico}'";
+        }
+
+        $resultado = $this->banco->consulta("
+            UPDATE pedido_manutencao SET
+                idUtilizador='{$this->getIdUtilizador()}',
+                idResidencia='{$this->getIdResidencia()}',
+                descricao='{$this->getDescricao()}',
+                data_pedido='{$this->getData_pedido()}',
+                estado='{$this->getEstado()}',
+                idTecnico={$idTecnico}
+            WHERE idPedidoManutencao={$this->getIdPedidoManutencao()}
+        ");
+
+        return $resultado;
+    }
+
+    public function deleta()
+    {
+        $this->banco = new MySQL("gestaocondominio");
+
+        $resultado = $this->banco->consulta("
+            DELETE FROM pedido_manutencao
+            WHERE idPedidoManutencao={$this->getIdPedidoManutencao()}
+        ");
+
+        return $resultado;
     }
 }

@@ -1,140 +1,87 @@
-    <?php
 
-    include_once(__DIR__ . "/../Model/arrendamentoModel.php");
+<?php
 
-    $conexao = mysqli_connect("localhost", "root", "", "gestaocondominio");
+include_once(__DIR__ . "/../api/bd.php");
+include_once(__DIR__ . "/../Model/arrendamentoModel.php");
 
+function verificarArrendamento($idUtilizador)
+{
+    $resultado = Arrendamento::verificarAtivo($idUtilizador);
 
-    function verificarArrendamento($idUtilizador)
-    {
-        global $conexao;
-        $sql = "select * from arrendamento
-            where idUtilizador=" . $idUtilizador . " and estado='Ativo'";
-        $result = mysqli_query($conexao, $sql);
+    return $resultado;
+}
 
-        return $result && mysqli_num_rows($result) > 0;
+function listarArrendamento()
+{
+    $arrendamentos = Arrendamento::getAll();
+
+    return $arrendamentos;
+}
+
+function criacaoArrendamento($arrendamento)
+{
+    $idResidencia = $arrendamento->getIdResidencia();
+
+    if (Arrendamento::verificarResidenciaAtiva($idResidencia)) {
+        echo "Esta residência já se encontra arrendada";
+        return false;
     }
 
-    function listarArrendamento()
-    {
-        global $conexao;
-        $arrendamentos = array();
-        $sql = "select * from arrendamento";
-        $result = mysqli_query($conexao, $sql);
+    $resultado = $arrendamento->save();
 
-        if ($result) {
-            while ($rs = mysqli_fetch_assoc($result)) {
-                $arrendamento = new Arrendamento(
-                    $rs['idArrendamento'],
-                    $rs['idUtilizador'],
-                    $rs['idResidencia'],
-                    $rs['data_arrendamento'],
-                    $rs['estado']
-                );
-                array_push($arrendamentos, $arrendamento);
-            }
-        }
-
-        return $arrendamentos;
+    if ($resultado) {
+        echo "Arrendamento inserido";
+    } else {
+        echo "Ocorreu um erro ao gravar os dados";
     }
 
-    function criacaoArrendamento($arrendamento)
-    {
-        global $conexao;
-        $sql = "INSERT INTO arrendamento (idUtilizador, idResidencia, data_arrendamento, estado)
-            VALUES (?, ?, ?, ?)";
-        $consulta = mysqli_prepare($conexao, $sql);
-        if (!$consulta) {
-            error_log("Erro ao preparar o arrendamento: " . mysqli_error($conexao));
-            return false;
-        }
+    return $resultado;
+}
 
-        $idUtilizador = (int) $arrendamento->getIdUtilizador();
-        $idResidencia = (int) $arrendamento->getIdResidencia();
-        $dataArrendamento = $arrendamento->getData_arrendamento();
-        $estado = $arrendamento->getEstado();
-        mysqli_stmt_bind_param(
-            $consulta,
-            "iiss",
-            $idUtilizador,
-            $idResidencia,
-            $dataArrendamento,
-            $estado
-        );
+function remocaoArrendamento($idArrendamento)
+{
+    $arrendamento = Arrendamento::getArrendamento($idArrendamento);
 
-        if (!mysqli_stmt_execute($consulta)) {
-            error_log("Erro ao registar o arrendamento: " . mysqli_stmt_error($consulta));
-            mysqli_stmt_close($consulta);
-            return false;
-        }
+    if ($arrendamento != null) {
+        $resultado = $arrendamento->deleta();
 
-        mysqli_stmt_close($consulta);
-        return true;
+        return $resultado;
     }
 
-    function remocaoArrendamento($idArrendamento)
-    {
-        global $conexao;
-        $sql = "delete from arrendamento where idArrendamento=" . $idArrendamento;
-        mysqli_query($conexao, $sql);
+    return false;
+}
+
+function edicaoArrendamento($arrendamento)
+{
+    $idResidencia = $arrendamento->getIdResidencia();
+    $idArrendamento = $arrendamento->getIdArrendamento();
+
+    if (Arrendamento::verificarResidenciaAtiva($idResidencia, $idArrendamento)) {
+        echo "Esta residência já se encontra arrendada";
+        return false;
     }
 
-    function edicaoArrendamento($arrendamento)
-    {
-        global $conexao;
-        $sql = "update arrendamento set
-        idUtilizador='{$arrendamento->getIdUtilizador()}',
-        idResidencia='{$arrendamento->getIdResidencia()}',
-        data_arrendamento='{$arrendamento->getData_arrendamento()}',
-        estado='{$arrendamento->getEstado()}'
-        where idArrendamento={$arrendamento->getIdArrendamento()}";
-        $result = mysqli_query($conexao, $sql);
+    $resultado = $arrendamento->update();
 
-        if (!$result) {
-            echo "Ocorreu um erro ao atualizar os dados: " . mysqli_error($conexao);
-        }
+    if ($resultado) {
+        echo "Arrendamento actualizado";
+    } else {
+        echo "Ocorreu um erro ao actualizar os dados";
     }
 
-    function encontraArrendamento($id)
-    {
-        global $conexao;
-        $sql = "select * from arrendamento where idArrendamento=" . $id;
-        $result = mysqli_query($conexao, $sql);
+    return $resultado;
+}
 
-        if ($result && mysqli_num_rows($result) > 0) {
-            $rs = mysqli_fetch_assoc($result);
-            return new Arrendamento(
-                $rs['idArrendamento'],
-                $rs['idUtilizador'],
-                $rs['idResidencia'],
-                $rs['dataArrendamento'],
-                $rs['estado']
-            );
-        }
+function encontraArrendamento($idArrendamento)
+{
+    $arrendamento = Arrendamento::getArrendamento($idArrendamento);
 
-        return null;
-    }
+    return $arrendamento;
+}
 
+function encontraArrendamentoAtivo($idUtilizador)
+{
+    $arrendamento = Arrendamento::getArrendamentoAtivo($idUtilizador);
 
-
-    function encontraArrendamentoAtivo($idUtilizador)
-    {
-        global $conexao;
-        $sql = "select * from arrendamento
-            where idUtilizador=" . $idUtilizador . " and estado='Ativo'
-            limit 1";
-        $result = mysqli_query($conexao, $sql);
-
-        if ($result && mysqli_num_rows($result) > 0) {
-            $rs = mysqli_fetch_assoc($result);
-            return new Arrendamento(
-                $rs['idArrendamento'],
-                $rs['idUtilizador'],
-                $rs['idResidencia'],
-                $rs['data_arrendamento'],
-                $rs['estado']
-            );
-        }
-
-        return null;
-    }
+    return $arrendamento;
+}

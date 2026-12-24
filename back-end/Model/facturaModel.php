@@ -11,6 +11,7 @@ class Factura
     private $data_emissao;
     private $valor;
     private $estado;
+    private MySQL $banco;
 
     public function __construct($idFactura, $idArrendamento, $idLeituraAgua, $mes_referencia, $data_vencimento, $tipo, $data_emissao, $valor, $estado)
     {
@@ -33,7 +34,6 @@ class Factura
     public function setIdFactura($idFactura)
     {
         $this->idFactura = $idFactura;
-        return $this;
     }
 
     public function getIdArrendamento()
@@ -44,7 +44,6 @@ class Factura
     public function setIdArrendamento($idArrendamento)
     {
         $this->idArrendamento = $idArrendamento;
-        return $this;
     }
 
     public function getIdLeituraAgua()
@@ -55,7 +54,6 @@ class Factura
     public function setIdLeituraAgua($idLeituraAgua)
     {
         $this->idLeituraAgua = $idLeituraAgua;
-        return $this;
     }
 
     public function getMes_referencia()
@@ -66,7 +64,6 @@ class Factura
     public function setMes_referencia($mes_referencia)
     {
         $this->mes_referencia = $mes_referencia;
-        return $this;
     }
 
     public function getData_vencimento()
@@ -77,7 +74,6 @@ class Factura
     public function setData_vencimento($data_vencimento)
     {
         $this->data_vencimento = $data_vencimento;
-        return $this;
     }
 
     public function getTipo()
@@ -88,7 +84,6 @@ class Factura
     public function setTipo($tipo)
     {
         $this->tipo = $tipo;
-        return $this;
     }
 
     public function getData_emissao()
@@ -99,7 +94,6 @@ class Factura
     public function setData_emissao($data_emissao)
     {
         $this->data_emissao = $data_emissao;
-        return $this;
     }
 
     public function getValor()
@@ -110,7 +104,6 @@ class Factura
     public function setValor($valor)
     {
         $this->valor = $valor;
-        return $this;
     }
 
     public function getEstado()
@@ -121,6 +114,125 @@ class Factura
     public function setEstado($estado)
     {
         $this->estado = $estado;
-        return $this;
+    }
+
+    public static function getFactura($id)
+    {
+        $banco = new MySQL("gestaocondominio");
+        $resultado = $banco->consulta("SELECT * FROM factura WHERE idFactura={$id}");
+        if ($banco->nrLinhas($resultado) == 1) {
+            $dados = $banco->fetch_assoc($resultado);
+
+            $factura = new Factura(
+                $dados['idFactura'],
+                $dados['idArrendamento'],
+                $dados['idLeituraAgua'],
+                $dados['mes_referencia'],
+                $dados['data_vencimento'],
+                $dados['tipo'],
+                $dados['data_emissao'],
+                $dados['valor'],
+                $dados['estado']
+            );
+            return $factura;
+        }
+    }
+
+    public static function getFacturaById($id)
+    {
+        $banco = new MySQL("gestaocondominio");
+        $resultado = $banco->consulta("SELECT * FROM factura WHERE idFactura={$id}");
+        if ($banco->nrLinhas($resultado) == 1) {
+            $dados = $banco->fetch_assoc($resultado);
+
+            $factura = new Factura(
+                $dados['idFactura'],
+                $dados['idArrendamento'],
+                $dados['idLeituraAgua'],
+                $dados['mes_referencia'],
+                $dados['data_vencimento'],
+                $dados['tipo'],
+                $dados['data_emissao'],
+                $dados['valor'],
+                $dados['estado']
+            );
+
+            return get_object_vars($factura);
+        }
+    }
+
+    public function save()
+    {
+        $this->banco = new MySQL("gestaocondominio");
+        $resultado = $this->banco->consulta("
+            INSERT INTO factura
+            (idArrendamento, idLeituraAgua, mes_referencia,
+            data_vencimento, tipo, data_emissao, valor, estado)
+            VALUES (
+                '{$this->getIdArrendamento()}',
+                NULLIF('{$this->getIdLeituraAgua()}', ''),
+                '{$this->getMes_referencia()}',
+                '{$this->getData_vencimento()}',
+                '{$this->getTipo()}',
+                '{$this->getData_emissao()}',
+                '{$this->getValor()}',
+                '{$this->getEstado()}'
+            )
+        ");
+        return $resultado;
+    }
+
+    public function update()
+    {
+        $this->banco = new MySQL("gestaocondominio");
+        $resultado = $this->banco->consulta("
+            UPDATE factura SET
+                idArrendamento='{$this->getIdArrendamento()}',
+                idLeituraAgua=NULLIF('{$this->getIdLeituraAgua()}', ''),
+                mes_referencia='{$this->getMes_referencia()}',
+                data_vencimento='{$this->getData_vencimento()}',
+                tipo='{$this->getTipo()}',
+                data_emissao='{$this->getData_emissao()}',
+                valor='{$this->getValor()}',
+                estado='{$this->getEstado()}'
+            WHERE idFactura={$this->getIdFactura()}
+        ");
+        return $resultado;
+    }
+
+    public function deleta()
+    {
+        $this->banco = new MySQL("gestaocondominio");
+        $resultado = $this->banco->consulta("
+            DELETE FROM factura
+            WHERE idFactura={$this->getIdFactura()}
+        ");
+        return $resultado;
+    }
+
+    public static function getAll()
+    {
+        $banco = new MySQL("gestaocondominio");
+        $facturas = array();
+        $resultado = $banco->consulta("SELECT * FROM factura");
+
+        if ($banco->nrLinhas($resultado) > 0) {
+            while ($dados = $banco->fetch_assoc($resultado)) {
+
+                $factura = new Factura(
+                    $dados['idFactura'],
+                    $dados['idArrendamento'],
+                    $dados['idLeituraAgua'],
+                    $dados['mes_referencia'],
+                    $dados['data_vencimento'],
+                    $dados['tipo'],
+                    $dados['data_emissao'],
+                    $dados['valor'],
+                    $dados['estado']
+                );
+                array_push($facturas, get_object_vars($factura));
+            }
+        }
+        return $facturas;
     }
 }

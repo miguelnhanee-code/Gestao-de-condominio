@@ -1,5 +1,4 @@
 <?php
-
 class Pagamento
 {
     private $idPagamento;
@@ -11,6 +10,7 @@ class Pagamento
     private $telefone;
     private $referencia;
     private $transacao;
+    private MySQL $banco;
 
     public function __construct($idPagamento, $idFactura, $metodo, $valor, $data_pagamento, $estado, $telefone, $referencia, $transacao)
     {
@@ -33,7 +33,6 @@ class Pagamento
     public function setIdPagamento($idPagamento)
     {
         $this->idPagamento = $idPagamento;
-        return $this;
     }
 
     public function getIdFactura()
@@ -44,7 +43,6 @@ class Pagamento
     public function setIdFactura($idFactura)
     {
         $this->idFactura = $idFactura;
-        return $this;
     }
 
     public function getMetodo()
@@ -55,7 +53,6 @@ class Pagamento
     public function setMetodo($metodo)
     {
         $this->metodo = $metodo;
-        return $this;
     }
 
     public function getValor()
@@ -66,18 +63,16 @@ class Pagamento
     public function setValor($valor)
     {
         $this->valor = $valor;
-        return $this;
     }
 
     public function getData_pagamento()
-    {   
+    {
         return $this->data_pagamento;
     }
 
     public function setData_pagamento($data_pagamento)
     {
         $this->data_pagamento = $data_pagamento;
-        return $this;
     }
 
     public function getEstado()
@@ -88,7 +83,6 @@ class Pagamento
     public function setEstado($estado)
     {
         $this->estado = $estado;
-        return $this;
     }
 
     public function getTelefone()
@@ -99,7 +93,6 @@ class Pagamento
     public function setTelefone($telefone)
     {
         $this->telefone = $telefone;
-        return $this;
     }
 
     public function getReferencia()
@@ -110,7 +103,6 @@ class Pagamento
     public function setReferencia($referencia)
     {
         $this->referencia = $referencia;
-        return $this;
     }
 
     public function getTransacao()
@@ -121,6 +113,122 @@ class Pagamento
     public function setTransacao($transacao)
     {
         $this->transacao = $transacao;
-        return $this;
+    }
+
+    public static function getPagamento($id)
+    {
+        $banco = new MySQL("gestaocondominio");
+        $resultado = $banco->consulta("SELECT * FROM pagamento WHERE idPagamento={$id}");
+        if ($banco->nrLinhas($resultado) == 1) {
+            $dados = $banco->fetch_assoc($resultado);
+
+            $pagamento = new Pagamento(
+                $dados['idPagamento'],
+                $dados['idFactura'],
+                $dados['metodo'],
+                $dados['valor'],
+                $dados['data_pagamento'],
+                $dados['estado'],
+                $dados['telefone'],
+                $dados['referencia'],
+                $dados['transacao']
+            );
+            return $pagamento;
+        }
+    }
+
+    public static function getPagamentoById($id)
+    {
+        $banco = new MySQL("gestaocondominio");
+        $resultado = $banco->consulta("SELECT * FROM pagamento WHERE idPagamento={$id}");
+        if ($banco->nrLinhas($resultado) == 1) {
+            $dados = $banco->fetch_assoc($resultado);
+
+            $pagamento = new Pagamento(
+                $dados['idPagamento'],
+                $dados['idFactura'],
+                $dados['metodo'],
+                $dados['valor'],
+                $dados['data_pagamento'],
+                $dados['estado'],
+                $dados['telefone'],
+                $dados['referencia'],
+                $dados['transacao']
+            );
+            return get_object_vars($pagamento);
+        }
+    }
+
+    public function save()
+    {
+        $this->banco = new MySQL("gestaocondominio");
+        $resultado = $this->banco->consulta("
+            INSERT INTO pagamento
+            (idFactura, metodo, valor, data_pagamento, estado, telefone, referencia, transacao)
+            VALUES (
+                NULLIF('{$this->getIdFactura()}', ''),
+                '{$this->getMetodo()}',
+                '{$this->getValor()}',
+                '{$this->getData_pagamento()}',
+                '{$this->getEstado()}',
+                NULLIF('{$this->getTelefone()}', ''),
+                NULLIF('{$this->getReferencia()}', ''),
+                NULLIF('{$this->getTransacao()}', '')
+            )
+        ");
+        return $resultado;
+    }
+
+    public function update()
+    {
+        $this->banco = new MySQL("gestaocondominio");
+        $resultado = $this->banco->consulta("
+            UPDATE pagamento SET
+                idFactura=NULLIF('{$this->getIdFactura()}', ''),
+                metodo='{$this->getMetodo()}',
+                valor='{$this->getValor()}',
+                data_pagamento='{$this->getData_pagamento()}',
+                estado='{$this->getEstado()}',
+                telefone=NULLIF('{$this->getTelefone()}', ''),
+                referencia=NULLIF('{$this->getReferencia()}', ''),
+                transacao=NULLIF('{$this->getTransacao()}', '')
+            WHERE idPagamento={$this->getIdPagamento()}
+        ");
+        return $resultado;
+    }
+
+    public function deleta()
+    {
+        $this->banco = new MySQL("gestaocondominio");
+        $resultado = $this->banco->consulta("
+            DELETE FROM pagamento
+            WHERE idPagamento={$this->getIdPagamento()}
+        ");
+        return $resultado;
+    }
+
+    public static function getAll()
+    {
+        $banco = new MySQL("gestaocondominio");
+        $pagamentos = array();
+        $resultado = $banco->consulta("SELECT * FROM pagamento");
+        if ($banco->nrLinhas($resultado) > 0) {
+            while ($dados = $banco->fetch_assoc($resultado)) {
+
+                $pagamento = new Pagamento(
+                    $dados['idPagamento'],
+                    $dados['idFactura'],
+                    $dados['metodo'],
+                    $dados['valor'],
+                    $dados['data_pagamento'],
+                    $dados['estado'],
+                    $dados['telefone'],
+                    $dados['referencia'],
+                    $dados['transacao']
+                );
+                array_push($pagamentos, get_object_vars($pagamento));
+            }
+        }
+        return $pagamentos;
     }
 }
