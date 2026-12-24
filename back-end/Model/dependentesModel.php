@@ -167,11 +167,8 @@ class Dependente
     public static function getAll()
     {
         $banco = new MySQL("gestaocondominio");
-
         $dependentes = array();
-
         $resultado = $banco->consulta("SELECT * FROM dependente");
-
         if ($banco->nrLinhas($resultado) > 0) {
             while ($dados = $banco->fetch_assoc($resultado)) {
                 $dependente = new Dependente(
@@ -181,11 +178,9 @@ class Dependente
                     $dados['parentesco'],
                     $dados['numero_bi']
                 );
-
                 array_push($dependentes, get_object_vars($dependente));
             }
         }
-
         return $dependentes;
     }
 }

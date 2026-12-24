@@ -1,47 +1,82 @@
 <?php
+
 include_once(__DIR__ . "/../api/bd.php");
 include_once(__DIR__ . "/../Model/facturaModel.php");
 
-function listarFactura()
+class FacturaController
 {
-    $facturas = Factura::getAll();
-    return $facturas;
-}
+    private Factura $factura;
 
-function criacaoFactura($factura)
-{
-    $resultado = $factura->save();
-    if ($resultado) {
-        echo "Factura inserida";
-    } else {
-        echo "Ocorreu um erro ao gravar os dados";
+    public function __construct() {}
+
+    public function listarFactura()
+    {
+        return encode(Factura::getAll());
     }
-    return $resultado;
-}
 
-function remocaoFactura($idFactura)
-{
-    $factura = Factura::getFactura($idFactura);
-    if ($factura != null) {
-        $resultado = $factura->deleta();
-        return $resultado;
+    public function encontraFactura($idFactura)
+    {
+        $factura = Factura::getFacturaById($idFactura);
+        if ($factura) {
+            return encode($factura);
+        }
     }
-    return false;
-}
 
-function edicaoFactura($factura)
-{
-    $resultado = $factura->update();
-    if ($resultado) {
-        echo "Factura actualizada";
-    } else {
-        echo "Ocorreu um erro ao actualizar os dados";
+    public function criacaoFactura($factura)
+    {
+        $this->factura = new Factura(
+            $factura['idFactura'],
+            $factura['idArrendamento'],
+            $factura['idLeituraAgua'],
+            $factura['mes_referencia'],
+            $factura['data_vencimento'],
+            $factura['tipo'],
+            $factura['data_emissao'],
+            $factura['valor'],
+            $factura['estado']
+        );
+
+        if ($this->factura->save()) {
+            return msgReturn("Sucesso! Factura adicionada", 1);
+        }
+
+        return msgReturn("Erro! Não consegui adicionar factura", 0);
     }
-    return $resultado;
-}
 
-function encontraFactura($idFactura)
-{
-    $factura = Factura::getFactura($idFactura);
-    return $factura;
+    public function edicaoFactura($idFactura, $factura)
+    {
+        $this->factura = Factura::getFactura($idFactura);
+        if ($this->factura == null) {
+            return msgReturn("Erro! Factura não encontrada", 0);
+        }
+
+        $this->factura->setIdArrendamento($factura['idArrendamento']);
+        $this->factura->setIdLeituraAgua($factura['idLeituraAgua']);
+        $this->factura->setMes_referencia($factura['mes_referencia']);
+        $this->factura->setData_vencimento($factura['data_vencimento']);
+        $this->factura->setTipo($factura['tipo']);
+        $this->factura->setData_emissao($factura['data_emissao']);
+        $this->factura->setValor($factura['valor']);
+        $this->factura->setEstado($factura['estado']);
+
+        if ($this->factura->update()) {
+            return msgReturn("Sucesso! Factura actualizada", 1);
+        }
+
+        return msgReturn("Erro! Não consegui actualizar factura", 0);
+    }
+
+    public function remocaoFactura($idFactura)
+    {
+        $this->factura = Factura::getFactura($idFactura);
+        if ($this->factura == null) {
+            return msgReturn("Erro! Factura não encontrada", 0);
+        }
+
+        if ($this->factura->deleta()) {
+            return msgReturn("Sucesso! Factura removida", 1);
+        }
+
+        return msgReturn("Erro! Não consegui remover factura", 0);
+    }
 }

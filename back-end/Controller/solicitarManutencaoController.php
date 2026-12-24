@@ -4,52 +4,76 @@
 include_once(__DIR__ . "/../api/bd.php");
 include_once(__DIR__ . "/../Model/solicitarManutencaoModel.php");
 
-function listarPedidoManutencao()
+class SolicitarManutencaoController
 {
-    $pedidos = PedidoManutencao::getAll();
-    return $pedidos;
-}
+    private PedidoManutencao $pedido;
 
-function criacaoPedidoManutencao($pedido)
-{
-    $resultado = $pedido->save();
+    public function __construct() {}
 
-    if ($resultado) {
-        echo "Pedido de manutenção inserido";
-    } else {
-        echo "Ocorreu um erro ao gravar os dados";
+    public function listarPedidoManutencao()
+    {
+        $pedidos = array();
+        $pedidos = PedidoManutencao::getAll();
+        return encode($pedidos);
     }
 
-    return $resultado;
-}
-
-function remocaoPedidoManutencao($idPedidoManutencao)
-{
-    $pedido = PedidoManutencao::getPedidoManutencao($idPedidoManutencao);
-
-    if ($pedido != null) {
-        $resultado = $pedido->deleta();
-        return $resultado;
+    public function encontraPedidoManutencao($idPedidoManutencao)
+    {
+        $pedido = PedidoManutencao::getPedidoManutencaoById($idPedidoManutencao);
+        if ($pedido) {
+            return encode($pedido);
+        }
     }
 
-    return false;
-}
+    public function criacaoPedidoManutencao($pedido)
+    {
+        $this->pedido = new PedidoManutencao(
+            $pedido['idPedidoManutencao'],
+            $pedido['idUtilizador'],
+            $pedido['idResidencia'],
+            $pedido['descricao'],
+            $pedido['data_pedido'],
+            $pedido['estado'],
+            $pedido['idTecnico']
+        );
 
-function edicaoPedidoManutencao($pedido)
-{
-    $resultado = $pedido->update();
-
-    if ($resultado) {
-        echo "Pedido de manutenção actualizado";
-    } else {
-        echo "Ocorreu um erro ao actualizar os dados";
+        if ($this->pedido->save()) {
+            return msgReturn("Sucesso! Pedido de manutenção adicionado", 1);
+        } else {
+            return msgReturn("Erro! Não consegui adicionar pedido de manutenção", 0);
+        }
     }
 
-    return $resultado;
-}
+    public function edicaoPedidoManutencao($idPedidoManutencao, $pedido)
+    {
+        $this->pedido = PedidoManutencao::getPedidoManutencao($idPedidoManutencao);
+        if ($this->pedido == null) {
+            return msgReturn("Erro! Pedido de manutenção não encontrado", 0);
+        }
+        $this->pedido->setIdUtilizador($pedido['idUtilizador']);
+        $this->pedido->setIdResidencia($pedido['idResidencia']);
+        $this->pedido->setDescricao($pedido['descricao']);
+        $this->pedido->setData_pedido($pedido['data_pedido']);
+        $this->pedido->setEstado($pedido['estado']);
+        $this->pedido->setIdTecnico($pedido['idTecnico']);
 
-function encontraPedidoManutencao($idPedidoManutencao)
-{
-    $pedido = PedidoManutencao::getPedidoManutencao($idPedidoManutencao);
-    return $pedido;
+        if ($this->pedido->update()) {
+            return msgReturn("Sucesso! Pedido de manutenção actualizado", 1);
+        } else {
+            return msgReturn("Erro! Não consegui actualizar pedido de manutenção", 0);
+        }
+    }
+
+    public function remocaoPedidoManutencao($idPedidoManutencao)
+    {
+        $this->pedido = PedidoManutencao::getPedidoManutencao($idPedidoManutencao);
+        if ($this->pedido == null) {
+            return msgReturn("Erro! Pedido de manutenção não encontrado", 0);
+        }
+        if ($this->pedido->delete()) {
+            return msgReturn("Sucesso! Pedido de manutenção removido", 1);
+        } else {
+            return msgReturn("Erro! Não consegui remover pedido de manutenção", 0);
+        }
+    }
 }

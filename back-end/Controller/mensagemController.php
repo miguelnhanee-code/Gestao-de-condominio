@@ -1,55 +1,74 @@
-
 <?php
 
 include_once(__DIR__ . "/../api/bd.php");
 include_once(__DIR__ . "/../Model/mensagemModel.php");
 
-function listarMensagem()
+class MensagemController
 {
-    $mensagens = Mensagem::getAll();
-    return $mensagens;
-}
+    private Mensagem $mensagem;
 
-function criacaoMensagem($mensagem)
-{
-    $resultado = $mensagem->save();
+    public function __construct() {}
 
-    if ($resultado) {
-        echo "Mensagem inserida";
-    } else {
-        echo "Ocorreu um erro ao gravar os dados";
+    public function listarMensagem()
+    {
+        return encode(Mensagem::getAll());
     }
 
-    return $resultado;
-}
-
-function remocaoMensagem($idMensagem)
-{
-    $mensagem = Mensagem::getMensagem($idMensagem);
-
-    if ($mensagem != null) {
-        $resultado = $mensagem->deleta();
-        return $resultado;
+    public function encontraMensagem($idMensagem)
+    {
+        $mensagem = Mensagem::getMensagemById($idMensagem);
+        if ($mensagem) {
+            return encode($mensagem);
+        }
     }
 
-    return false;
-}
+    public function criacaoMensagem($mensagem)
+    {
+        $this->mensagem = new Mensagem(
+            $mensagem['idMensagem'],
+            $mensagem['idUtilizador'],
+            $mensagem['tipo'],
+            $mensagem['conteudo'],
+            $mensagem['data_envio']
+        );
 
-function edicaoMensagem($mensagem)
-{
-    $resultado = $mensagem->update();
+        if ($this->mensagem->save()) {
+            return msgReturn("Sucesso! Mensagem adicionada", 1);
+        }
 
-    if ($resultado) {
-        echo "Mensagem actualizada";
-    } else {
-        echo "Ocorreu um erro ao actualizar os dados";
+        return msgReturn("Erro! Não consegui adicionar mensagem", 0);
     }
 
-    return $resultado;
-}
+    public function edicaoMensagem($idMensagem, $mensagem)
+    {
+        $this->mensagem = Mensagem::getMensagem($idMensagem);
+        if ($this->mensagem == null) {
+            return msgReturn("Erro! Mensagem não encontrada", 0);
+        }
 
-function encontraMensagem($idMensagem)
-{
-    $mensagem = Mensagem::getMensagem($idMensagem);
-    return $mensagem;
+        $this->mensagem->setIdUtilizador($mensagem['idUtilizador']);
+        $this->mensagem->setTipo($mensagem['tipo']);
+        $this->mensagem->setConteudo($mensagem['conteudo']);
+        $this->mensagem->setData_envio($mensagem['data_envio']);
+
+        if ($this->mensagem->update()) {
+            return msgReturn("Sucesso! Mensagem actualizada", 1);
+        }
+
+        return msgReturn("Erro! Não consegui actualizar mensagem", 0);
+    }
+
+    public function remocaoMensagem($idMensagem)
+    {
+        $this->mensagem = Mensagem::getMensagem($idMensagem);
+        if ($this->mensagem == null) {
+            return msgReturn("Erro! Mensagem não encontrada", 0);
+        }
+
+        if ($this->mensagem->deleta()) {
+            return msgReturn("Sucesso! Mensagem removida", 1);
+        }
+
+        return msgReturn("Erro! Não consegui remover mensagem", 0);
+    }
 }

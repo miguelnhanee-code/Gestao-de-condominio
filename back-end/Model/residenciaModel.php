@@ -227,7 +227,7 @@ class Residencia
         return $resultado;
     }
 
-    public function deleta()
+    public function delete()
     {
         $this->banco = new MySQL("gestaocondominio");
 

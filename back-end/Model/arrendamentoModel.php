@@ -225,11 +225,8 @@ class Arrendamento
     public static function getAll()
     {
         $banco = new MySQL("gestaocondominio");
-
         $arrendamentos = array();
-
         $resultado = $banco->consulta("SELECT * FROM arrendamento");
-
         if ($banco->nrLinhas($resultado) > 0) {
             while ($dados = $banco->fetch_assoc($resultado)) {
                 $arrendamento = new Arrendamento(
@@ -239,11 +236,9 @@ class Arrendamento
                     $dados['data_arrendamento'],
                     $dados['estado']
                 );
-
                 array_push($arrendamentos, get_object_vars($arrendamento));
             }
         }
-
         return $arrendamentos;
     }
 }

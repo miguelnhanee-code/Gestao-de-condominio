@@ -1,87 +1,95 @@
-
 <?php
 
 include_once(__DIR__ . "/../api/bd.php");
 include_once(__DIR__ . "/../Model/arrendamentoModel.php");
 
-function verificarArrendamento($idUtilizador)
+class ArrendamentoController
 {
-    $resultado = Arrendamento::verificarAtivo($idUtilizador);
+    private Arrendamento $arrendamento;
 
-    return $resultado;
-}
+    public function __construct() {}
 
-function listarArrendamento()
-{
-    $arrendamentos = Arrendamento::getAll();
-
-    return $arrendamentos;
-}
-
-function criacaoArrendamento($arrendamento)
-{
-    $idResidencia = $arrendamento->getIdResidencia();
-
-    if (Arrendamento::verificarResidenciaAtiva($idResidencia)) {
-        echo "Esta residência já se encontra arrendada";
-        return false;
+    public function listarArrendamento()
+    {
+        return encode(Arrendamento::getAll());
     }
 
-    $resultado = $arrendamento->save();
-
-    if ($resultado) {
-        echo "Arrendamento inserido";
-    } else {
-        echo "Ocorreu um erro ao gravar os dados";
+    public function encontraArrendamento($idArrendamento)
+    {
+        $arrendamento = Arrendamento::getArrendamentoById($idArrendamento);
+        if ($arrendamento) {
+            return encode($arrendamento);
+        }
     }
 
-    return $resultado;
-}
+    public function criacaoArrendamento($arrendamento)
+    {
+        if (Arrendamento::verificarResidenciaAtiva($arrendamento['idResidencia'])) {
+            return msgReturn("Esta residência já se encontra arrendada", 0);
+        }
 
-function remocaoArrendamento($idArrendamento)
-{
-    $arrendamento = Arrendamento::getArrendamento($idArrendamento);
+        $this->arrendamento = new Arrendamento(
+            $arrendamento['idArrendamento'],
+            $arrendamento['idUtilizador'],
+            $arrendamento['idResidencia'],
+            $arrendamento['data_arrendamento'],
+            $arrendamento['estado']
+        );
 
-    if ($arrendamento != null) {
-        $resultado = $arrendamento->deleta();
+        if ($this->arrendamento->save()) {
+            return msgReturn("Sucesso! Arrendamento adicionado", 1);
+        }
 
-        return $resultado;
+        return msgReturn("Erro! Não consegui adicionar arrendamento", 0);
     }
 
-    return false;
-}
+    public function edicaoArrendamento($idArrendamento, $arrendamento)
+    {
+        $this->arrendamento = Arrendamento::getArrendamento($idArrendamento);
+        if ($this->arrendamento == null) {
+            return msgReturn("Erro! Arrendamento não encontrado", 0);
+        }
 
-function edicaoArrendamento($arrendamento)
-{
-    $idResidencia = $arrendamento->getIdResidencia();
-    $idArrendamento = $arrendamento->getIdArrendamento();
+        if (Arrendamento::verificarResidenciaAtiva(
+            $arrendamento['idResidencia'],
+            $idArrendamento
+        )) {
+            return msgReturn("Esta residência já se encontra arrendada", 0);
+        }
 
-    if (Arrendamento::verificarResidenciaAtiva($idResidencia, $idArrendamento)) {
-        echo "Esta residência já se encontra arrendada";
-        return false;
+        $this->arrendamento->setIdUtilizador($arrendamento['idUtilizador']);
+        $this->arrendamento->setIdResidencia($arrendamento['idResidencia']);
+        $this->arrendamento->setData_arrendamento($arrendamento['data_arrendamento']);
+        $this->arrendamento->setEstado($arrendamento['estado']);
+
+        if ($this->arrendamento->update()) {
+            return msgReturn("Sucesso! Arrendamento actualizado", 1);
+        }
+
+        return msgReturn("Erro! Não consegui actualizar arrendamento", 0);
     }
 
-    $resultado = $arrendamento->update();
+    public function remocaoArrendamento($idArrendamento)
+    {
+        $this->arrendamento = Arrendamento::getArrendamento($idArrendamento);
+        if ($this->arrendamento == null) {
+            return msgReturn("Erro! Arrendamento não encontrado", 0);
+        }
 
-    if ($resultado) {
-        echo "Arrendamento actualizado";
-    } else {
-        echo "Ocorreu um erro ao actualizar os dados";
+        if ($this->arrendamento->deleta()) {
+            return msgReturn("Sucesso! Arrendamento removido", 1);
+        }
+
+        return msgReturn("Erro! Não consegui remover arrendamento", 0);
     }
 
-    return $resultado;
-}
+    public function verificarArrendamento($idUtilizador)
+    {
+        return Arrendamento::verificarAtivo($idUtilizador);
+    }
 
-function encontraArrendamento($idArrendamento)
-{
-    $arrendamento = Arrendamento::getArrendamento($idArrendamento);
-
-    return $arrendamento;
-}
-
-function encontraArrendamentoAtivo($idUtilizador)
-{
-    $arrendamento = Arrendamento::getArrendamentoAtivo($idUtilizador);
-
-    return $arrendamento;
+    public function encontraArrendamentoAtivo($idUtilizador)
+    {
+        return Arrendamento::getArrendamentoAtivo($idUtilizador);
+    }
 }
