@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <link rel="stylesheet" href="css/admin-dependentes.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dependentes | Kaya Hina</title>
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+  <header class="cabecalho">
+    <div class="contentor">
+      <div class="cabecalho__linha">
+        <nav class="menu"><a class="cabecalho__logo" href="#"><img src="assets/img/logo.png" alt="Kaya Hina"></a><a href="admin-inicio.html">Início</a><a href="admin-dependentes.html"
+            class="ativo">Dependentes</a><a href="admin-manutencoes.html">Manutenções</a><a href="listarResidencias.html">Residências</a><a href="listarFacturas.html">Facturas</a><a
+            href="admin-leituras-agua.html">Leituras de água</a><a href="admin-arrendamentos.html">Arrendamentos</a><a
+            href="admin-avisos.html">Avisos e comunicados</a><a href="listarUtilizadores.html">Utilizadores</a><a href="logout.html">Sair</a></nav>
+
+      </div>
+      <div class="utilizador"><strong></strong></div>
+    </div>
+  </header>
+  <main class="contentor">
+    <p class="subtitulo-pagina">Gestão administrativa</p>
+    <h1 class="titulo-pagina">Dependentes</h1>
+    <form method="get">
+      <div class="ferramentas"><label class="sr-only" for="pesquisa">Pesquisar</label><input id="pesquisa" name="pesquisa" class="campo campo--pesquisa" type="search"
+          placeholder="Adicione o conteúdo que deseja pesquisar" value=""><a class="botao botao--pequeno"
+          href="#modal-dependente" style="font-size:.7rem;padding:1rem 2.2rem">+ Adicionar novo dependente</a></div>
+    </form>
+    <div class="tabela-caixa">
+      <table class="tabela ">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome do cliente</th>
+            <th>Nome do dependente</th>
+            <th>Parentesco</th>
+            <th>N.º do BI</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td colspan="6">SEM NENHUM DEPENDENTE REGISTADO</td>
+            </tr>
+          
+            
+              <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>
+                  <div class="acoes"><a href="#editar-" class="acao" aria-label="Editar dependente"><i class="ph ph-pencil-simple"></i></a><a href="#remover-" class="acao acao--remover" aria-label="Remover dependente"><i class="ph ph-trash"></i></a></div>
+                </td>
+              </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  
+    <!-- MODAL EDITAR -->
+    <div class="sobreposicao" id="editar-">
+      <a class="sobreposicao__fechar" href="#" aria-label="Fechar modal"></a>
+      <form class="modal" method="post">
+        <a class="modal__fechar" href="#" aria-label="Fechar modal">&times;</a>
+        <h2 class="modal__titulo">Editar dependente</h2>
+        <input type="hidden" name="id" value="">
+        <input class="campo" type="text" name="nome" value="" placeholder="Nome completo do dependente"
+          aria-label="Nome completo do dependente">
+        <input class="campo" type="text" name="parentesco" value="" placeholder="Grau de parentesco" aria-label="Grau de parentesco">
+        <input class="campo" type="text" name="numero_bi" value="" placeholder="N.º do BI" aria-label="N.º do BI">
+        <select class="campo" name="idUtilizador" aria-label="Selecione o cliente">
+          <option value="" disabled>Selecione o cliente</option>
+          
+            
+              <option value="" >
+                
+              </option>
+            
+          
+        </select>
+        <button class="botao" type="submit" name="guardar">Guardar</button>
+      </form>
+    </div>
+    <!-- fim da modal -->
+
+    <!-- MODAL REMOVER -->
+    <div class="sobreposicao" id="remover-">
+      <a class="sobreposicao__fechar" href="#" aria-label="Fechar modal"></a>
+      <form class="modal" method="post">
+        <a class="modal__fechar" href="#" aria-label="Fechar modal">&times;</a>
+        <h2 class="modal__titulo">Remover dependente</h2>
+        <input type="hidden" name="id" value="">
+        <p>Deseja remover o dependente <strong></strong>?</p>
+        <button class="botao" type="submit" name="remover">Remover</button>
+      </form>
+    </div>
+    <!-- fim da modal -->
+  
+
+  <!-- MODAL NOVO -->
+  <div class="sobreposicao" id="modal-dependente">
+    <a class="sobreposicao__fechar" href="#" aria-label="Fechar modal"></a>
+    <form class="modal" method="post">
+      <a class="modal__fechar" href="#" aria-label="Fechar modal">&times;</a>
+      <h2 class="modal__titulo">Novo dependente</h2>
+      <input class="campo" type="text" name="nome" placeholder="Nome completo do dependente"
+        aria-label="Nome completo do dependente">
+      <input class="campo" type="text" name="parentesco" placeholder="Grau de parentesco" aria-label="Grau de parentesco">
+      <input class="campo" type="text" name="numero_bi" placeholder="N.º do BI" aria-label="N.º do BI">
+      <select class="campo" name="idUtilizador" aria-label="Selecione o cliente">
+        <option value="" selected disabled>Selecione o cliente</option>
+        
+          
+            <option value=""></option>
+          
+        
+      </select>
+      <button class="botao" type="submit" name="gravar">Registar</button>
+    </form>
+  </div>
+</body>
+
+</html>

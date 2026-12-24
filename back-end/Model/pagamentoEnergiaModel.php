@@ -1,4 +1,3 @@
-
 <?php
 
 class PagamentoEnergia
@@ -75,18 +74,18 @@ class PagamentoEnergia
         $banco = new MySQL("gestaocondominio");
 
         $resultado = $banco->consulta("
-            SELECT * FROM pagamento_energia
-            WHERE idPagamentoEnergia={$id}
+            SELECT * FROM leitura_energia
+            WHERE idLeituraEnergia={$id}
         ");
 
         if ($banco->nrLinhas($resultado) == 1) {
             $dados = $banco->fetch_assoc($resultado);
 
             return new PagamentoEnergia(
-                $dados['idPagamentoEnergia'],
+                $dados['idLeituraEnergia'],
                 $dados['idResidencia'],
-                $dados['data_pagamento'],
-                $dados['valor'],
+                $dados['data_leitura'],
+                $dados['valorGasto'],
                 $dados['consumo']
             );
         }
@@ -108,18 +107,18 @@ class PagamentoEnergia
         $pagamentos = array();
 
         $resultado = $banco->consulta("
-            SELECT * FROM pagamento_energia
+            SELECT * FROM leitura_energia
             WHERE idResidencia={$idResidencia}
-            ORDER BY data_pagamento DESC
+            ORDER BY data_leitura DESC
         ");
 
         if ($banco->nrLinhas($resultado) > 0) {
             while ($dados = $banco->fetch_assoc($resultado)) {
                 $pagamento = new PagamentoEnergia(
-                    $dados['idPagamentoEnergia'],
+                    $dados['idLeituraEnergia'],
                     $dados['idResidencia'],
-                    $dados['data_pagamento'],
-                    $dados['valor'],
+                    $dados['data_leitura'],
+                    $dados['valorGasto'],
                     $dados['consumo']
                 );
 
@@ -135,8 +134,8 @@ class PagamentoEnergia
         $this->banco = new MySQL("gestaocondominio");
 
         $resultado = $this->banco->consulta("
-            INSERT INTO pagamento_energia
-                (idResidencia, data_pagamento, valor, consumo)
+            INSERT INTO leitura_energia
+                (idResidencia, data_leitura, valorGasto, consumo)
             VALUES (
                 '{$this->getIdResidencia()}',
                 '{$this->getDataPagamento()}',
@@ -153,12 +152,12 @@ class PagamentoEnergia
         $this->banco = new MySQL("gestaocondominio");
 
         $resultado = $this->banco->consulta("
-            UPDATE pagamento_energia SET
+            UPDATE leitura_energia SET
                 idResidencia='{$this->getIdResidencia()}',
-                data_pagamento='{$this->getDataPagamento()}',
-                valor='{$this->getValor()}',
+                data_leitura='{$this->getDataPagamento()}',
+                valorGasto='{$this->getValor()}',
                 consumo='{$this->getConsumo()}'
-            WHERE idPagamentoEnergia={$this->getIdPagamentoEnergia()}
+            WHERE idLeituraEnergia={$this->getIdPagamentoEnergia()}
         ");
 
         return $resultado;
@@ -169,8 +168,8 @@ class PagamentoEnergia
         $this->banco = new MySQL("gestaocondominio");
 
         $resultado = $this->banco->consulta("
-            DELETE FROM pagamento_energia
-            WHERE idPagamentoEnergia={$this->getIdPagamentoEnergia()}
+            DELETE FROM leitura_energia
+            WHERE idLeituraEnergia={$this->getIdPagamentoEnergia()}
         ");
 
         return $resultado;
@@ -182,15 +181,15 @@ class PagamentoEnergia
 
         $pagamentos = array();
 
-        $resultado = $banco->consulta("SELECT * FROM pagamento_energia");
+        $resultado = $banco->consulta("SELECT * FROM leitura_energia");
 
         if ($banco->nrLinhas($resultado) > 0) {
             while ($dados = $banco->fetch_assoc($resultado)) {
                 $pagamento = new PagamentoEnergia(
-                    $dados['idPagamentoEnergia'],
+                    $dados['idLeituraEnergia'],
                     $dados['idResidencia'],
-                    $dados['data_pagamento'],
-                    $dados['valor'],
+                    $dados['data_leitura'],
+                    $dados['valorGasto'],
                     $dados['consumo']
                 );
 

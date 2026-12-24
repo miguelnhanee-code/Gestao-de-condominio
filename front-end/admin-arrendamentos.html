@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <link rel="stylesheet" href="css/admin-arrendamentos.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arrendamentos | Kaya Hina</title>
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+  <header class="cabecalho">
+    <div class="contentor">
+      <div class="cabecalho__linha">
+        <nav class="menu">
+          <a class="cabecalho__logo" href="#"><img src="assets/img/logo.png" alt="Kaya Hina"></a>
+          <a href="admin-inicio.html">Início</a>
+          <a href="admin-dependentes.html">Dependentes</a>
+          <a href="admin-manutencoes.html">Manutenções</a>
+          <a href="listarResidencias.html">Residências</a>
+          <a href="listarFacturas.html">Facturas</a>
+          <a href="admin-leituras-agua.html">Leituras de água</a>
+          <a href="admin-arrendamentos.html" class="ativo">Arrendamentos</a>
+          <a href="admin-avisos.html">Avisos e comunicados</a>
+          <a href="listarUtilizadores.html">Utilizadores</a>
+          <a href="logout.html">Sair</a>
+        </nav>
+      </div>
+      <div class="utilizador"><strong></strong>Administrador</div>
+    </div>
+  </header>
+  <main class="contentor">
+    <p class="subtitulo-pagina">Gestão administrativa</p>
+    <h1 class="titulo-pagina">Arrendamentos</h1>
+    <div class="ferramentas"><label class="sr-only" for="pesquisa">Pesquisar</label><input id="pesquisa" class="campo campo--pesquisa" type="search"
+        placeholder="Adicione o conteúdo que deseja pesquisar"></div>
+    <div class="tabela-caixa">
+      <table class="tabela ">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>ID utilizador</th>
+            <th>Nome da residência</th>
+            <th>Data do arrendamento</th>
+            <th>Estado</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td colspan="6">SEM NENHUM ARRENDAMENTO REGISTADO</td>
+            </tr>
+          
+            
+              <tr>
+                <td></td>
+                <td></td>
+                <td>Residencia</td>
+                <td></td>
+                <td></td>
+                <td>
+                  <div class="acoes">
+                    <a href="#editar-" class="acao" aria-label="Editar arrendamento"><i class="ph ph-pencil-simple"></i></a>
+                    <a href="#remover-" class="acao acao--remover" aria-label="Remover arrendamento"><i class="ph ph-trash"></i></a>
+                  </div>
+                </td>
+              </tr>
+          
+        </tbody>
+      </table>
+
+      
+        <!-- MODAL EDITAR-->
+        <div class="sobreposicao" id="editar-">
+          <a class="sobreposicao__fechar" href="#" aria-label="Fechar"></a>
+          <form class="modal" method="post">
+            <a class="modal__fechar" href="#" aria-label="Fechar">&times;</a>
+            <h1 class="modal__titulo">Editar arrendamento</h1>
+            <div class="modal__grade">
+              <div class="modal__campo">
+                <label>Data do arrendamento</label>
+                <input class="campo" name="data" type="date" value="">
+              </div>
+              <div class="modal__campo">
+                <label>Estado</label>
+                <select class="campo" name="estado">
+                  <option >Ativo</option>
+                  <option >Suspenso</option>
+                  <option >Destico</option>
+                </select>
+              </div>
+            </div>
+            <input type="hidden" name="id" value="">
+            <div class="modal__acoes">
+              <button class="botao" type="submit" name="guardar">Guardar alterações</button>
+              <a class="botao botao--claro" href="#">Cancelar</a>
+            </div>
+          </form>
+        </div>
+        <!-- fim da class modal -->
+      
+
+      
+        <!-- MODAL REMOVER-->
+        <div class="sobreposicao" id="remover-">
+          <a class="sobreposicao__fechar" href="#" aria-label="Fechar"></a>
+          <form class="modal" method="post">
+            <a class="modal__fechar" href="#" aria-label="Fechar">&times;</a>
+            <h1 class="modal__titulo">Remover arrendamento</h1>
+            <p>Tem a certeza que deseja remover o arrendamento <strong></strong>?</p>
+            <input type="hidden" name="id" value="">
+            <div class="modal__acoes">
+              <button class="botao" type="submit" name="remover">Remover</button>
+              <a class="botao botao--claro" href="#">Cancelar</a>
+            </div>
+          </form>
+        </div>
+        <!-- fim da class modal -->
+      
+
+    </div>
+  </main>
+</body>
+
+</html>

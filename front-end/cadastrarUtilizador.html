@@ -1,33 +1,4 @@
-﻿<?php
 
-include_once(__DIR__ . "/../back-end/Controller/utilizadorController.php");
-
-if (isset($_POST['gravar'])) {
-  if (
-    !empty($_POST['nome'])
-    && !empty($_POST['senha'])
-    && !empty($_POST['nr-bi'])
-    && !empty($_POST['email'])
-    && !empty($_POST['telefone'])
-    && !empty($_POST['estado'])
-    && !empty($_POST['perfil'])
-  ) {
-    $utilizador = new Utilizador(
-      null,
-      $_POST['nome'],
-      $_POST['senha'],
-      $_POST['nr-bi'],
-      $_POST['email'],
-      $_POST['telefone'],
-      $_POST['estado'],
-      $_POST['perfil']
-    );
-
-    criacaoUtilizador($utilizador);
-  }
-}
-
-?>
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -47,16 +18,16 @@ if (isset($_POST['gravar'])) {
       <div class="cabecalho__linha">
         <nav class="menu">
           <a class="cabecalho__logo" href="#"><img src="assets/img/logo.png" alt="Kaya Hina"></a>
-          <a href="admin-inicio.php">Início</a>
-          <a href="admin-dependentes.php">Dependentes</a>
-          <a href="admin-manutencoes.php">Manutenções</a>
-          <a href="listarResidencias.php">Residências</a>
-          <a href="listarFacturas.php">Facturas</a>
-          <a href="admin-leituras-agua.php">Leituras de água</a>
-          <a href="admin-arrendamentos.php">Arrendamentos</a>
-          <a href="admin-avisos.php">Avisos e comunicados</a>
-          <a href="listarUtilizadores.php">Utilizadores</a>
-          <a href="logout.php">Sair</a>
+          <a href="admin-inicio.html">Início</a>
+          <a href="admin-dependentes.html">Dependentes</a>
+          <a href="admin-manutencoes.html">Manutenções</a>
+          <a href="listarResidencias.html">Residências</a>
+          <a href="listarFacturas.html">Facturas</a>
+          <a href="admin-leituras-agua.html">Leituras de água</a>
+          <a href="admin-arrendamentos.html">Arrendamentos</a>
+          <a href="admin-avisos.html">Avisos e comunicados</a>
+          <a href="listarUtilizadores.html">Utilizadores</a>
+          <a href="logout.html">Sair</a>
         </nav>
       </div>
       <div class="utilizador"><strong>Gil Tembe</strong>Administrador</div>
@@ -69,13 +40,13 @@ if (isset($_POST['gravar'])) {
         <p class="subtitulo-pagina">Gestão administrativa</p>
         <h1 class="cadastro-residencia__titulo">Registar utilizador</h1>
       </div>
-      <a class="botao botao--claro" href="listarUtilizadores.php">
+      <a class="botao botao--claro" href="listarUtilizadores.html">
         <i class="ph ph-list-bullets" aria-hidden="true"></i>
         Visualizar Utilizadores
       </a>
     </div>
 
-    <form class="cadastro-residencia__grade" action="cadastrarUtilizador.php" method="post">
+    <form class="cadastro-residencia__grade" action="cadastrarUtilizador.html" method="post">
       <section class="cadastro-cartao" aria-labelledby="titulo-dados-pessoais">
         <h2 class="cadastro-cartao__titulo" id="titulo-dados-pessoais">Dados pessoais</h2>
 

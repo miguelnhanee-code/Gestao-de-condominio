@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <link rel="stylesheet" href="css/admin-inicio.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início – Administrador | Kaya Hina</title>
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+  <div class="dashboard">
+    <header class="cabecalho">
+      <div class="contentor">
+        <div class="cabecalho__linha">
+          <nav class="menu">
+            <a class="cabecalho__logo" href="#"><img src="assets/img/logo.png" alt="Kaya Hina"></a>
+            <a href="admin-inicio.html" class="ativo">Início</a>
+            <a href="admin-dependentes.html">Dependentes</a>
+            <a href="admin-manutencoes.html">Manutenções</a>
+            <a href="listarResidencias.html">Residências</a>
+            <a href="listarFacturas.html">Facturas</a>
+            <a href="admin-leituras-agua.html">Leituras de água</a>
+            <a href="admin-arrendamentos.html">Arrendamentos</a>
+            <a href="admin-avisos.html">Avisos e comunicados</a>
+            <a href="listarUtilizadores.html">Utilizadores</a>
+            <a href="logout.html">Sair</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="contentor">
+      <section class="boas-vindas" aria-labelledby="titulo-boas-vindas">
+        <div>
+          <p>Painel administrativo</p>
+          <p class="subtitulo-pagina">Gestão administrativa</p>
+          <h1 id="titulo-boas-vindas">Olá, !</h1>
+        </div>
+      </section>
+
+      
+        <p role="alert">Não foi possível carregar todos os dados do painel. Tente novamente mais tarde.</p>
+      
+
+      <section class="indicadores" aria-label="Resumo administrativo">
+        <article class="indicador">
+          <div class="indicador__topo"><span>Pedidos pendentes</span><span class="indicador__icone"><i class="ph ph-list-checks" aria-hidden="true"></i></span></div>
+          <strong></strong>
+        </article>
+        <article class="indicador">
+          <div class="indicador__topo"><span>Residências livres</span><span class="indicador__icone"><i class="ph ph-house" aria-hidden="true"></i></span></div>
+          <strong></strong>
+        </article>
+        <article class="indicador">
+          <div class="indicador__topo"><span>Pagamentos pendentes</span><span class="indicador__icone"><i class="ph ph-wallet" aria-hidden="true"></i></span></div>
+          <strong></strong>
+        </article>
+        <article class="indicador">
+          <div class="indicador__topo"><span>Manutenções em curso</span><span class="indicador__icone"><i class="ph ph-wrench" aria-hidden="true"></i></span></div>
+          <strong></strong>
+        </article>
+      </section>
+
+      <!-- <div class="painel-principal">
+        <section class="cartao grafico-cartao" aria-labelledby="titulo-manutencoes">
+          <div class="cartao__cabecalho">
+            <div>
+              <p class="eyebrow">Atividade</p>
+              <h2 id="titulo-manutencoes">Pedidos por mês</h2>
+            </div>
+          </div>
+          <div class="grafico" id="grafico-manutencoes" data-meses="">
+            <div class="eixo-y" aria-hidden="true"></div>
+            <div class="grafico__area" aria-label="Pedidos de manutenção nos últimos sete meses"></div>
+          </div>
+        </section>
+
+        <section class="cartao vendas" aria-labelledby="titulo-pagamentos">
+          <div class="cartao__cabecalho">
+            <div>
+              <p class="eyebrow">Financeiro</p>
+              <h2 id="titulo-pagamentos">Pagamentos recentes</h2>
+            </div><a href="listarFacturas.html">Ver todos</a>
+          </div>
+          <div class="vendas__lista">
+              
+                <p>Não foi possível carregar os pagamentos.</p>
+              
+              <p>Não há pagamentos registados.</p>
+            
+              
+                <article class="venda">
+                  <div class="venda__miniatura venda__miniatura--"><i class="ph " aria-hidden="true"></i></div>
+                  <div class="venda__dados">
+                    <strong>Factura #</strong>
+                    <span> ·  · </span>
+                  </div>
+                  <span class="venda__valor"></span>
+                </article>
+              
+            
+          </div>
+        </section>
+      </div> -->
+
+    </main>
+  </div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/dashboard-graficos.js"></script>
+</body>
+
+</html>

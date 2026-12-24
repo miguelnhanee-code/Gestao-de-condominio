@@ -1,29 +1,4 @@
-﻿  <?php
-
-  include_once(__DIR__ . "/../back-end/Controller/residenciaController.php");
-
-
-  if (isset($_POST['gravar'])) {
-    if (!empty($_POST['tipologia']) && !empty($_POST['valor-mensal']) && !empty($_POST['numero-contador'])) {
-      $foto = guardarImagem("imagem-principal");
-      $valorMensal = str_replace(",", ".", str_replace(".", "", $_POST['valor-mensal']));
-
-      $residencia = new Residencia(null, $_POST['tipologia'], $_POST['descricao'], $valorMensal, $_POST['numero-contador'], $foto, "Disponível");
-      criacaoResidencia($residencia);
-
-      $idResidencia = ultimoIdResidencia();
-      if ($idResidencia > 0) {
-        for ($i = 1; $i <= 3; $i++) {
-          $caminho = guardarImagem("imagem-extra-$i");
-          if ($caminho !== "") {
-            criacaoImagemResidencia($idResidencia, $caminho, $i);
-          }
-        }
-      }
-    }
-  }
-
-  ?>
+  
 
   <!DOCTYPE html>
   <html lang="pt">
@@ -44,16 +19,16 @@
         <div class="cabecalho__linha">
           <nav class="menu">
             <a class="cabecalho__logo" href="#"><img src="assets/img/logo.png" alt="Kaya Hina"></a>
-            <a href="admin-inicio.php">Início</a>
-            <a href="admin-dependentes.php">Dependentes</a>
-            <a href="admin-manutencoes.php">Manutenções</a>
-            <a href="listarResidencias.php" class="ativo">Residências</a>
-            <a href="listarFacturas.php">Facturas</a>
-            <a href="admin-leituras-agua.php">Leituras de água</a>
-            <a href="admin-arrendamentos.php">Arrendamentos</a>
-            <a href="admin-avisos.php">Avisos e comunicados</a>
-            <a href="listarUtilizadores.php">Utilizadores</a>
-            <a href="logout.php">Sair</a>
+            <a href="admin-inicio.html">Início</a>
+            <a href="admin-dependentes.html">Dependentes</a>
+            <a href="admin-manutencoes.html">Manutenções</a>
+            <a href="listarResidencias.html" class="ativo">Residências</a>
+            <a href="listarFacturas.html">Facturas</a>
+            <a href="admin-leituras-agua.html">Leituras de água</a>
+            <a href="admin-arrendamentos.html">Arrendamentos</a>
+            <a href="admin-avisos.html">Avisos e comunicados</a>
+            <a href="listarUtilizadores.html">Utilizadores</a>
+            <a href="logout.html">Sair</a>
           </nav>
         </div>
         <div class="utilizador"><strong>Gil Tembe</strong>Administrador</div>
@@ -66,7 +41,7 @@
           <p class="subtitulo-pagina">Gestão administrativa</p>
           <h1 class="cadastro-residencia__titulo">Registar residência</h1>
         </div>
-        <a class="botao botao--claro" href="listarResidencias.php">
+        <a class="botao botao--claro" href="listarResidencias.html">
           <i class="ph ph-list-bullets" aria-hidden="true"></i>
           Visualizar residências
         </a>

@@ -1,16 +1,4 @@
-﻿<?php
 
-include_once(__DIR__ . "/../back-end/Controller/utilizadorController.php");
-
-if (isset($_GET['remover'])) {
-  remocaoUtilizador($_GET['remover']);
-  header('Location: listarUtilizadores.php');
-  exit;
-}
-
-$utilizadores = listarUtilizador();
-
-?>
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -30,16 +18,16 @@ $utilizadores = listarUtilizador();
       <div class="cabecalho__linha">
         <nav class="menu">
           <a class="cabecalho__logo" href="#"><img src="assets/img/logo.png" alt="Kaya Hina"></a>
-          <a href="admin-inicio.php">Início</a>
-          <a href="admin-dependentes.php">Dependentes</a>
-          <a href="admin-manutencoes.php">Manutenções</a>
-          <a href="listarResidencias.php">Residências</a>
-          <a href="listarFacturas.php">Facturas</a>
-          <a href="admin-leituras-agua.php">Leituras de água</a>
-          <a href="admin-arrendamentos.php">Arrendamentos</a>
-          <a href="admin-avisos.php">Avisos e comunicados</a>
-          <a href="listarUtilizadores.php" class="ativo">Utilizadores</a>
-          <a href="logout.php">Sair</a>
+          <a href="admin-inicio.html">Início</a>
+          <a href="admin-dependentes.html">Dependentes</a>
+          <a href="admin-manutencoes.html">Manutenções</a>
+          <a href="listarResidencias.html">Residências</a>
+          <a href="listarFacturas.html">Facturas</a>
+          <a href="admin-leituras-agua.html">Leituras de água</a>
+          <a href="admin-arrendamentos.html">Arrendamentos</a>
+          <a href="admin-avisos.html">Avisos e comunicados</a>
+          <a href="listarUtilizadores.html" class="ativo">Utilizadores</a>
+          <a href="logout.html">Sair</a>
         </nav>
       </div>
       <div class="utilizador"><strong>Gil Tembe</strong>Administrador</div>
@@ -52,7 +40,7 @@ $utilizadores = listarUtilizador();
         <p class="subtitulo-pagina">Gestão administrativa</p>
         <h1>Utilizadores</h1>
       </div>
-      <a class="botao" href="cadastrarUtilizador.php">
+      <a class="botao" href="cadastrarUtilizador.html">
         <i class="ph ph-plus" aria-hidden="true"></i>
         Registar utilizadores
       </a>
@@ -73,18 +61,18 @@ $utilizadores = listarUtilizador();
           </tr>
         </thead>
         <tbody>
-          <?php foreach ($utilizadores as $utilizador) { ?>
+          
             <tr>
-              <td><strong><?= $utilizador->getIdUtilizador() ?></strong></td>
-              <td><?= $utilizador->getNome() ?></td>
-              <td><?= $utilizador->getNr_bi() ?></td>
-              <td><?= $utilizador->getEmail() ?></td>
-              <td><?= $utilizador->getTelefone() ?></td>
-              <td><span class="estado"><?= $utilizador->getEstado() ?></span></td>
-              <td><?= $utilizador->getPerfil() ?></td>
+              <td><strong></strong></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td><span class="estado"></span></td>
+              <td></td>
               <td>
                 <div class="acoes">
-                  <a href="listarUtilizadores.php?remover=<?= $utilizador->getIdUtilizador() ?>"
+                  <a href="listarUtilizadores.html?remover="
                     onclick="return confirm('Tem a certeza que deseja remover este utilizador?');"
                     class="acao acao--remover" aria-label="Remover utilizador">
                     <i class="ph ph-trash"></i>
@@ -92,7 +80,7 @@ $utilizadores = listarUtilizador();
                 </div>
               </td>
             </tr>
-          <?php } ?>
+          
         </tbody>
       </table>
     </div>

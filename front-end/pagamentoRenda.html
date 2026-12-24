@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Efectuar Pagamento da Renda | Kaya wa Hina</title>
+    <link rel="stylesheet" href="css/residente-pagamentos.css">
+    <link rel="stylesheet" href="css/pagamento.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <main class="contentor pagina-pagamento">
+        <header class="cabecalho-pagina cabecalho-pagamento">
+            <div>
+                <h1 class="titulo-pagina">EFECTUAR PAGAMENTO</h1>
+            </div>
+            <div class="acoes-cabecalho-pagamento">
+                <a href="pagamentoRenda.html?cancelar=1">Voltar</a>
+            </div>
+        </header>
+
+        <div class="pagamento-grelha">
+            <section class="cartao cartao-resumo">
+                <div class="cartao-titulo">
+                    <h2 id="titulo-resumo">RESUMO DO ARRENDAMENTO</h2>
+                </div>
+
+                <div class="resumo-detalhes">
+                    <div class="resumo-linha">
+                        <p class="resumo-rotulo">Residência</p>
+                        <p class="resumo-valor"> · Residência </p>
+                        <br>
+                    </div>
+                    <div class="resumo-linha">
+                        <p class="resumo-rotulo">Responsável / Arrendatário</p>
+                        <p class="resumo-valor"></p>
+                        <br>
+                    </div>
+                </div>
+                <div>
+                    <p> Taxa Mensal</p>
+                    <p> <small>MT</small></p>
+                </div>
+            </section>
+
+            <section class="cartao cartao-formulario" aria-labelledby="titulo-formulario">
+                <h2 id="titulo-formulario">DADOS DO PAGAMENTO</h2>
+                
+                    <p role="alert"></p>
+                
+                <form method="post">
+                    <!-- CORRECÇÃO: envia o idFactura no POST -->
+                    <input type="hidden" name="idFactura" value="">
+
+                    <div class="campo-grupo">
+                        <label for="valor-pagamento">VALOR DO PAGAMENTO (MT) </label>
+                        <input class="campo" id="valor-pagamento" name="valor-pagamento" type="number" min="0.01" step="0.01"
+                            value="" required>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="metodo-pagamento">MÉTODO DE PAGAMENTO </label>
+                        <select class="campo" id="metodo-pagamento" name="metodo-pagamento" required>
+                            <option value="">Seleccione um método de pagamento</option>
+                            <option value="mpesa">M-Pesa</option>
+                            <option value="emola">e-Mola</option>
+                            <option value="mkesh">mKesh</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="telefone">NÚMERO DE TELEFONE </label>
+                        <input class="campo" id="telefone" name="telefone" type="tel" autocomplete="tel"
+                            placeholder="Ex: +258 84 123 4567" required>
+                    </div>
+                    <div class="acoes-formulario">
+                        <button class="botao" type="submit" name="gravar">EFECTUAR PAGAMENTO</button>
+                        <a class="botao" href="pagamentoRenda.html?cancelar=1">Cancelar</a>
+                    </div>
+                </form>
+
+            </section>
+        </div>
+        <section>
+            <a class="link-termos" href="termosAcordos.html" >Ler termos e acordos</a>
+
+            <label class="termos-declaracao" for="confirmar-termos">
+                <input id="confirmar-termos" type="checkbox" required>
+                <span>Declaro que li e compreendi o conteúdo deste documento e concordo com os termos e condições apresentados.</span>
+            </label>
+        </section>
+
+    </main>
+</body>
+
+</html>

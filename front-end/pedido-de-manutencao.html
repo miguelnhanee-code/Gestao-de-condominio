@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <link rel="stylesheet" href="css/pedido-de-manutencao.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitação de manutenção | Kaya Hina</title>
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+  <header class="cabecalho">
+    <div class="contentor">
+      <div class="cabecalho__linha">
+        <nav class="menu">
+          <a class="cabecalho__logo" href="#"><img src="assets/img/logo.png" alt="Kaya Hina"></a>
+          <a href="residente-inicio.html">Início</a>
+          <a href="residente-pagamentos.html">Pagamentos</a>
+          <a href="pedido-de-manutencao.html" class="ativo">Solicitar manutenção</a>
+          <a href="mensagens.html">Mensagens</a>
+          <a href="residente-consumo-energia.html">Consumo de energia</a>
+          <a href="logout.html">Sair</a>
+        </nav>
+        <div class="utilizador"><strong></strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="contentor">
+    <div class="cabecalho-pagina">
+      <h1 class="titulo-pagina">Solicitação de manutenção</h1>
+      <a class="botao" href="#modal-manutencao">
+        <i class="ph ph-plus" aria-hidden="true"></i>
+        Novo pedido
+      </a>
+    </div>
+
+    <div class="tabela-caixa">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Descrição</th>
+            <th>Data</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          
+            
+              
+              <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+            
+          
+          
+            <tr>
+              <td colspan="4">SEM NENHUM PEDIDO REGISTADO</td>
+            </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="sobreposicao" id="modal-manutencao">
+    <a class="sobreposicao__fechar" href="#" aria-label="Fechar modal"></a>
+    <form class="modal" method="post">
+      <a class="modal__fechar" href="#" aria-label="Fechar modal">&times;</a>
+      <h2 class="modal__titulo">Novo pedido de manutenção</h2>
+      <label for="descricao">Descrição do problema</label>
+      <textarea class="campo" id="descricao" name="descricao" placeholder="Descreva o problema..." required></textarea>
+      <div class="modal__acoes">
+        <button class="botao" type="submit" name="gravar">Enviar pedido</button>
+        <a class="botao botao--claro" href="#">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</body>
+
+</html>

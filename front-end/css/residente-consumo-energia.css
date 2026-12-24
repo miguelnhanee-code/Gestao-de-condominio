@@ -239,12 +239,12 @@ select.campo:has(option[value=""]:checked) {
   border-color: #111;
 }
 
-.menu a[href="logout.php"] {
+.menu a[href="logout.html"] {
   background: #e53935;
   color: #fff;
 }
 
-.menu a[href="logout.php"]:hover {
+.menu a[href="logout.html"]:hover {
   background: #c62828;
   border-color: #c62828;
 }

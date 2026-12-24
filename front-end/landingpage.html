@@ -1,7 +1,4 @@
-<?php
-include_once(__DIR__ . "/../back-end/Controller/residenciaController.php");
-$residencias = listarResidencia();
-?>
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -32,7 +29,7 @@ $residencias = listarResidencia();
         <li><a href="#sobre">Sobre nós</a></li>
         <li><a href="#arrendar">Arrendar</a></li>
         <li><a href="#contactos">Contactos</a></li>
-        <li><a href="login.php">Iniciar sessão</a></li>
+        <li><a href="login.html">Iniciar sessão</a></li>
       </ul>
     </nav>
   </header>
@@ -73,23 +70,19 @@ $residencias = listarResidencia();
       <div class="carousel" aria-label="Residências disponíveis para arrendar">
         <div class="carousel__track">
 
-          <?php foreach ($residencias as $residencia): ?>
-              <?php
-              $foto = $residencia->getFoto() ?: "assets/img/casa-capa.jpg";
-              $valor = htmlspecialchars($residencia->getValorMensal(), ENT_QUOTES, "UTF-8");
-              $estado = htmlspecialchars($residencia->getEstado(), ENT_QUOTES, "UTF-8");
-              ?>
+          
+              
               <article class="card">
-                <img class="card__image" src="<?= htmlspecialchars($foto, ENT_QUOTES, "UTF-8") ?>" alt="Residência">
+                <img class="card__image" src="" alt="Residência">
                 <div class="card__info">
-                  <p class="card__price"><?= $valor ?> MZN</p>
+                  <p class="card__price"> MZN</p>
                   <ul class="card__features">
-                    <li><i class="ph-light ph-info" aria-hidden="true"></i><span><?= $estado ?></span></li>
+                    <li><i class="ph-light ph-info" aria-hidden="true"></i><span></span></li>
                   </ul>
-                  <a class="card__button" href="casa.php?id=<?= (int) $residencia->getIdResidencia() ?>">Ver detalhes</a>
+                  <a class="card__button" href="casa.html?id=">Ver detalhes</a>
                 </div>
               </article>
-          <?php endforeach; ?>
+          
 
         </div>
       </div>
@@ -109,8 +102,8 @@ $residencias = listarResidencia();
         <a href="#sobre">Sobre nós</a>
         <a href="#arrendar">Arrendar uma residência</a>
         <a href="#contactos">Contactos</a>
-        <a href="criar-conta.php">Criar conta</a>
-        <a href="login.php">Iniciar sessão</a>
+        <a href="criar-conta.html">Criar conta</a>
+        <a href="login.html">Iniciar sessão</a>
 
 
       </nav>

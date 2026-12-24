@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <link rel="stylesheet" href="css/tecnico-manutencoes.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manutenções – Técnico | Kaya Hina</title>
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+  <header class="cabecalho">
+    <div class="contentor">
+      <div class="cabecalho__linha">
+        <nav class="menu"><a class="cabecalho__logo" href="#"><img src="assets/img/logo.png" alt="Kaya Hina"></a>
+          <a href="tecnico-inicio.html">Início</a>
+          <a href="tecnico-manutencoes.html" class="ativo">Manutenções</a>
+          <a href="logout.html">Sair</a>
+          <!-- <a href="mensagens.html">Mensagens</a> -->
+        </nav>
+
+      </div>
+      <div class="utilizador utilizador--bloco"><strong></strong>Técnico de manutenção</div>
+    </div>
+  </header>
+  <main class="contentor">
+    <h1 class="titulo-pagina">Manutenções</h1>
+    <div class="ferramentas"><label class="sr-only" for="pesquisa">Pesquisar</label><input id="pesquisa" class="campo campo--pesquisa" type="search" placeholder="Adicione o conteúdo que deseja pesquisar"></div>
+    <div class="tabela-caixa">
+      <!-- <table class="tabela ">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>ID utilizador</th>
+            <th>ID da residência</th>
+            <th>Data</th>
+            <th>Estado</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td colspan="6">SEM NENHUM PEDIDO DE MANUTENÇÃO REGISTADO</td>
+            </tr>
+          
+            
+              <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>
+                  <a class="botao botao--pequeno" href="#detalhes-">Ver detalhes</a>
+                  <a class="botao botao--claro botao--pequeno" href="#estado-">Alterar estados</a>
+                </td>
+              </tr>
+          
+        </tbody>
+      </table> -->
+
+      
+        <!-- MODAL DETALHES-->
+        <div class="modalFundo" id="detalhes-">
+          <div class="modalCaixa">
+            <div class="modalTopo">
+              <h2 class="titulo">Detalhes do pedido</h2>
+              <!-- <a href="#" class="modalFechar">x</a> -->
+            </div>
+            <div class="campo">
+              <p><strong>ID do pedido:</strong> </p>
+              <p><strong>ID utilizador:</strong> </p>
+              <p><strong>ID da residência:</strong> </p>
+              <p><strong>Descrição:</strong> </p>
+              <p><strong>Data:</strong> </p>
+              <p><strong>Estado:</strong> </p>
+
+              <!-- <div class="campo">
+                <div class="campoTipo">
+                  <label class="label"><strong>Estado</strong></label>
+                </div> -->
+                <form method="post">
+                   <label class="label"><strong>Estado</strong></label>
+                  <select name="estado" class="campo">
+                    <option value="Aceite" >Aceite</option>
+                    <option value="Rejeitado" >Rejeitado</option>
+                    <option value="Concluído" >Concluído</option>
+                  </select>
+                  <input type="hidden" name="id" value="">
+                  <div class="acao">
+                    <button name="guardar" type="submit" class="botao">Guardar</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- fim da class modal -->
+      
+
+
+
+
+    </div>
+  </main>
+</body>
+
+</html>

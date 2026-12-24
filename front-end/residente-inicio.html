@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <link rel="stylesheet" href="css/residente-inicio.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início – Residente | Kaya Hina</title>
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+  <div class="dashboard">
+    <header class="cabecalho">
+      <div class="contentor">
+        <div class="cabecalho__linha">
+          <nav class="menu">
+            <a class="cabecalho__logo" href="#"><img src="assets/img/logo.png" alt="Kaya Hina"></a>
+            <a href="residente-inicio.html" class="ativo">Início</a>
+            <a href="residente-pagamentos.html">Pagamentos</a>
+            <a href="pedido-de-manutencao.html">Solicitar manutenção</a>
+            <a href="mensagens.html">Mensagens</a>
+            <a href="residente-consumo-energia.html">Consumo de energia</a>
+            <a href="logout.html">Sair</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="contentor">
+      <section class="boas-vindas" aria-labelledby="titulo-boas-vindas">
+        <div>
+          <p>Área do residente</p>
+          <h1 id="titulo-boas-vindas">Olá, !</h1>
+          
+            <p>Residência ativa:  · #</p>
+          
+        </div>
+      </section>
+
+      
+        <p role="alert">Não foi possível carregar todos os dados do painel. Tente novamente mais tarde.</p>
+      
+
+      <section class="indicadores" aria-label="Resumo do residente">
+        <article class="indicador">
+          <div class="indicador__topo">
+            <span>Mensagens recebidas</span>
+            <span class="indicador__icone">
+              <i class="ph ph-envelope" aria-hidden="true"></i>
+            </span></div>
+            <strong></strong>
+        </article>
+        <article class="indicador">
+          <div class="indicador__topo"><span>Pagamentos pendentes</span><span class="indicador__icone"><i class="ph ph-wallet" aria-hidden="true"></i></span></div><strong></strong>
+        </article>
+        <article class="indicador">
+          <div class="indicador__topo"><span>Pedidos de manutenção</span><span class="indicador__icone"><i class="ph ph-wrench" aria-hidden="true"></i></span></div><strong></strong>
+        </article>
+        <article class="indicador">
+          <div class="indicador__topo"><span>Dependentes</span><span class="indicador__icone"><i class="ph ph-users" aria-hidden="true"></i></span></div><strong></strong>
+        </article>
+      </section>
+
+      <div class="painel-principal">
+      
+      </div>
+
+    </main>
+  </div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/dashboard-graficos.js"></script>
+</body>
+
+</html>
