@@ -7,7 +7,9 @@ class ArrendamentoController
 {
     private Arrendamento $arrendamento;
 
-    public function __construct() {}
+    public function __construct()
+    {
+    }
 
     public function listarArrendamento()
     {
@@ -29,7 +31,7 @@ class ArrendamentoController
         }
 
         $this->arrendamento = new Arrendamento(
-            $arrendamento['idArrendamento'],
+            null,
             $arrendamento['idUtilizador'],
             $arrendamento['idResidencia'],
             $arrendamento['data_arrendamento'],
@@ -38,49 +40,46 @@ class ArrendamentoController
 
         if ($this->arrendamento->save()) {
             return msgReturn("Sucesso! Arrendamento adicionado", 1);
+        } else {
+            return msgReturn("Erro! Não consegui adicionar arrendamento", 0);
         }
-
-        return msgReturn("Erro! Não consegui adicionar arrendamento", 0);
     }
 
     public function edicaoArrendamento($idArrendamento, $arrendamento)
     {
         $this->arrendamento = Arrendamento::getArrendamento($idArrendamento);
+
         if ($this->arrendamento == null) {
             return msgReturn("Erro! Arrendamento não encontrado", 0);
         }
 
-        if (Arrendamento::verificarResidenciaAtiva(
-            $arrendamento['idResidencia'],
-            $idArrendamento
-        )) {
+        if (Arrendamento::verificarResidenciaAtiva($this->arrendamento->getIdResidencia(), $idArrendamento)) {
             return msgReturn("Esta residência já se encontra arrendada", 0);
         }
 
-        $this->arrendamento->setIdUtilizador($arrendamento['idUtilizador']);
-        $this->arrendamento->setIdResidencia($arrendamento['idResidencia']);
         $this->arrendamento->setData_arrendamento($arrendamento['data_arrendamento']);
         $this->arrendamento->setEstado($arrendamento['estado']);
 
         if ($this->arrendamento->update()) {
             return msgReturn("Sucesso! Arrendamento actualizado", 1);
+        } else {
+            return msgReturn("Erro! Não consegui actualizar arrendamento", 0);
         }
-
-        return msgReturn("Erro! Não consegui actualizar arrendamento", 0);
     }
 
     public function remocaoArrendamento($idArrendamento)
     {
         $this->arrendamento = Arrendamento::getArrendamento($idArrendamento);
+
         if ($this->arrendamento == null) {
             return msgReturn("Erro! Arrendamento não encontrado", 0);
         }
 
         if ($this->arrendamento->deleta()) {
             return msgReturn("Sucesso! Arrendamento removido", 1);
+        } else {
+            return msgReturn("Erro! Não consegui remover arrendamento", 0);
         }
-
-        return msgReturn("Erro! Não consegui remover arrendamento", 0);
     }
 
     public function verificarArrendamento($idUtilizador)

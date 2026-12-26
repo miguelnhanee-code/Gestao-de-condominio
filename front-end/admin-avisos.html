@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -7,7 +6,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Emitir mensagens | Kaya Hina</title>
-
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 
@@ -43,6 +41,8 @@
       </a>
     </div>
 
+    <p id="resultado"></p>
+
     <div class="tabela-caixa">
       <table class="tabela">
         <thead>
@@ -51,23 +51,10 @@
             <th>Tipo</th>
             <th>Conteúdo</th>
             <th>Data</th>
+            <th>Ações</th>
           </tr>
         </thead>
-        <tbody>
-          
-            <tr>
-              <td colspan="4">SEM NENHUMA MENSAGEM REGISTADA</td>
-            </tr>
-          
-            
-              <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-          
-        </tbody>
+        <tbody id="lista-mensagens"></tbody>
       </table>
     </div>
   </main>
@@ -75,21 +62,41 @@
   <!-- MODAL NOVO -->
   <div class="sobreposicao" id="modal-nova-mensagem">
     <a class="sobreposicao__fechar" href="#" aria-label="Fechar modal"></a>
-    <form class="modal" action="#" method="post">
+    <form class="modal" id="form-mensagem">
       <a class="modal__fechar" href="#" aria-label="Fechar modal">&times;</a>
       <h2 class="modal__titulo">Nova mensagem</h2>
+      <input type="hidden" name="idUtilizador" value="13">
       <label for="tipo-mensagem">Tipo da mensagem</label>
-      <input class="campo" id="tipo-mensagem" name="tipo-mensagem" type="text"
-        placeholder="Tipo da mensagem">
+      <input class="campo" id="tipo-mensagem" name="tipo" type="text" maxlength="20" placeholder="Tipo da mensagem">
       <label for="conteudo-mensagem">Conteúdo da mensagem</label>
-      <textarea class="campo" id="conteudo-mensagem" name="conteudo-mensagem"
-        placeholder="Digite o conteúdo da mensagem"></textarea>
+      <textarea class="campo" id="conteudo-mensagem" name="conteudo" placeholder="Digite o conteúdo da mensagem"></textarea>
       <div class="modal__acoes">
-        <button class="botao" type="submit" name="gravar">Enviar</button>
+        <button class="botao" type="submit">Enviar</button>
         <a class="botao botao--claro" href="#">Cancelar</a>
       </div>
     </form>
   </div>
+
+  <!-- MODAL EDITAR -->
+  <div class="sobreposicao" id="modal-editar-mensagem">
+    <a class="sobreposicao__fechar" href="#" aria-label="Fechar modal"></a>
+    <form class="modal" id="form-editar">
+      <a class="modal__fechar" href="#" aria-label="Fechar modal">&times;</a>
+      <h2 class="modal__titulo">Editar mensagem</h2>
+      <input type="hidden" id="editar-id">
+      <label for="editar-tipo">Tipo da mensagem</label>
+      <input class="campo" id="editar-tipo" name="tipo" type="text" maxlength="20">
+      <label for="editar-conteudo">Conteúdo da mensagem</label>
+      <textarea class="campo" id="editar-conteudo" name="conteudo"></textarea>
+      <div class="modal__acoes">
+        <button class="botao" type="submit">Guardar</button>
+        <a class="botao botao--claro" href="#">Cancelar</a>
+      </div>
+    </form>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/admin-avisos.js"></script>
 </body>
 
 </html>

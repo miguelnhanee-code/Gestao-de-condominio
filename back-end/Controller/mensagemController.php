@@ -25,11 +25,11 @@ class MensagemController
     public function criacaoMensagem($mensagem)
     {
         $this->mensagem = new Mensagem(
-            $mensagem['idMensagem'],
+            null,
             $mensagem['idUtilizador'],
             $mensagem['tipo'],
             $mensagem['conteudo'],
-            $mensagem['data_envio']
+            date('Y-m-d')
         );
 
         if ($this->mensagem->save()) {
@@ -46,10 +46,8 @@ class MensagemController
             return msgReturn("Erro! Mensagem não encontrada", 0);
         }
 
-        $this->mensagem->setIdUtilizador($mensagem['idUtilizador']);
         $this->mensagem->setTipo($mensagem['tipo']);
         $this->mensagem->setConteudo($mensagem['conteudo']);
-        $this->mensagem->setData_envio($mensagem['data_envio']);
 
         if ($this->mensagem->update()) {
             return msgReturn("Sucesso! Mensagem actualizada", 1);

@@ -7,13 +7,8 @@ class LeituraAguaController
 {
     private LeituraAgua $leitura;
 
-    public function __construct() {}
-
-    public function calcularCustoAgua($idResidencia, $leituraAtual, $dataLeitura)
+    public function __construct()
     {
-        $leituraAnterior = (float) LeituraAgua::getLeituraAnterior($idResidencia, $dataLeitura);
-        $consumo = (float) $leituraAtual - $leituraAnterior;
-        return $consumo > 0 ? $consumo * 50 : 0;
     }
 
     public function listarLeituraAgua()
@@ -31,16 +26,14 @@ class LeituraAguaController
 
     public function criacaoLeituraAgua($leitura)
     {
-        $custo = isset($leitura['custo'])
-            ? $leitura['custo']
-            : $this->calcularCustoAgua(
-                $leitura['idResidencia'],
-                $leitura['leitura'],
-                $leitura['data_leitura']
-            );
+        $custo = $this->calcularCustoAgua(
+            $leitura['idResidencia'],
+            $leitura['leitura'],
+            $leitura['data_leitura']
+        );
 
         $this->leitura = new LeituraAgua(
-            $leitura['idLeituraAgua'],
+            null,
             $leitura['idResidencia'],
             $leitura['data_leitura'],
             $leitura['leitura'],
@@ -49,48 +42,56 @@ class LeituraAguaController
 
         if ($this->leitura->save()) {
             return msgReturn("Sucesso! Leitura de água adicionada", 1);
+        } else {
+            return msgReturn("Erro! Não consegui adicionar leitura de água", 0);
         }
-
-        return msgReturn("Erro! Não consegui adicionar leitura de água", 0);
     }
 
     public function edicaoLeituraAgua($idLeituraAgua, $leitura)
     {
         $this->leitura = LeituraAgua::getLeituraAgua($idLeituraAgua);
+
         if ($this->leitura == null) {
             return msgReturn("Erro! Leitura de água não encontrada", 0);
         }
 
+        $custo = $this->calcularCustoAgua(
+            $leitura['idResidencia'],
+            $leitura['leitura'],
+            $leitura['data_leitura']
+        );
+
         $this->leitura->setIdResidencia($leitura['idResidencia']);
         $this->leitura->setData_leitura($leitura['data_leitura']);
         $this->leitura->setLeitura($leitura['leitura']);
-        $custo = isset($leitura['custo'])
-            ? $leitura['custo']
-            : $this->calcularCustoAgua(
-                $leitura['idResidencia'],
-                $leitura['leitura'],
-                $leitura['data_leitura']
-            );
         $this->leitura->setCusto($custo);
 
         if ($this->leitura->update()) {
             return msgReturn("Sucesso! Leitura de água actualizada", 1);
+        } else {
+            return msgReturn("Erro! Não consegui actualizar leitura de água", 0);
         }
-
-        return msgReturn("Erro! Não consegui actualizar leitura de água", 0);
     }
 
     public function remocaoLeituraAgua($idLeituraAgua)
     {
         $this->leitura = LeituraAgua::getLeituraAgua($idLeituraAgua);
+
         if ($this->leitura == null) {
             return msgReturn("Erro! Leitura de água não encontrada", 0);
         }
 
         if ($this->leitura->deleta()) {
             return msgReturn("Sucesso! Leitura de água removida", 1);
+        } else {
+            return msgReturn("Erro! Não consegui remover leitura de água", 0);
         }
+    }
 
-        return msgReturn("Erro! Não consegui remover leitura de água", 0);
+    public function calcularCustoAgua($idResidencia, $leituraAtual, $dataLeitura)
+    {
+        $leituraAnterior = (float) LeituraAgua::getLeituraAnterior($idResidencia, $dataLeitura);
+        $consumo = (float) $leituraAtual - $leituraAnterior;
+        return $consumo > 0 ? $consumo * 50 : 0;
     }
 }

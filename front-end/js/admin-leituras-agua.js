@@ -1,0 +1,131 @@
+$.ajax({
+    url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=residencia",
+    method: "GET",
+    dataType: "json",
+})
+    .done(function (dados) {
+        dados.forEach(function (residencia) {
+            $(".select-residencia").append(`<option value="${residencia.idResidencia}">Residência ${residencia.idResidencia}</option>`);
+        });
+    })
+    .fail(function () {
+        $("#resultado").text("Residências não encontradas.");
+    });
+
+$.ajax({
+    url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=leituraAgua",
+    method: "GET",
+    dataType: "json",
+})
+    .done(function (dados) {
+        if (dados.length == 0) {
+            $("#lista-leituras").append(`<tr><td colspan="6">SEM NENHUMA LEITURA REGISTADA</td></tr>`);
+        }
+
+        dados.forEach(function (leitura) {
+
+            $("#lista-leituras").append(`
+             <tr class="item-leitura">
+                <td>${leitura.idLeituraAgua}</td>
+                <td class="residencia">Residência ${leitura.idResidencia}</td>
+                <td class="data">${leitura.data_leitura}</td>
+                <td class="valor">${leitura.leitura}</td>
+                <td class="custo">${leitura.custo}</td>
+                <td>
+                    <div class="acoes">
+                        <a href="#modal-editar-leitura" onclick="abrirEdicao(${leitura.idLeituraAgua})" class="acao" aria-label="Editar leitura"><i class="ph ph-pencil-simple"></i></a>
+                        <button type="button" onclick="removerLeitura(${leitura.idLeituraAgua})" class="acao acao--remover" aria-label="Remover leitura"><i class="ph ph-trash"></i></button>
+                    </div>
+                </td>
+            </tr> `);
+        });
+    })
+    .fail(function () {
+        $("#resultado").text("Leituras não encontradas.");
+    });
+
+$("#form-nova").on("submit", function (evento) {
+    evento.preventDefault();
+
+    $.ajax({
+        url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=leituraAgua&funcao=gravar",
+        method: "POST",
+        data: $(this).serialize(),
+        dataType: "json",
+    })
+        .done(function (dados) {
+            alert(dados.msg);
+            location.hash = "";
+            location.reload();
+        })
+        .fail(function () {
+            alert("Não foi possível registar a leitura.");
+        });
+});
+
+function abrirEdicao(id) {
+    $.ajax({
+        url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=leituraAgua&funcao=id&id=" + id,
+        method: "GET",
+        dataType: "json",
+    })
+        .done(function (leitura) {
+            $("#editar-id").val(leitura.idLeituraAgua);
+            $("#editar-residencia").val(leitura.idResidencia);
+            $("#editar-data").val(leitura.data_leitura);
+            $("#editar-leitura").val(leitura.leitura);
+        })
+        .fail(function () {
+            alert("Leitura não encontrada.");
+        });
+}
+
+$("#form-editar").on("submit", function (evento) {
+    evento.preventDefault();
+
+    $.ajax({
+        url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=leituraAgua&funcao=editar&id=" + $("#editar-id").val(),
+        method: "POST",
+        data: $(this).serialize(),
+        dataType: "json",
+    })
+        .done(function (dados) {
+            alert(dados.msg);
+            location.hash = "";
+            location.reload();
+        })
+        .fail(function () {
+            alert("Não foi possível actualizar a leitura.");
+        });
+});
+
+function removerLeitura(id) {
+    if (!confirm("Tem a certeza que deseja remover esta leitura?")) return;
+
+    $.ajax({
+        url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=leituraAgua&funcao=apagar&id=" + id,
+        method: "POST",
+        dataType: "json",
+    })
+        .done(function (dados) {
+            alert(dados.msg);
+            location.reload();
+        })
+        .fail(function () {
+            $("#resultado").text("Não foi possível remover a leitura.");
+        });
+}
+
+$("#pesquisa").on("input", function () {
+    let termoPesquisa = $(this).val().toLowerCase();
+
+    $("#lista-leituras .item-leitura").each(function () {
+        let conteudo = $(this).find(".residencia, .data, .valor, .custo").text().toLowerCase();
+
+        if (conteudo.includes(termoPesquisa)) {
+            $(this).show();
+        } else {
+            $(this).hide();
+        }
+    });
+});
