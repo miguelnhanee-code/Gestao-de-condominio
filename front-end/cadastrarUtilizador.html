@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -7,8 +6,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Registar utilizador | Kaya Hina</title>
-  
-  
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 
@@ -46,32 +43,30 @@
       </a>
     </div>
 
-    <form class="cadastro-residencia__grade" action="cadastrarUtilizador.html" method="post">
+    <p id="resultado"></p>
+
+    <form class="cadastro-residencia__grade" action="#" method="post">
       <section class="cadastro-cartao" aria-labelledby="titulo-dados-pessoais">
         <h2 class="cadastro-cartao__titulo" id="titulo-dados-pessoais">Dados pessoais</h2>
 
         <div class="campo-grupo">
           <label for="nome">Nome</label>
-          <input class="campo residencia-campo" id="nome" name="nome" type="text"
-            placeholder="Nome completo" required>
+          <input class="campo residencia-campo" id="nome" name="nome" type="text" placeholder="Nome completo" required>
         </div>
 
         <div class="campo-grupo">
           <label for="nr-bi">Número do BI</label>
-          <input class="campo residencia-campo" id="nr-bi" name="nr-bi" type="text"
-            placeholder="Ex: 110000000000A" required>
+          <input class="campo residencia-campo" id="nr-bi" name="nr_bi" type="text" placeholder="Ex: 110000000000A" required>
         </div>
 
         <div class="campo-grupo">
           <label for="email">E-mail</label>
-          <input class="campo residencia-campo" id="email" name="email" type="email"
-            placeholder="exemplo@email.com" required>
+          <input class="campo residencia-campo" id="email" name="email" type="email" placeholder="exemplo@email.com" required>
         </div>
 
         <div class="campo-grupo">
           <label for="telefone">Telefone</label>
-          <input class="campo residencia-campo" id="telefone" name="telefone" type="tel"
-            placeholder="Ex: +258 84 000 0000" required>
+          <input class="campo residencia-campo" id="telefone" name="telefone" type="tel" placeholder="840000000" required>
         </div>
       </section>
 
@@ -80,22 +75,21 @@
 
         <div class="campo-grupo">
           <label for="senha">Palavra-passe</label>
-          <input class="campo residencia-campo" id="senha" name="senha" type="password"
-            placeholder="Digite uma palavra-passe" required>
+          <input class="campo residencia-campo" id="senha" name="senha" type="password" placeholder="Digite uma palavra-passe" required>
         </div>
 
-        <div class="campo-grupo">
+        <!-- <div class="campo-grupo">
           <label for="estado">Estado</label>
           <select class="campo residencia-campo" id="estado" name="estado" required>
             <option value="" selected disabled>Selecione o estado</option>
             <option value="Ativo">Ativo</option>
             <option value="Inativo">Inativo</option>
           </select>
-        </div>
+        </div> -->
 
         <div class="campo-grupo">
           <label for="perfil">Perfil</label>
-          <select class="campo residencia-campo " id="perfil" name="perfil" required>
+          <select class="campo residencia-campo" id="perfil" name="perfil" required>
             <option value="" selected disabled>Selecione o perfil</option>
             <option value="Residente">Residente</option>
             <option value="Administrador">Administrador</option>
@@ -103,13 +97,14 @@
           </select>
         </div>
 
-        <button class="botao cadastro-residencia__botao" type="submit" name="gravar">
-          Registar utilizador
-        </button>
+        <button class="botao cadastro-residencia__botao" type="submit" name="gravar">Registar utilizador</button>
       </section>
     </form>
   </main>
+  
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/cadastrar-utilizador.js"></script>
 </body>
 
 </html>
-

@@ -22,27 +22,32 @@ class ResidenciaController
         }
     }
 
-    public function criacaoResidencia($residencia)
+    public function criacaoResidencia($dados)
     {
+        // 25.000,00 passa a 25000.00
+        $valorMensal = str_replace(",", ".", str_replace(".", "", $dados['valor-mensal']));
         $this->residencia = new Residencia(
-            $residencia['idResidencia'],
-            $residencia['tipologia'],
-            $residencia['descricao'],
-            $residencia['valor_mensal'],
-            $residencia['contador_agua'],
-            $residencia['foto'],
-            $residencia['estado']
+            null,
+            $dados['tipologia'],
+            $dados['descricao'],
+            $valorMensal,
+            $dados['numero-contador'],
+            $this->guardarImagem("imagem-principal"),
+            "Disponível"
         );
-
         $idResidencia = $this->residencia->save();
         if ($idResidencia) {
-            $this->residencia->setIdResidencia($idResidencia);
+            for ($i = 1; $i <= 3; $i++) {
+                $caminho = $this->guardarImagem("imagem-extra-$i");
+                if ($caminho !== "") {
+                    $this->criacaoImagemResidencia($idResidencia, $caminho, $i);
+                }
+            }
             return msgReturn("Sucesso! Residência adicionada", 1);
         }
-
         return msgReturn("Erro! Não consegui adicionar residência", 0);
     }
-
+    
     public function edicaoResidencia($idResidencia, $residencia)
     {
         $this->residencia = Residencia::getResidencia($idResidencia);

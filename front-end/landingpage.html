@@ -1,21 +1,25 @@
-
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kaya Hina – A tranquilidade tem endereço</title>
-  <meta name="description" content="Kaya Hina: condomínio residencial concebido para proporcionar conforto, segurança e tranquilidade.">
+  <meta name="description"
+    content="Kaya Hina: condomínio residencial concebido para proporcionar conforto, segurança e tranquilidade.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Mrs+Saint+Delafield&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
 
- <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
   <!-- navbar -->
@@ -35,7 +39,7 @@
   </header>
 
   <main>
-    
+
     <section class="hero" id="inicio">
       <img class="hero__image" src="assets/img/hero-landing.jpg" alt="Residência moderna do condomínio Kaya Hina">
       <div class="hero__content">
@@ -48,8 +52,13 @@
     <section class="about" id="sobre">
       <div class="about__text">
         <h2 class="about__title">Kaya wa Hina</h2>
-        <p>O Kaya Hina é um condomínio residencial concebido para proporcionar uma experiência de habitação confortável, segura e tranquila. O nosso compromisso é oferecer um espaço onde cada residente possa desfrutar de privacidade, bem-estar e qualidade de vida.</p>
-        <p>Mais do que disponibilizar residências, procuramos criar um ambiente acolhedor, organizado e harmonioso, pensado para responder às necessidades de quem procura um lugar especial para viver. Valorizamos o conforto, a segurança e a satisfação dos nossos residentes, trabalhando continuamente para proporcionar uma experiência de habitação agradável.</p>
+        <p>O Kaya Hina é um condomínio residencial concebido para proporcionar uma experiência de habitação confortável,
+          segura e tranquila. O nosso compromisso é oferecer um espaço onde cada residente possa desfrutar de
+          privacidade, bem-estar e qualidade de vida.</p>
+        <p>Mais do que disponibilizar residências, procuramos criar um ambiente acolhedor, organizado e harmonioso,
+          pensado para responder às necessidades de quem procura um lugar especial para viver. Valorizamos o conforto, a
+          segurança e a satisfação dos nossos residentes, trabalhando continuamente para proporcionar uma experiência de
+          habitação agradável.</p>
         <span class="about__line" aria-hidden="true"></span>
       </div>
     </section>
@@ -67,24 +76,9 @@
         <button class="filter__option" type="button">Tipo4</button>
       </div>
 
+      <p id="resultado"></p>
       <div class="carousel" aria-label="Residências disponíveis para arrendar">
-        <div class="carousel__track">
-
-          
-              
-              <article class="card">
-                <img class="card__image" src="" alt="Residência">
-                <div class="card__info">
-                  <p class="card__price"> MZN</p>
-                  <ul class="card__features">
-                    <li><i class="ph-light ph-info" aria-hidden="true"></i><span></span></li>
-                  </ul>
-                  <a class="card__button" href="casa.html?id=">Ver detalhes</a>
-                </div>
-              </article>
-          
-
-        </div>
+        <div class="carousel__track" id="lista-residencias"></div>
       </div>
     </section>
   </main>
@@ -94,7 +88,8 @@
     <div class="footer__grid">
       <div class="footer__brand">
         <img class="footer__logo" src="assets/img/logo-landing.png" alt="Kaya Hina">
-        <p>A tranquilidade tem endereço: descubra o conforto, a segurança e a qualidade de vida que merece, num espaço pensado para si e para a sua família.</p>
+        <p>A tranquilidade tem endereço: descubra o conforto, a segurança e a qualidade de vida que merece, num espaço
+          pensado para si e para a sua família.</p>
       </div>
 
       <nav class="footer__nav" aria-label="Rodapé">
@@ -104,18 +99,21 @@
         <a href="#contactos">Contactos</a>
         <a href="criar-conta.html">Criar conta</a>
         <a href="login.html">Iniciar sessão</a>
-
-
       </nav>
 
       <ul class="footer__contacts">
-        <li><i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i><a href="https://wa.me/258843667407">+258 843667407</a></li>
-        <li><i class="ph-light ph-envelope-simple" aria-hidden="true"></i><a href="mailto:kayahima@gmail.com">kayahima@gmail.com</a></li>
+        <li><i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i><a href="https://wa.me/258843667407">+258
+            843667407</a></li>
+        <li><i class="ph-light ph-envelope-simple" aria-hidden="true"></i><a
+            href="mailto:kayahima@gmail.com">kayahima@gmail.com</a></li>
         <li><i class="ph-light ph-phone-call" aria-hidden="true"></i><a href="tel:+258843667407">+258 843667407</a></li>
       </ul>
     </div>
     <hr class="footer__divider">
   </footer>
 
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/landingpage.js"></script>
 </body>
+
 </html>

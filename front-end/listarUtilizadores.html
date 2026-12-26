@@ -1,91 +1,130 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt">
+  <head>
+    <link rel="stylesheet" href="css/listarUtilizadores.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Utilizadores | Kaya Hina</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  </head>
 
-<head>
-  <link rel="stylesheet" href="css/listarUtilizadores.css" />
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Utilizadores | Kaya Hina</title>
-  
-  
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
-</head>
-
-<body>
-  <header class="cabecalho">
-    <div class="contentor">
-      <div class="cabecalho__linha">
-        <nav class="menu">
-          <a class="cabecalho__logo" href="#"><img src="assets/img/logo.png" alt="Kaya Hina"></a>
-          <a href="admin-inicio.html">Início</a>
-          <a href="admin-dependentes.html">Dependentes</a>
-          <a href="admin-manutencoes.html">Manutenções</a>
-          <a href="listarResidencias.html">Residências</a>
-          <a href="listarFacturas.html">Facturas</a>
-          <a href="admin-leituras-agua.html">Leituras de água</a>
-          <a href="admin-arrendamentos.html">Arrendamentos</a>
-          <a href="admin-avisos.html">Avisos e comunicados</a>
-          <a href="listarUtilizadores.html" class="ativo">Utilizadores</a>
-          <a href="logout.html">Sair</a>
-        </nav>
+  <body>
+    <header class="cabecalho">
+      <div class="contentor">
+        <div class="cabecalho__linha">
+          <nav class="menu">
+            <a class="cabecalho__logo" href="#"
+              ><img src="assets/img/logo.png" alt="Kaya Hina"
+            /></a>
+            <a href="admin-inicio.html">Início</a>
+            <a href="admin-dependentes.html">Dependentes</a>
+            <a href="admin-manutencoes.html">Manutenções</a>
+            <a href="listarResidencias.html">Residências</a>
+            <a href="listarFacturas.html">Facturas</a>
+            <a href="admin-leituras-agua.html">Leituras de água</a>
+            <a href="admin-arrendamentos.html">Arrendamentos</a>
+            <a href="admin-avisos.html">Avisos e comunicados</a>
+            <a href="listarUtilizadores.html" class="ativo">Utilizadores</a>
+            <a href="logout.html">Sair</a>
+          </nav>
+        </div>
+        <div class="utilizador"><strong>Gil Tembe</strong>Administrador</div>
       </div>
-      <div class="utilizador"><strong>Gil Tembe</strong>Administrador</div>
-    </div>
-  </header>
+    </header>
 
-  <main class="contentor residencias">
-    <div class="residencias__cabecalho">
-      <div>
-        <p class="subtitulo-pagina">Gestão administrativa</p>
-        <h1>Utilizadores</h1>
+    <main class="contentor residencias">
+      <div class="residencias__cabecalho">
+        <div>
+          <p class="subtitulo-pagina">Gestão administrativa</p>
+          <h1>Utilizadores</h1>
+        </div>
+        <a class="botao" href="cadastrarUtilizador.html">
+          <i class="ph ph-plus" aria-hidden="true"></i>
+          Registar utilizadores
+        </a>
       </div>
-      <a class="botao" href="cadastrarUtilizador.html">
-        <i class="ph ph-plus" aria-hidden="true"></i>
-        Registar utilizadores
-      </a>
-    </div>
 
-    <div class="tabela-caixa">
-      <table class="tabela">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Nome</th>
-            <th>N.º do BI</th>
-            <th>E-mail</th>
-            <th>Telefone</th>
-            <th>Estado</th>
-            <th>Perfil</th>
-            <th>Ações</th>
-          </tr>
-        </thead>
-        <tbody>
-          
+      <div class="residencias__ferramentas">
+        <label class="pesquisa-label">
+          <span class="sr-only">Pesquisar utilizadores</span>
+          <input
+            class="campo campo--pesquisa"
+            type="search"
+            placeholder="Pesquisar por nome, BI, e-mail ou perfil..."
+          />
+        </label>
+      </div>
+
+      <p id="resultado"></p>
+
+      <div class="tabela-caixa">
+        <table class="tabela">
+          <thead>
             <tr>
-              <td><strong></strong></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td><span class="estado"></span></td>
-              <td></td>
-              <td>
-                <div class="acoes">
-                  <a href="listarUtilizadores.html?remover="
-                    onclick="return confirm('Tem a certeza que deseja remover este utilizador?');"
-                    class="acao acao--remover" aria-label="Remover utilizador">
-                    <i class="ph ph-trash"></i>
-                  </a>
-                </div>
-              </td>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>N.º do BI</th>
+              <th>E-mail</th>
+              <th>Telefone</th>
+              <th>Perfil</th>
+              <th>Ações</th>
             </tr>
-          
-        </tbody>
-      </table>
+          </thead>
+          <tbody id="lista-utilizadores"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <span id="fechar" class="fechar-alvo"></span>
+    <div class="sobreposicao" id="modal-editar-utilizador">
+      <form class="modal" id="form-editar">
+        <a class="modal__fechar" href="#fechar" aria-label="Fechar">&times;</a>
+        <h1 class="modal__titulo">Editar utilizador</h1>
+        <p id="editar-resultado"></p>
+        <input type="hidden" id="editar-id" />
+        <div class="modal__grade">
+          <div class="modal__campo modal__campo--largo">
+            <label for="editar-nome">Nome</label>
+            <input
+              class="campo"
+              id="editar-nome"
+              name="nome"
+              type="text"
+              required
+            />
+          </div>
+          <div class="modal__campo">
+            <label for="editar-bi">Número do BI</label>
+            <input class="campo" id="editar-bi" type="text" disabled />
+          </div>
+          <div class="modal__campo">
+            <label for="editar-email">E-mail</label>
+            <input class="campo" id="editar-email" type="email" disabled />
+          </div>
+          <div class="modal__campo">
+            <label for="editar-telefone">Telefone</label>
+            <input
+              class="campo"
+              id="editar-telefone"
+              name="telefone"
+              type="tel"
+              required
+            />
+          </div>
+          <div class="modal__campo">
+            <label for="editar-perfil">Perfil</label>
+            <select class="campo" id="editar-perfil" name="perfil" required>
+              <option value="Residente">Residente</option>
+              <option value="Administrador">Administrador</option>
+              <option value="Tecnico">Tecnico</option>
+            </select>
+          </div>
+        </div>
+        <button class="botao" type="submit">Guardar alterações</button>
+      </form>
     </div>
-  </main>
-</body>
 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/listar-utilizadores.js"></script>
+  </body>
 </html>
-

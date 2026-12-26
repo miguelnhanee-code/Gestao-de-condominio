@@ -25,7 +25,7 @@ class DependentesController
     public function criacaoDependente($dependente)
     {
         $this->dependente = new Dependente(
-            $dependente['idDependente'],
+            null,
             $dependente['idUtilizador'],
             $dependente['nome'],
             $dependente['parentesco'],

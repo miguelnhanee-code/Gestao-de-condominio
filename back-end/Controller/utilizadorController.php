@@ -1,4 +1,3 @@
-
 <?php
 
 include_once(__DIR__ . "/../api/bd.php");
@@ -15,8 +14,10 @@ class UtilizadorController
 
     public function listarUtilizador()
     {
-        $utilizadores = array();
         $utilizadores = Utilizador::getAll();
+        foreach ($utilizadores as $i => $u) {
+            unset($utilizadores[$i]['senha']);
+        }
         return encode($utilizadores);
     }
 
@@ -24,6 +25,7 @@ class UtilizadorController
     {
         $utilizador = Utilizador::getUtilizadorById($idUtilizador);
         if ($utilizador) {
+            unset($utilizador['senha']);
             return encode($utilizador);
         }
     }
@@ -41,7 +43,6 @@ class UtilizadorController
             $utilizador['nr_bi'],
             $utilizador['email'],
             $utilizador['telefone'],
-            $utilizador['estado'],
             $utilizador['perfil']
         );
 
@@ -61,17 +62,8 @@ class UtilizadorController
         }
 
         $this->utilizador->setNome($utilizador['nome']);
-        $this->utilizador->setNr_bi($utilizador['nr_bi']);
-        $this->utilizador->setEmail($utilizador['email']);
         $this->utilizador->setTelefone($utilizador['telefone']);
-        $this->utilizador->setEstado($utilizador['estado']);
         $this->utilizador->setPerfil($utilizador['perfil']);
-
-        if (isset($utilizador['senha']) && $utilizador['senha'] != "") {
-            $this->utilizador->setSenha(
-                password_hash($utilizador['senha'], PASSWORD_DEFAULT)
-            );
-        }
 
         if ($this->utilizador->update()) {
             return msgReturn("Sucesso! Utilizador Actualizado", 1);
@@ -108,7 +100,6 @@ class UtilizadorController
             "",
             trim($utilizador['email']),
             trim($utilizador['telefone']),
-            "Ativo",
             "Residente"
         );
 

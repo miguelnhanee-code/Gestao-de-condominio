@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -7,8 +6,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Residências | Kaya Hina</title>
-  
-  
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 
@@ -50,21 +47,12 @@
       <label class="pesquisa-label">
         <span class="sr-only">Pesquisar residências</span>
         <input class="campo campo--pesquisa" type="search" value=""
-          placeholder="Pesquisar por tipologia, descrição ou contador...">
-      </label>
-
-      <label class="filtro-tipologia">
-        <span>Tipologia</span>
-        <select>
-          <option>Todas as tipologias</option>
-          <option>T1</option>
-          <option>T2</option>
-          <option>T3</option>
-          <option>Vivenda T4</option>
-        </select>
+          placeholder="Pesquisar por tipologia, descrição ou valor mensal...">
       </label>
 
     </div>
+
+    <p id="resultado"></p>
 
     <div class="tabela-caixa">
       <table class="tabela">
@@ -80,32 +68,18 @@
             <th>Ações</th>
           </tr>
         </thead>
-        <tbody>
-          
-            <tr>
-              <td><strong> <small>Residencia</small></strong></td>
-              <td><img class="residencia-foto" src="" ></td>
-              <td><strong></strong></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td><span class="estado"></span></td>
-              <td>
-                <div class="acoes">
-                  <a href="#modal-editar-residencia" onclick="document.querySelector('.modal-iframe').src = 'editarResidencia.html?id=#modal-editar-residencia';" class="acao" aria-label="Editar residência"><i class="ph ph-pencil-simple"></i></a>
-                  <a href="listarResidencias.html?remover=" onclick="return confirm('Tem a certeza que deseja remover esta residência?');" class="acao acao--remover" aria-label="Remover residência"><i class="ph ph-trash"></i></a>
-                </div>
-              </td>
-            </tr>
-          
-        </tbody>
+        <tbody id="lista-residencias"></tbody>
       </table>
     </div>
   </main>
+
   <span id="fechar" class="fechar-alvo"></span>
   <div class="sobreposicao sobreposicao--iframe" id="modal-editar-residencia">
     <iframe class="modal-iframe" src="editarResidencia.html#modal-editar-residencia" title="Editar residência" scrolling="no"></iframe>
   </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/listar-residencias.js"></script>
 </body>
 
 </html>

@@ -1,4 +1,3 @@
-
 <?php
 
 class Utilizador
@@ -9,12 +8,11 @@ class Utilizador
     private $nr_bi;
     private $email;
     private $telefone;
-    private $estado;
     private $perfil;
 
     private MySQL $banco;
 
-    public function __construct($idUtilizador, $nome, $senha, $nr_bi, $email, $telefone, $estado, $perfil)
+    public function __construct($idUtilizador, $nome, $senha, $nr_bi, $email, $telefone, $perfil)
     {
         $this->idUtilizador = $idUtilizador;
         $this->nome = $nome;
@@ -22,7 +20,6 @@ class Utilizador
         $this->nr_bi = $nr_bi;
         $this->email = $email;
         $this->telefone = $telefone;
-        $this->estado = $estado;
         $this->perfil = $perfil;
     }
 
@@ -86,16 +83,6 @@ class Utilizador
         $this->telefone = $telefone;
     }
 
-    public function getEstado()
-    {
-        return $this->estado;
-    }
-
-    public function setEstado($estado)
-    {
-        $this->estado = $estado;
-    }
-
     public function getPerfil()
     {
         return $this->perfil;
@@ -125,7 +112,6 @@ class Utilizador
                 $dados['nr_bi'],
                 $dados['email'],
                 $dados['telefone'],
-                $dados['estado'],
                 $dados['perfil']
             );
         }
@@ -162,7 +148,6 @@ class Utilizador
                 $dados['nr_bi'],
                 $dados['email'],
                 $dados['telefone'],
-                $dados['estado'],
                 $dados['perfil']
             );
         }
@@ -185,7 +170,6 @@ class Utilizador
                     $dados['nr_bi'],
                     $dados['email'],
                     $dados['telefone'],
-                    $dados['estado'],
                     $dados['perfil']
                 );
 
@@ -202,14 +186,13 @@ class Utilizador
 
         $resultado = $this->banco->consulta("
             INSERT INTO utilizador
-            (nome, senha, nr_bi, email, telefone, estado, perfil)
+            (nome, senha, nr_bi, email, telefone, perfil)
             VALUES (
                 '{$this->getNome()}',
                 '{$this->getSenha()}',
                 '{$this->getNr_bi()}',
                 '{$this->getEmail()}',
                 '{$this->getTelefone()}',
-                '{$this->getEstado()}',
                 '{$this->getPerfil()}'
             )
         ");
@@ -228,7 +211,6 @@ class Utilizador
                 nr_bi='{$this->getNr_bi()}',
                 email='{$this->getEmail()}',
                 telefone='{$this->getTelefone()}',
-                estado='{$this->getEstado()}',
                 perfil='{$this->getPerfil()}'
             WHERE idUtilizador={$this->getIdUtilizador()}
         ");

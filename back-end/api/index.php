@@ -65,8 +65,8 @@ if (isset($url['object'])) {
             break;
 
         case 'residencia':
-            // require_once("../Contoller/residenciaController.php");
             $controller = new ResidenciaController();
+
             if ($verb == "GET") {
                 switch ($url['funcao']) {
                     case '':
@@ -74,6 +74,9 @@ if (isset($url['object'])) {
                         break;
                     case 'id':
                         echo $controller->encontraResidencia($url['id']);
+                        break;
+                    case 'imagens':
+                        echo $controller->listarImagensResidencia($url['id']);
                         break;
                 }
             } else {
