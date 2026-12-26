@@ -2,6 +2,8 @@
 
 include_once(__DIR__ . "/../api/bd.php");
 include_once(__DIR__ . "/../Model/facturaModel.php");
+include_once(__DIR__ . "/../Model/arrendamentoModel.php");
+include_once(__DIR__ . "/../Model/residenciaModel.php");
 
 class FacturaController
 {
@@ -25,7 +27,7 @@ class FacturaController
     public function criacaoFactura($factura)
     {
         $this->factura = new Factura(
-            $factura['idFactura'],
+            null,
             $factura['idArrendamento'],
             $factura['idLeituraAgua'],
             $factura['mes_referencia'],
@@ -41,6 +43,71 @@ class FacturaController
         }
 
         return msgReturn("Erro! Não consegui adicionar factura", 0);
+    }
+
+    public function criarFacturaAgua($idLeituraAgua, $idResidencia, $dataLeitura, $custo)
+    {
+        foreach (Arrendamento::getAll() as $arrendamento) {
+            if ($arrendamento['idResidencia'] == $idResidencia && $arrendamento['estado'] == 'Ativo') {
+                $this->factura = new Factura(
+                    null,
+                    $arrendamento['idArrendamento'],
+                    $idLeituraAgua,
+                    date('n', strtotime($dataLeitura)),
+                    date('Y-m-d', strtotime('+10 days')),
+                    'Água',
+                    date('Y-m-d'),
+                    $custo,
+                    'Pendente'
+                );
+
+                return $this->factura->save();
+            }
+        }
+
+        return false;
+    }
+
+    public function gerarRendas()
+    {
+        $mes = date('n');
+        $facturas = Factura::getAll();
+        $total = 0;
+
+        foreach (Arrendamento::getAll() as $arrendamento) {
+            if ($arrendamento['estado'] != 'Ativo') {
+                continue;
+            }
+
+            foreach ($facturas as $factura) {
+                if ($factura['idArrendamento'] == $arrendamento['idArrendamento']
+                    && $factura['tipo'] == 'Renda'
+                    && $factura['mes_referencia'] == $mes
+                    && date('Y', strtotime($factura['data_emissao'])) == date('Y')) {
+                    continue 2;
+                }
+            }
+
+            $residencia = Residencia::getResidenciaById($arrendamento['idResidencia']);
+
+            $this->factura = new Factura(
+                null,
+                $arrendamento['idArrendamento'],
+                null,
+                $mes,
+                date('j') <= 10 ? date('Y-m-10') : date('Y-m-d', strtotime('+10 days')),
+                'Renda',
+                date('Y-m-d'),
+                $residencia['valorMensal'],
+                'Pendente'
+            );
+
+            if ($this->factura->save()) {
+                $total++;
+            }
+        }
+
+        return msgReturn("Rendas geradas: " . $total, 1);
     }
 
     public function edicaoFactura($idFactura, $factura)

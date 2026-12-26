@@ -2,6 +2,7 @@
 
 include_once(__DIR__ . "/../api/bd.php");
 include_once(__DIR__ . "/../Model/leituraAguaModel.php");
+include_once(__DIR__ . "/facturasController.php");
 
 class LeituraAguaController
 {

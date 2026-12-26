@@ -39,6 +39,19 @@
       </div>
     </div>
 
+    <button type="button" class="botao" id="gerar-rendas">Gerar rendas do mês</button>
+    <br>
+    <br>
+
+    <div class="residencias__ferramentas">
+      <label class="pesquisa-label">
+        <span class="sr-only">Pesquisar facturas</span>
+        <input class="campo campo--pesquisa" type="search" placeholder="Pesquisar por valor, estado, mês ou tipo...">
+      </label>
+    </div>
+
+    <p id="resultado"></p>
+
     <div class="tabela-caixa">
       <table class="tabela">
         <thead>
@@ -47,43 +60,14 @@
             <th>Estado</th>
             <th>Mês de referência</th>
             <th>Tipo</th>
+            <th>PDF</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>50.000 MT</td>
-            <td><span class="estado">Paga</span></td>
-            <td>Junho 2026</td>
-            <td>Renda</td>
-          </tr>
-          <tr>
-            <td>4.500 MT</td>
-            <td><span class="estado">Pendente</span></td>
-            <td>Junho 2026</td>
-            <td>Água</td>
-          </tr>
-          <tr>
-            <td>50.000 MT</td>
-            <td><span class="estado">Pendente</span></td>
-            <td>Maio 2026</td>
-            <td>Renda</td>
-          </tr>
-          <tr>
-            <td>3.800 MT</td>
-            <td><span class="estado">Paga</span></td>
-            <td>Maio 2026</td>
-            <td>Água</td>
-          </tr>
-          <tr>
-            <td>50.000 MT</td>
-            <td><span class="estado">Paga</span></td>
-            <td>Abril 2026</td>
-            <td>Renda</td>
-          </tr>
-        </tbody>
+        <tbody id="lista-facturas"></tbody>
       </table>
     </div>
   </main>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/listar-facturas.js"></script>
 </body>
 </html>
-

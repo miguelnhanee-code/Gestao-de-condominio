@@ -1,6 +1,4 @@
-
 <?php
-
 class LeituraAgua
 {
     private $idLeituraAgua;
@@ -153,7 +151,7 @@ class LeituraAgua
             )
         ");
 
-        return $resultado;
+        return $resultado ? $this->banco->idInserido() : false;
     }
 
     public function update()
