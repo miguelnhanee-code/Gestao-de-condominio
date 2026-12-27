@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -7,7 +6,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mensagens | Kaya wa Hina</title>
-
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 
@@ -31,35 +29,21 @@
 
   <main class="contentor">
     <h1 class="mensagens__titulo">Mensagens</h1>
-    <section class="mensagens">
-      
-        <p>SEM NENHUMA MENSAGEM REGISTADA</p>
-      
-        
-          <article class="mensagem-cartao">
-            <div class="mensagem-cartao__avatar" aria-hidden="true">A</div>
-            <div class="mensagem-cartao__conteudo">
-              <strong>Administrador</strong>
-              <span>Tipo: </span>
-            </div>
-            <a class="botao botao--pequeno" href="#mensagem-">Ver Mensagem</a>
-          </article>
-      
-    </section>
+    <section class="mensagens" id="lista-mensagens"></section>
   </main>
 
-  
-    <!-- MODAL MENSAGEM-->
-    <div class="sobreposicao" id="mensagem-">
-      <a class="sobreposicao__fechar" href="#" aria-label="Fechar mensagem"></a>
-      <article class="modal mensagem-modal" role="dialog" aria-modal="true" aria-labelledby="mensagem--titulo">
-        <a class="modal__fechar" href="#" aria-label="Fechar mensagem">&times;</a>
-        <h2 class="modal__titulo" id="mensagem--titulo"></h2>
-        <p></p>
-      </article>
-    </div>
-    <!-- fim da class modal -->
-  
+  <!-- MODAL MENSAGEM -->
+  <div class="sobreposicao" id="modal-mensagem">
+    <a class="sobreposicao__fechar" href="#" aria-label="Fechar mensagem"></a>
+    <article class="modal mensagem-modal" role="dialog" aria-modal="true" aria-labelledby="mensagem-titulo">
+      <a class="modal__fechar" href="#" aria-label="Fechar mensagem">&times;</a>
+      <h2 class="modal__titulo" id="mensagem-titulo"></h2>
+      <p id="mensagem-conteudo"></p>
+    </article>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/mensagens.js"></script>
 </body>
 
 </html>

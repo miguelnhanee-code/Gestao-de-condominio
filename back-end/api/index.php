@@ -2,6 +2,7 @@
 
 header("Access-Control-Allow-Origin:*");
 date_default_timezone_set('Africa/Maputo');
+session_start();
 
 require_once("bd.php");
 require_once("basic.php");
@@ -34,6 +35,8 @@ $verb = $_SERVER['REQUEST_METHOD'];
 $url = $_GET;
 $url['funcao'] = $url['funcao'] ?? '';
 
+require_once("../Controller/autenticacaoController.php");
+
 if (isset($url['object'])) {
 
     switch ($url['object']) {
@@ -65,7 +68,6 @@ if (isset($url['object'])) {
             break;
 
         case 'residencia':
-            // require_once("../Contoller/residenciaController.php");
             $controller = new ResidenciaController();
             if ($verb == "GET") {
                 switch ($url['funcao']) {
@@ -108,6 +110,14 @@ if (isset($url['object'])) {
                 }
             } else {
                 switch ($url['funcao']) {
+                    case 'arrendar':
+                        if (!isset($_SESSION['idUtilizador'])) {
+                            echo encode(['semSessao' => true]);
+                            break;
+                        }
+                        $_POST['idUtilizador'] = $_SESSION['idUtilizador'];
+                        echo $controller->arrendarResidencia($_POST);
+                        break;
                     case 'gravar':
                         echo $controller->criacaoArrendamento($_POST);
                         break;
@@ -286,6 +296,53 @@ if (isset($url['object'])) {
                 }
             }
             break;
+        case 'pagamentoEnergia':
+            $controller = new PagamentoEnergiaController();
+
+            if ($verb == "GET") {
+                switch ($url['funcao']) {
+                    case '':
+                        echo $controller->listarPagamentoEnergia();
+                        break;
+                    case 'id':
+                        echo $controller->encontraPagamentoEnergia($url['id']);
+                        break;
+                }
+            } else {
+                switch ($url['funcao']) {
+                    case 'gravar':
+                        echo $controller->criacaoPagamentoEnergia($_POST);
+                        break;
+                    case 'editar':
+                        echo $controller->edicaoPagamentoEnergia($url['id'], $_POST);
+                        break;
+                    case 'apagar':
+                        echo $controller->remocaoPagamentoEnergia($url['id']);
+                        break;
+                }
+            }
+            break;
+
+        case 'sessao':
+            $controller = new AutenticacaoController();
+
+            if ($verb == "GET") {
+                echo $controller->sessaoActual();
+            } else {
+                switch ($url['funcao']) {
+                    case 'entrar':
+                        echo $controller->entrar($_POST);
+                        break;
+                    case 'criarConta':
+                        echo $controller->criarConta($_POST);
+                        break;
+                    case 'sair':
+                        echo $controller->sair();
+                        break;
+                }
+            }
+            break;
+
         default:
             echo msgReturn("Entidade não encontrada", 0);
             break;

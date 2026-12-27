@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -38,6 +37,8 @@
       </a>
     </div>
 
+    <p id="resultado"></p>
+
     <div class="tabela-caixa">
       <table class="tabela">
         <thead>
@@ -45,45 +46,40 @@
             <th>ID</th>
             <th>Descrição</th>
             <th>Data</th>
+            <th>Categoria</th>
             <th>Estado</th>
           </tr>
         </thead>
-        <tbody>
-          
-          
-            
-              
-              <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-            
-          
-          
-            <tr>
-              <td colspan="4">SEM NENHUM PEDIDO REGISTADO</td>
-            </tr>
-          
-        </tbody>
+        <tbody id="lista-pedidos"></tbody>
       </table>
     </div>
   </main>
 
   <div class="sobreposicao" id="modal-manutencao">
     <a class="sobreposicao__fechar" href="#" aria-label="Fechar modal"></a>
-    <form class="modal" method="post">
+    <form class="modal" id="form-pedido">
+      <input type="hidden" id="idUtilizador" name="idUtilizador" value="17">
       <a class="modal__fechar" href="#" aria-label="Fechar modal">&times;</a>
       <h2 class="modal__titulo">Novo pedido de manutenção</h2>
+      <label for="categoria">Categoria do pedido</label>
+      <select class="campo" id="categoria" name="categoria" required>
+        <option value="">Selecione a categoria</option>
+        <option value="Manutenção Elétrica">Manutenção Elétrica</option>
+        <option value="Manutenção Hidráulica / Canalização">Manutenção Hidráulica / Canalização</option>
+        <option value="Manutenção Estrutural e Civil">Manutenção Estrutural e Civil</option>
+        <option value="Climatização">Climatização</option>
+        <option value="Equipamentos e Mobiliário">Equipamentos e Mobiliário</option>
+      </select>
       <label for="descricao">Descrição do problema</label>
       <textarea class="campo" id="descricao" name="descricao" placeholder="Descreva o problema..." required></textarea>
       <div class="modal__acoes">
-        <button class="botao" type="submit" name="gravar">Enviar pedido</button>
+        <button class="botao" type="submit">Enviar pedido</button>
         <a class="botao botao--claro" href="#">Cancelar</a>
       </div>
     </form>
   </div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/pedido-de-manutencao.js"></script>
 </body>
 
 </html>

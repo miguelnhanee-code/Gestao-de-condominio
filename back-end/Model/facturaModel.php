@@ -179,7 +179,7 @@ class Factura
                 '{$this->getEstado()}'
             )
         ");
-        return $resultado;
+        return $resultado ? $this->banco->idInserido() : false;
     }
 
     public function update()

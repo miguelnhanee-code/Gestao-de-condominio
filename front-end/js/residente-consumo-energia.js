@@ -1,0 +1,156 @@
+$.ajax({
+    url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=arrendamento",
+    method: "GET",
+    dataType: "json",
+})
+    .done(function (dados) {
+        let idResidencia = 0;
+
+        dados.forEach(function (arrendamento) {
+            if (arrendamento.idUtilizador == $("#idUtilizador").val() && arrendamento.estado == "Ativo") {
+                idResidencia = arrendamento.idResidencia;
+            }
+        });
+
+        listarPagamentos(idResidencia);
+    })
+    .fail(function () {
+        $("#resultado").text("Arrendamento não encontrado.");
+    });
+
+function listarPagamentos(idResidencia) {
+    $.ajax({
+        url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=pagamentoEnergia",
+        method: "GET",
+        dataType: "json",
+    })
+        .done(function (dados) {
+            const meus = dados.filter(function (pagamento) {
+                return pagamento.idResidencia == idResidencia;
+            });
+
+            if (meus.length == 0) {
+                $("#lista-pagamentos").append(`<tr><td colspan="5">SEM NENHUM PAGAMENTO DE ENERGIA REGISTADO</td></tr>`);
+                return;
+            }
+
+            // o mais recente fica em primeiro
+            meus.sort(function (a, b) {
+                return b.dataPagamento.localeCompare(a.dataPagamento) || b.idPagamentoEnergia - a.idPagamentoEnergia;
+            });
+
+            meus.forEach(function (pagamento) {
+                const data = pagamento.dataPagamento.split("-").reverse().join("/");
+
+                $("#lista-pagamentos").append(`
+                 <tr class="item-pagamento">
+                    <td>${pagamento.idPagamentoEnergia}</td>
+                    <td class="data">${data}</td>
+                    <td class="valor">${pagamento.valor} MZN</td>
+                    <td class="consumo">${pagamento.consumo}</td>
+                    <td>
+                        <div class="acoes">
+                            <a href="#modal-editar-pagamento" onclick="abrirEdicao(${pagamento.idPagamentoEnergia})" class="acao" aria-label="Editar pagamento"><i class="ph ph-pencil-simple"></i></a>
+                            <button type="button" onclick="removerPagamento(${pagamento.idPagamentoEnergia})" class="acao acao--remover" aria-label="Remover pagamento"><i class="ph ph-trash"></i></button>
+                        </div>
+                    </td>
+                </tr> `);
+            });
+
+            const valores = meus.map(function (pagamento) {
+                return Number(pagamento.valor);
+            });
+
+            $("#ultimo").text(valores[0]);
+            $("#menor").text(Math.min(...valores));
+            $("#maior").text(Math.max(...valores));
+        })
+        .fail(function () {
+            $("#resultado").text("Pagamentos não encontrados.");
+        });
+}
+
+$("#form-pagamento").on("submit", function (evento) {
+    evento.preventDefault();
+
+    $.ajax({
+        url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=pagamentoEnergia&funcao=gravar",
+        method: "POST",
+        data: $(this).serialize(),
+        dataType: "json",
+    })
+        .done(function (dados) {
+            alert(dados.msg);
+            location.hash = "";
+            location.reload();
+        })
+        .fail(function () {
+            alert("Não foi possível registar o pagamento.");
+        });
+});
+
+function abrirEdicao(id) {
+    $.ajax({
+        url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=pagamentoEnergia&funcao=id&id=" + id,
+        method: "GET",
+        dataType: "json",
+    })
+        .done(function (pagamento) {
+            $("#editar-id").val(pagamento.idPagamentoEnergia);
+            $("#editar-data").val(pagamento.dataPagamento);
+            $("#editar-valor").val(Number(pagamento.valor));
+        })
+        .fail(function () {
+            alert("Pagamento não encontrado.");
+        });
+}
+
+$("#form-editar").on("submit", function (evento) {
+    evento.preventDefault();
+
+    $.ajax({
+        url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=pagamentoEnergia&funcao=editar&id=" + $("#editar-id").val(),
+        method: "POST",
+        data: $(this).serialize(),
+        dataType: "json",
+    })
+        .done(function (dados) {
+            alert(dados.msg);
+            location.hash = "";
+            location.reload();
+        })
+        .fail(function () {
+            alert("Não foi possível actualizar o pagamento.");
+        });
+});
+
+function removerPagamento(id) {
+    if (!confirm("Tem a certeza que deseja remover este pagamento?")) return;
+
+    $.ajax({
+        url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=pagamentoEnergia&funcao=apagar&id=" + id,
+        method: "POST",
+        dataType: "json",
+    })
+        .done(function (dados) {
+            alert(dados.msg);
+            location.reload();
+        })
+        .fail(function () {
+            $("#resultado").text("Não foi possível remover o pagamento.");
+        });
+}
+
+$("#pesquisa").on("input", function () {
+    let termoPesquisa = $(this).val().toLowerCase();
+
+    $("#lista-pagamentos .item-pagamento").each(function () {
+        let conteudo = $(this).find(".data, .valor, .consumo").text().toLowerCase();
+
+        if (conteudo.includes(termoPesquisa)) {
+            $(this).show();
+        } else {
+            $(this).hide();
+        }
+    });
+});

@@ -6,8 +6,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pagamentos | Kaya Hina</title>
-  
-  
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 
@@ -21,9 +19,9 @@
             href="residente-consumo-energia.html">Consumo de energia</a><a href="logout.html">Sair</a></nav>
         <div class="utilizador"><strong>Miguel Nhane</strong>Residente</div>
       </div>
-
     </div>
   </header>
+
   <main class="contentor">
     <div class="cabecalho-pagina">
       <h1 class="titulo-pagina">Pagamentos</h1>
@@ -33,44 +31,39 @@
       </a>
     </div>
     <div class="ferramentas"><label class="sr-only" for="pesquisa">Pesquisar</label><input id="pesquisa" class="campo campo--pesquisa" type="search"
-        placeholder="Adicione o conteúdo que deseja pesquisar"><a class="botao botao--pequeno"
-        href="#">Filtrar pagamentos<br>de renda</a><a class="botao botao--pequeno" href="#">Filtrar pagamentos<br>de
+        placeholder="Adicione o conteúdo que deseja pesquisar"><a class="botao botao--pequeno filtro-tipo" data-tipo="Renda"
+        href="#">Filtrar pagamentos<br>de renda</a><a class="botao botao--pequeno filtro-tipo" data-tipo="Água" href="#">Filtrar pagamentos<br>de
         água</a></div>
+    <p id="resultado"></p>
     <div class="tabela-caixa">
       <table class="tabela tabela--compacta">
         <thead>
           <tr>
             <th>ID</th>
             <th>Data pagamento</th>
-            <th>Medodo de pagamnto</th>
-            <th>Mes referente</th>
+            <th>Método de pagamento</th>
+            <th>Mês referente</th>
             <th>Valor</th>
             <th>Estado</th>
             <th>Tipo</th>
             <th>Ações</th>
           </tr>
         </thead>
-        <tbody>
-        
-          <tr>
-           
-            <td><a class="botao botao--pequeno" href="#">Visualizar<br>recibo</a></td>
-          </tr>
-         
-        </tbody>
+        <tbody id="lista-pagamentos"></tbody>
       </table>
     </div>
   </main>
 
   <div class="sobreposicao" id="modal-pagamento">
     <a class="sobreposicao__fechar" href="#" aria-label="Fechar modal"></a>
-    <form class="modal pagamento-formulario" action="#" method="post">
+    <form class="modal pagamento-formulario" id="form-pagamento">
       <a class="modal__fechar" href="#" aria-label="Fechar modal">&times;</a>
       <h2 class="modal__titulo">Efetuar pagamento</h2>
+      <input type="hidden" id="idUtilizador" name="idUtilizador" value="17">
       <div class="pagamento-formulario__grade">
         <div class="pagamento-formulario__campo">
           <label for="metodo-pagamento">Método de pagamento</label>
-          <select class="campo" id="metodo-pagamento" name="metodo-pagamento">
+          <select class="campo" id="metodo-pagamento" name="metodo-pagamento" required>
             <option value="" selected disabled>Selecione o método</option>
             <option>MPESA</option>
             <option>Emola</option>
@@ -79,12 +72,11 @@
         </div>
         <div class="pagamento-formulario__campo">
           <label for="valor-pagamento">Valor (MT)</label>
-          <input class="campo" id="valor-pagamento" name="valor-pagamento" type="text"
-            placeholder="Ex: 50.000,00">
+          <input class="campo" id="valor-pagamento" name="valor-pagamento" type="text" placeholder="Ex: 50.000,00" required>
         </div>
         <div class="pagamento-formulario__campo">
           <label for="tipo-pagamento">Tipo</label>
-          <select class="campo" id="tipo-pagamento" name="tipo-pagamento">
+          <select class="campo" id="tipo-pagamento" name="tipo-pagamento" required>
             <option value="" selected disabled>Selecione o tipo</option>
             <option>Água</option>
             <option>Renda</option>
@@ -97,6 +89,9 @@
       </div>
     </form>
   </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/residente-pagamentos.js"></script>
 </body>
 
 </html>

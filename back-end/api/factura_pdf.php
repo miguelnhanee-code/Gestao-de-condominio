@@ -2,7 +2,7 @@
 
 ob_start();
 
-require_once(__DIR__ . "/../vendor/autoload.php");
+require_once(__DIR__ . "/../../vendor/autoload.php");
 require_once(__DIR__ . "/bd.php");
 require_once(__DIR__ . "/../Model/facturaModel.php");
 require_once(__DIR__ . "/../Model/arrendamentoModel.php");

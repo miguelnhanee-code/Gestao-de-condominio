@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -14,10 +13,10 @@
   <main class="autenticacao">
     <section>
       <div class="abas"><a href="criar-conta.html" class="ativo">Criar conta</a><a href="login.html">Iniciar sessão</a></div>
-      <form class="formulario" action="criar-conta.html" method="post">
+      <form class="formulario" id="form-conta">
         <h1>Criar conta</h1>
         
-          <p role="alert"></p>
+          <p role="alert" id="resultado"></p>
         
         <div class="formulario__duplo"><div><label for="nome">Nome</label><input class="entrada" id="nome" name="nome" type="text" required></div><div><label for="apelido">Apelido</label><input class="entrada" id="apelido" name="apelido" type="text" required></div></div>
         <label for="email">E-mail</label><input class="entrada" id="email" name="email" type="email" required>
@@ -31,6 +30,7 @@
     </section>
     <aside class="boas-vindas"><img src="assets/img/logo.png" alt="Kaya Hina"><h2>Bem-vindo ao Kaya Hina!</h2><p>Registe-se para começar a utilizar os serviços do condomínio. Com a sua conta, poderá acompanhar os seus arrendamentos, pagamentos, facturas e comunicar-se com a administração.<br>Preencha os dados abaixo para criar a sua conta.</p></aside>
   </main>
-</body>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/sessao.js"></script>
+  </body>
 </html>
-

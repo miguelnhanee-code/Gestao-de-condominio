@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -18,7 +17,7 @@
                 <h1 class="titulo-pagina">EFECTUAR PAGAMENTO</h1>
             </div>
             <div class="acoes-cabecalho-pagamento">
-                <a href="pagamentoRenda.html?cancelar=1">Voltar</a>
+                <a class="voltar" href="landingpage.html">Voltar</a>
             </div>
         </header>
 
@@ -31,34 +30,33 @@
                 <div class="resumo-detalhes">
                     <div class="resumo-linha">
                         <p class="resumo-rotulo">Residência</p>
-                        <p class="resumo-valor"> · Residência </p>
+                        <p class="resumo-valor" id="resumo-residencia"></p>
                         <br>
                     </div>
                     <div class="resumo-linha">
                         <p class="resumo-rotulo">Responsável / Arrendatário</p>
-                        <p class="resumo-valor"></p>
+                        <p class="resumo-valor" id="resumo-arrendatario"></p>
                         <br>
                     </div>
                 </div>
                 <div>
                     <p> Taxa Mensal</p>
-                    <p> <small>MT</small></p>
+                    <p><span id="taxa"></span> <small>MT</small></p>
                 </div>
             </section>
 
             <section class="cartao cartao-formulario" aria-labelledby="titulo-formulario">
                 <h2 id="titulo-formulario">DADOS DO PAGAMENTO</h2>
                 
-                    <p role="alert"></p>
+                    <p role="alert" id="resultado"></p>
                 
-                <form method="post">
-                    <!-- CORRECÇÃO: envia o idFactura no POST -->
-                    <input type="hidden" name="idFactura" value="">
+                <form id="form-renda">
+                    <input type="hidden" id="idResidencia" name="idResidencia">
 
                     <div class="campo-grupo">
                         <label for="valor-pagamento">VALOR DO PAGAMENTO (MT) </label>
                         <input class="campo" id="valor-pagamento" name="valor-pagamento" type="number" min="0.01" step="0.01"
-                            value="" required>
+                            required>
                     </div>
 
                     <div class="campo-grupo">
@@ -77,8 +75,8 @@
                             placeholder="Ex: +258 84 123 4567" required>
                     </div>
                     <div class="acoes-formulario">
-                        <button class="botao" type="submit" name="gravar">EFECTUAR PAGAMENTO</button>
-                        <a class="botao" href="pagamentoRenda.html?cancelar=1">Cancelar</a>
+                        <button class="botao" type="submit">EFECTUAR PAGAMENTO</button>
+                        <a class="botao" href="landingpage.html">Cancelar</a>
                     </div>
                 </form>
 
@@ -88,12 +86,14 @@
             <a class="link-termos" href="termosAcordos.html" >Ler termos e acordos</a>
 
             <label class="termos-declaracao" for="confirmar-termos">
-                <input id="confirmar-termos" type="checkbox" required>
+                <input id="confirmar-termos" type="checkbox" form="form-renda" required>
                 <span>Declaro que li e compreendi o conteúdo deste documento e concordo com os termos e condições apresentados.</span>
             </label>
         </section>
 
     </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/pagamento-renda.js"></script>
 </body>
 
 </html>

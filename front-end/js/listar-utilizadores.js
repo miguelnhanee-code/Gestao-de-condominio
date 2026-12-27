@@ -85,7 +85,7 @@ $(".campo--pesquisa").on("input", function () {
     let termoPesquisa = $(this).val().toLowerCase();
 
     $("#lista-utilizadores .item-utilizador").each(function () {
-        let conteudo = $(this).find(".nome, .bi, .email, .perfil").text().toLowerCase();
+        let conteudo = $(this).find(".nome, .email, .perfil").text().toLowerCase();
 
         if (conteudo.includes(termoPesquisa)) {
             $(this).show();

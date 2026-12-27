@@ -51,10 +51,11 @@ class PagamentoEnergiaController
             return msgReturn("Erro! Pagamento de energia não encontrado", 0);
         }
 
-        $this->pagamentoEnergia->setIdResidencia($pagamentoEnergia['idResidencia']);
+        $consumo = round($this->calcularConsumoKwh($pagamentoEnergia['valor']), 2);
+
         $this->pagamentoEnergia->setDataPagamento($pagamentoEnergia['data_pagamento']);
         $this->pagamentoEnergia->setValor($pagamentoEnergia['valor']);
-        $this->pagamentoEnergia->setConsumo($pagamentoEnergia['consumo']);
+        $this->pagamentoEnergia->setConsumo($consumo);
 
         if ($this->pagamentoEnergia->update()) {
             return msgReturn("Sucesso! Pagamento de energia actualizado", 1);

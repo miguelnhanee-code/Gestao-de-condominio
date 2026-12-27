@@ -1,4 +1,3 @@
-
 <?php
 
 class Arrendamento
@@ -191,7 +190,7 @@ class Arrendamento
             )
         ");
 
-        return $resultado;
+        return $resultado ? $this->banco->idInserido() : false;
     }
 
     public function update()

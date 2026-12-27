@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -7,7 +6,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Consumo de energia | Kaya Hina</title>
-
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 
@@ -20,62 +18,72 @@
       </div>
     </div>
   </header>
+
   <main class="contentor">
     <h1 class="titulo-pagina">Consumo de energia</h1>
     <div class="resumo">
-      <div class="resumo__item"><i class="ph ph-money"></i><span>Ultimo pagamento<br> MZN</span></div>
-      <div class="resumo__item resumo__item--menor"><i class="ph ph-trend-up"></i><span><b>Menor gasto</b> MZN</span></div>
-      <div class="resumo__item resumo__item--maior"><i class="ph ph-trend-down"></i><span><b>Maior gasto</b> MZN</span></div>
+      <div class="resumo__item"><i class="ph ph-money"></i><span>Último pagamento<br><b id="ultimo"></b> MZN</span></div>
+      <div class="resumo__item resumo__item--menor"><i class="ph ph-trend-up"></i><span><b>Menor gasto</b> <span id="menor"></span> MZN</span></div>
+      <div class="resumo__item resumo__item--maior"><i class="ph ph-trend-down"></i><span><b>Maior gasto</b> <span id="maior"></span> MZN</span></div>
       <a class="botao" href="#modal-novo-pagamento">+ Adicionar novo pagamento</a>
     </div>
+    <p id="resultado"></p>
+    <div class="ferramentas">
+  <label class="sr-only" for="pesquisa">Pesquisar</label>
+  <input id="pesquisa" class="campo campo--pesquisa" type="search" placeholder="Pesquisar por data, valor ou consumo...">
+</div>
     <div class="tabela-caixa">
-      <table class="tabela ">
+      <table class="tabela">
         <thead>
           <tr>
             <th>ID</th>
             <th>Data pagamento</th>
             <th>Valor</th>
             <th>Consumo (kWh)</th>
+            
+            <th>Acoes</th>
           </tr>
         </thead>
-        <tbody>
-          
-            <tr>
-              <td colspan="4">SEM NENHUM PAGAMENTO DE ENERGIA REGISTADO</td>
-            </tr>
-          
-            
-              <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-          
-        </tbody>
+        <tbody id="lista-pagamentos"></tbody>
       </table>
     </div>
-    <div class="acoes-fim"><a class="botao botao--pequeno" href="#">Menor gasto</a><a class="botao botao--pequeno" href="#">Maior gasto</a></div>
   </main>
 
-  <!-- MODAL NOVO PAGAMENTO-->
+  <!-- MODAL NOVO PAGAMENTO -->
   <div class="sobreposicao" id="modal-novo-pagamento">
     <a class="sobreposicao__fechar" href="#" aria-label="Fechar"></a>
     <article class="modal" role="dialog" aria-modal="true">
       <a class="modal__fechar" href="#" aria-label="Fechar">&times;</a>
       <h2 class="modal__titulo">Novo pagamento</h2>
-      <form method="post">
+      <form id="form-pagamento">
+        <input type="hidden" id="idUtilizador" name="idUtilizador" value="17">
         <label class="label"><strong>Data do pagamento</strong></label>
-        <input type="date" name="dataPagamento" class="campo">
+        <input type="date" name="data_pagamento" class="campo" required>
         <label class="label"><strong>Valor</strong></label>
-        <input type="number" name="valor" class="campo">
-        <!-- <div class="acao"> -->
-        <button type="submit" name="gravar" class="botao">Guardar</button>
-        <!-- </div> -->
+        <input type="number" name="valor" class="campo" min="1" required>
+        <button type="submit" class="botao">Guardar</button>
       </form>
     </article>
   </div>
-  <!-- fim da class modal -->
+
+  <div class="sobreposicao" id="modal-editar-pagamento">
+  <a class="sobreposicao__fechar" href="#" aria-label="Fechar"></a>
+  <article class="modal" role="dialog" aria-modal="true">
+    <a class="modal__fechar" href="#" aria-label="Fechar">&times;</a>
+    <h2 class="modal__titulo">Editar pagamento</h2>
+    <form id="form-editar">
+      <input type="hidden" id="editar-id">
+      <label class="label"><strong>Data do pagamento</strong></label>
+      <input type="date" id="editar-data" name="data_pagamento" class="campo" required>
+      <label class="label"><strong>Valor</strong></label>
+      <input type="number" id="editar-valor" name="valor" class="campo" min="1" required>
+      <button type="submit" class="botao">Guardar</button>
+    </form>
+  </article>
+</div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/residente-consumo-energia.js"></script>
 </body>
 
 </html>
