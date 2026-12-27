@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 23, 2026 at 02:55 PM
+-- Generation Time: Dec 27, 2026 at 10:35 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -40,7 +40,7 @@ CREATE TABLE `arrendamento` (
 --
 
 INSERT INTO `arrendamento` (`idArrendamento`, `idUtilizador`, `idResidencia`, `data_arrendamento`, `estado`) VALUES
-(7, 17, 2, '2026-12-22', 'Ativo');
+(8, 22, 2, '2026-12-27', 'Ativo');
 
 -- --------------------------------------------------------
 
@@ -74,6 +74,13 @@ CREATE TABLE `factura` (
   `estado` varchar(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `factura`
+--
+
+INSERT INTO `factura` (`idFactura`, `idArrendamento`, `idLeituraAgua`, `mes_referencia`, `data_vencimento`, `tipo`, `data_emissao`, `valor`, `estado`) VALUES
+(3, 8, NULL, '12', '2026-12-27', 'Renda', '2026-12-27', 20000.00, 'Paga');
+
 -- --------------------------------------------------------
 
 --
@@ -97,7 +104,10 @@ INSERT INTO `imagem_residencia` (`idImagem`, `idResidencia`, `caminhoImagem`, `o
 (6, 2, 'uploads/residencias/6b200abef2092.jpg', 3),
 (7, 3, 'uploads/residencias/6b28c3f3dbd48.jpg', 1),
 (8, 3, 'uploads/residencias/6b28c3f3dcf15.jpg', 2),
-(9, 3, 'uploads/residencias/6b28c3f3de105.jpg', 3);
+(9, 3, 'uploads/residencias/6b28c3f3de105.jpg', 3),
+(10, 18, 'uploads/residencias/6b2eeafe60dd8.png', 1),
+(11, 18, 'uploads/residencias/6b2eeafe64e68.png', 2),
+(12, 18, 'uploads/residencias/6b2eeafe66860.png', 3);
 
 -- --------------------------------------------------------
 
@@ -112,6 +122,15 @@ CREATE TABLE `leitura_agua` (
   `leitura` int(11) NOT NULL,
   `custo` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `leitura_agua`
+--
+
+INSERT INTO `leitura_agua` (`idLeituraAgua`, `idResidencia`, `data_leitura`, `leitura`, `custo`) VALUES
+(6, 2, '2026-12-26', 0, 0.00),
+(7, 2, '2026-12-26', 1, 50.00),
+(8, 3, '2026-12-27', 0, 0.00);
 
 -- --------------------------------------------------------
 
@@ -154,7 +173,9 @@ CREATE TABLE `mensagem` (
 --
 
 INSERT INTO `mensagem` (`idMensagem`, `idUtilizador`, `tipo`, `conteudo`, `data_envio`) VALUES
-(3, 13, 'aviso', 'sfdgfddfgsdsgfsgdfgsdfgd', '2026-12-22');
+(3, 13, 'aviso', 'sfdgfddfgsdsgfsgdfgsdfgd', '2026-12-22'),
+(4, 13, 'dasdada', 'dasdasdasda', '2026-12-26'),
+(5, 13, 'sfdsd', 'sdfsf', '2026-12-26');
 
 -- --------------------------------------------------------
 
@@ -188,21 +209,9 @@ INSERT INTO `pagamento` (`idPagamento`, `idFactura`, `metodo`, `valor`, `data_pa
 (10, NULL, 'mpesa', 20000.00, '0000-00-00', 'Pago', '+258875996798', NULL, NULL),
 (11, NULL, 'emola', 20000.00, '0000-00-00', 'Pago', '+258875996798', NULL, NULL),
 (12, NULL, 'mpesa', 20000.00, '0000-00-00', 'Pago', '+258875996798', NULL, NULL),
-(13, NULL, 'mpesa', 20000.00, '0000-00-00', 'Pago', '843667407', NULL, NULL);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `pagamento_energia`
---
-
-CREATE TABLE `pagamento_energia` (
-  `idPagamentoEnergia` int(11) NOT NULL,
-  `idResidencia` int(11) NOT NULL,
-  `data_pagamento` date NOT NULL,
-  `valor` decimal(10,2) NOT NULL,
-  `consumo` decimal(10,2) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+(13, NULL, 'mpesa', 20000.00, '0000-00-00', 'Pago', '843667407', NULL, NULL),
+(14, 3, 'emola', 20000.00, '2026-12-27', 'Pago', '1234567890', NULL, NULL),
+(15, NULL, '', 0.00, '0000-00-00', '', NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -217,7 +226,8 @@ CREATE TABLE `pedido_manutencao` (
   `descricao` varchar(500) NOT NULL,
   `data_pedido` date NOT NULL,
   `estado` varchar(20) NOT NULL,
-  `idTecnico` int(11) DEFAULT NULL
+  `idTecnico` int(11) DEFAULT NULL,
+  `categoria` varchar(60) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -255,7 +265,20 @@ CREATE TABLE `residencia` (
 
 INSERT INTO `residencia` (`idResidencia`, `tipologia`, `descricao`, `valor_mensal`, `contador_agua`, `foto`, `estado`) VALUES
 (2, 't3', 'casa tipo 3 ', 20000.00, '411231211', 'uploads/residencias/6b200abeef2e5.jpg', 'Disponível'),
-(3, 't5', 'gfgds', 20000.00, '3456758664533', 'uploads/residencias/6b28c3f3dacfb.jpg', 'Disponível');
+(3, 't5', 'gfgds', 20000.00, '3456758664533', 'uploads/residencias/6b28c3f3dacfb.jpg', 'Disponível'),
+(4, 'T2', 'wwrerwefsdfgdfgdfgdgsdgfdgfdg', 0.00, '', '', ''),
+(5, 'T2', 'rwrwerwe', 0.00, '', '', ''),
+(6, 'T2', 'rwrwerwe', 0.00, '', '', ''),
+(7, 'T10', 'rwrwerwe', 0.00, '', '', ''),
+(8, 'T10', 'rwrwerwe', 0.00, '', '', ''),
+(9, 'T10', 'rwrwerwe', 0.00, '', '', ''),
+(10, 'T2', 'fdsfdsdfs', 0.00, '', '', ''),
+(11, 'T10', 'fdsfdsdfs', 0.00, '', '', ''),
+(12, 'T10', 'fdsfdsdfs', 0.00, '', '', ''),
+(13, 'T10', 'fdsfdsdfs', 0.00, '', '', ''),
+(14, 'T10', 'fdsfdsdfs', 0.00, '', '', ''),
+(15, 'T10', 'fdsfdsdfs', 0.00, '', '', ''),
+(18, 'T2', 'gsdgsdfgdfgdsgsd', 10000.00, '1234532', 'uploads/residencias/6b2eeafe5f526.png', 'Disponível');
 
 -- --------------------------------------------------------
 
@@ -270,7 +293,6 @@ CREATE TABLE `utilizador` (
   `senha` varchar(255) NOT NULL,
   `nr_bi` varchar(20) NOT NULL,
   `telefone` varchar(20) DEFAULT NULL,
-  `estado` varchar(255) NOT NULL,
   `perfil` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -278,9 +300,10 @@ CREATE TABLE `utilizador` (
 -- Dumping data for table `utilizador`
 --
 
-INSERT INTO `utilizador` (`idUtilizador`, `nome`, `email`, `senha`, `nr_bi`, `telefone`, `estado`, `perfil`) VALUES
-(13, 'diana', 'dianahouse1606@gmail.com', '$2y$10$6ApDI/a2dogeooqiL32RC.IShw8tn9DlQCabChTcrahZcfvGhAC46', '21216789065A', '8437373722', 'Ativo', 'Administrador'),
-(17, 'Miguel Nhane', 'miguelnhane@gmail.com', '$2y$10$yh8rK2RvyCQmpofjYLneKum8x6qYoPY4Wv0VxDQHYaqx/Em2YowUa', '', '843667407', 'Ativo', 'Residente');
+INSERT INTO `utilizador` (`idUtilizador`, `nome`, `email`, `senha`, `nr_bi`, `telefone`, `perfil`) VALUES
+(13, 'diana', 'dianahouse1606@gmail.com', '$2y$10$6ApDI/a2dogeooqiL32RC.IShw8tn9DlQCabChTcrahZcfvGhAC46', '21216789065A', '8437373722', 'Administrador'),
+(21, 'Miguel davi', 'ml9243335@gmai.com', '$2y$10$8aSgXK4w.M/6sod8S77RyuZ9L/bLBq3rAUC8Jn3fh1gx/gk5g3xCa', '2134567854635', '875996798', 'Tecnico'),
+(22, 'Miguel Nhane', 'miguelnhane@gmail.com', '$2y$10$uxgIKc5lgx48wLgDgu/4gO/20jFbPuZwOylf2W0HC/SglFfrCo51y', '', '875996798', 'Residente');
 
 --
 -- Indexes for dumped tables
@@ -345,13 +368,6 @@ ALTER TABLE `pagamento`
   ADD KEY `fk_pagamento_factura` (`idFactura`);
 
 --
--- Indexes for table `pagamento_energia`
---
-ALTER TABLE `pagamento_energia`
-  ADD PRIMARY KEY (`idPagamentoEnergia`),
-  ADD KEY `fk_pagamento_energia_residencia` (`idResidencia`);
-
---
 -- Indexes for table `pedido_manutencao`
 --
 ALTER TABLE `pedido_manutencao`
@@ -387,55 +403,49 @@ ALTER TABLE `utilizador`
 -- AUTO_INCREMENT for table `arrendamento`
 --
 ALTER TABLE `arrendamento`
-  MODIFY `idArrendamento` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `idArrendamento` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `dependente`
 --
 ALTER TABLE `dependente`
-  MODIFY `idDependente` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `idDependente` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `factura`
 --
 ALTER TABLE `factura`
-  MODIFY `idFactura` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idFactura` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `imagem_residencia`
 --
 ALTER TABLE `imagem_residencia`
-  MODIFY `idImagem` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `idImagem` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `leitura_agua`
 --
 ALTER TABLE `leitura_agua`
-  MODIFY `idLeituraAgua` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `idLeituraAgua` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `leitura_energia`
 --
 ALTER TABLE `leitura_energia`
-  MODIFY `idLeituraEnergia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `idLeituraEnergia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `mensagem`
 --
 ALTER TABLE `mensagem`
-  MODIFY `idMensagem` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `idMensagem` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `pagamento`
 --
 ALTER TABLE `pagamento`
-  MODIFY `idPagamento` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
-
---
--- AUTO_INCREMENT for table `pagamento_energia`
---
-ALTER TABLE `pagamento_energia`
-  MODIFY `idPagamentoEnergia` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `idPagamento` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `pedido_manutencao`
@@ -453,13 +463,13 @@ ALTER TABLE `recibo`
 -- AUTO_INCREMENT for table `residencia`
 --
 ALTER TABLE `residencia`
-  MODIFY `idResidencia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `idResidencia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `utilizador`
 --
 ALTER TABLE `utilizador`
-  MODIFY `idUtilizador` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `idUtilizador` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- Constraints for dumped tables
@@ -514,12 +524,6 @@ ALTER TABLE `mensagem`
 --
 ALTER TABLE `pagamento`
   ADD CONSTRAINT `fk_pagamento_factura` FOREIGN KEY (`idFactura`) REFERENCES `factura` (`idFactura`) ON DELETE CASCADE ON UPDATE CASCADE;
-
---
--- Constraints for table `pagamento_energia`
---
-ALTER TABLE `pagamento_energia`
-  ADD CONSTRAINT `fk_pagamento_energia_residencia` FOREIGN KEY (`idResidencia`) REFERENCES `residencia` (`idResidencia`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `pedido_manutencao`

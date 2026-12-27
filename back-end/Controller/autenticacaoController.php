@@ -56,7 +56,22 @@ class AutenticacaoController
     public function sair()
     {
         $_SESSION = array();
-        session_destroy();
+        if (ini_get('session.use_cookies')) {
+            $parametrosCookie = session_get_cookie_params();
+            setcookie(
+                session_name(),
+                '',
+                time() - 42000,
+                $parametrosCookie['path'],
+                $parametrosCookie['domain'],
+                $parametrosCookie['secure'],
+                $parametrosCookie['httponly']
+            );
+        }
+
+        if (session_status() === PHP_SESSION_ACTIVE && !session_destroy()) {
+            return msgReturn("Não foi possível terminar a sessão", 0);
+        }
 
         return msgReturn("Sessão terminada", 1);
     }
