@@ -27,21 +27,15 @@ class SolicitarManutencaoController
 
     public function criacaoPedidoManutencao($pedido)
     {
-        $idResidencia = null;
-
-        foreach (Arrendamento::getAll() as $arrendamento) {
-            if ($arrendamento['idUtilizador'] == $pedido['idUtilizador'] && $arrendamento['estado'] == 'Ativo') {
-                $idResidencia = $arrendamento['idResidencia'];
-            }
-        }
-        if ($idResidencia == null) {
+        $arrendamento = Arrendamento::getArrendamentoAtivo((int) $pedido['idUtilizador']);
+        if ($arrendamento == null) {
             return msgReturn("Não tem nenhum arrendamento activo", 0);
         }
         
         $this->pedido = new PedidoManutencao(
             null,
             $pedido['idUtilizador'],
-            $idResidencia,
+            $arrendamento->getIdResidencia(),
             $pedido['descricao'],
             date('Y-m-d'),
             'Em análise',

@@ -36,3 +36,18 @@ $(".campo--pesquisa").on("input", function () {
         }
     });
 });
+
+$("#gerar-rendas").on("click", function () {
+    $.ajax({
+        url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=factura&funcao=gerarRendas",
+        method: "POST",
+        dataType: "json",
+    })
+        .done(function (dados) {
+            alert(dados.msg);
+            location.reload();
+        })
+        .fail(function () {
+            $("#resultado").text("Não foi possível gerar as rendas.");
+        });
+});

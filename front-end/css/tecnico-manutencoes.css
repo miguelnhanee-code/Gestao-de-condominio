@@ -142,7 +142,7 @@ i.ph {
 /* ----- Campos de formulÃ¡rio ----- */
 .campo {
   display: block;
-  width: 10px;
+  width: 150px;
   background: #fff;
   border: 1px solid #222;
   border-radius: 10px;

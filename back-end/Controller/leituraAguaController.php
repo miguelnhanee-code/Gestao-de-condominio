@@ -41,8 +41,16 @@ class LeituraAguaController
             $custo
         );
 
-        if ($this->leitura->save()) {
-            return msgReturn("Sucesso! Leitura de água adicionada", 1);
+        $idLeituraAgua = $this->leitura->save();
+
+        if ($idLeituraAgua) {
+            $factura = new FacturaController();
+
+            if ($factura->criarFacturaAgua($idLeituraAgua, $leitura['idResidencia'], $leitura['data_leitura'], $custo)) {
+                return msgReturn("Sucesso! Leitura de água adicionada e factura emitida", 1);
+            }
+
+            return msgReturn("Leitura de água adicionada, mas a factura não foi emitida", 1);
         } else {
             return msgReturn("Erro! Não consegui adicionar leitura de água", 0);
         }

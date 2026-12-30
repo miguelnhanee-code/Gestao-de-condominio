@@ -232,9 +232,13 @@ if (isset($url['object'])) {
                         break;
                 }
             } else {
-
                 switch ($url['funcao']) {
                     case 'gravar':
+                        if (!isset($_SESSION['idUtilizador'])) {
+                            echo msgReturn("Sem sessão iniciada", 0);
+                            break;
+                        }
+                        $_POST['idUtilizador'] = $_SESSION['idUtilizador'];
                         echo $controller->criacaoPedidoManutencao($_POST);
                         break;
                     case 'editar':

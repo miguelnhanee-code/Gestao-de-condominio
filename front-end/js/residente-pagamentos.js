@@ -1,23 +1,39 @@
 let filtroTipo = "";
 
 $.ajax({
-    url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=arrendamento",
+    url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=sessao",
     method: "GET",
     dataType: "json",
 })
     .done(function (dados) {
-        const meus = [];
+        if (dados.id != 1) {
+            $("#resultado").text("Inicie sessão para consultar os seus pagamentos.");
+            return;
+        }
 
-        dados.forEach(function (arrendamento) {
-            if (arrendamento.idUtilizador == $("#idUtilizador").val()) {
-                meus.push(arrendamento.idArrendamento);
-            }
-        });
+        $("#idUtilizador").val(dados.idUtilizador);
+        $.ajax({
+            url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=arrendamento",
+            method: "GET",
+            dataType: "json",
+        })
+            .done(function (arrendamentos) {
+                const meus = arrendamentos
+                    .filter(function (arrendamento) {
+                        return arrendamento.idUtilizador == dados.idUtilizador;
+                    })
+                    .map(function (arrendamento) {
+                        return arrendamento.idArrendamento;
+                    });
 
-        listarFacturas(meus);
+                listarFacturas(meus);
+            })
+            .fail(function () {
+                $("#resultado").text("Arrendamento não encontrado.");
+            });
     })
     .fail(function () {
-        $("#resultado").text("Arrendamento não encontrado.");
+        $("#resultado").text("Não foi possível verificar a sessão.");
     });
 
 function listarFacturas(meus) {
@@ -92,13 +108,6 @@ function filtrarPagamentos() {
 
 $("#pesquisa").on("input", filtrarPagamentos);
 
-// um segundo clique no mesmo botão volta a mostrar tudo
-$(".filtro-tipo").on("click", function (evento) {
-    evento.preventDefault();
-    const escolhido = $(this).data("tipo");
-    filtroTipo = filtroTipo == escolhido ? "" : escolhido;
-    filtrarPagamentos();
-});
 
 $("#form-pagamento").on("submit", function (evento) {
     evento.preventDefault();

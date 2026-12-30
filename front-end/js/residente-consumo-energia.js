@@ -1,21 +1,40 @@
 $.ajax({
-    url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=arrendamento",
+    url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=sessao",
     method: "GET",
     dataType: "json",
 })
     .done(function (dados) {
+        if (dados.id != 1) {
+            $("#resultado").text("Inicie sessão para consultar o consumo de energia.");
+            return;
+        }
+
+        $("#idUtilizador").val(dados.idUtilizador);
         let idResidencia = 0;
 
-        dados.forEach(function (arrendamento) {
-            if (arrendamento.idUtilizador == $("#idUtilizador").val() && arrendamento.estado == "Ativo") {
-                idResidencia = arrendamento.idResidencia;
-            }
-        });
+        $.ajax({
+            url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=arrendamento",
+            method: "GET",
+            dataType: "json",
+        }).done(function (arrendamentos) {
+            arrendamentos.forEach(function (arrendamento) {
+                if (arrendamento.idUtilizador == dados.idUtilizador && arrendamento.estado == "Ativo") {
+                    idResidencia = arrendamento.idResidencia;
+                }
+            });
 
-        listarPagamentos(idResidencia);
+            if (!idResidencia) {
+                $("#resultado").text("Não tem nenhum arrendamento activo.");
+                return;
+            }
+
+            listarPagamentos(idResidencia);
+        }).fail(function () {
+            $("#resultado").text("Arrendamento não encontrado.");
+        });
     })
     .fail(function () {
-        $("#resultado").text("Arrendamento não encontrado.");
+        $("#resultado").text("Não foi possível verificar a sessão.");
     });
 
 function listarPagamentos(idResidencia) {
