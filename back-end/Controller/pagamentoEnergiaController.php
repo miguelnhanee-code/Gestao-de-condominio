@@ -11,7 +11,7 @@ class PagamentoEnergiaController
 
     public function calcularConsumoKwh($valor)
     {
-        return $valor / 8.44;
+        return $valor / 8.122;
     }
 
     public function listarPagamentoEnergia()
@@ -27,14 +27,17 @@ class PagamentoEnergiaController
         }
     }
 
+
     public function criacaoPagamentoEnergia($pagamentoEnergia)
     {
+        $consumo = round($this->calcularConsumoKwh($pagamentoEnergia['valor']), 2);
+
         $this->pagamentoEnergia = new PagamentoEnergia(
-            $pagamentoEnergia['idPagamentoEnergia'],
+            0,
             $pagamentoEnergia['idResidencia'],
             $pagamentoEnergia['data_pagamento'],
             $pagamentoEnergia['valor'],
-            $pagamentoEnergia['consumo']
+            $consumo
         );
 
         if ($this->pagamentoEnergia->save()) {

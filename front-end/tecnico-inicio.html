@@ -26,7 +26,7 @@
         <br>
         <br>
 
-        <div class="utilizador utilizador--bloco"><strong></strong>Técnico de manutenção</div>
+        <div class="utilizador utilizador--bloco"><strong id="nome-tecnico"></strong>Técnico de manutenção</div>
       </div>
     </header>
 
@@ -52,6 +52,24 @@
         <article class="indicador">
           <div class="indicador__topo"><span>Pedidos concluídos</span><span class="indicador__icone"><i class="ph ph-checks" aria-hidden="true"></i></span></div><strong id="concluidos"></strong>
         </article>
+      </section>
+
+      <section class="cartao pedidos-historico" aria-labelledby="titulo-pedidos-historico">
+        <div class="cartao__cabecalho">
+          <div>
+            <p class="eyebrow">Manutenções</p>
+            <h2 id="titulo-pedidos-historico">Pedidos recentes e histórico</h2>
+          </div>
+        </div>
+
+        <div class="pedidos-historico__cabecalho" aria-hidden="true">
+          <span>Pedido</span>
+          <span>Data</span>
+          <span>Estado</span>
+        </div>
+        <div class="pedidos-historico__lista">
+          <p class="pedidos-historico__vazio">Nenhum pedido disponível.</p>
+        </div>
       </section>
 
       <p id="resultado"></p>

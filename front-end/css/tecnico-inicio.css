@@ -700,6 +700,140 @@ select.campo:has(option[value=""]:checked) {
   text-transform: uppercase;
 }
 
+.pedidos-historico {
+  width: 100%;
+  margin-bottom: 48px;
+  padding: 25.6px 28.8px 12.8px;
+}
+
+.pedidos-historico__cabecalho,
+.pedido-historico {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px 150px;
+  align-items: center;
+  gap: 16px;
+}
+
+.pedidos-historico__cabecalho {
+  min-height: 40px;
+  border-bottom: 1px solid #111;
+  color: var(--texto-suave);
+  font-size: 10.4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pedidos-historico__cabecalho span:nth-child(2),
+.pedido-historico time,
+.pedido-historico .estado {
+  text-align: right;
+}
+
+.pedidos-historico__lista {
+  display: grid;
+}
+
+.pedido-historico {
+  min-height: 72px;
+  border-bottom: 1px solid #ddd;
+}
+
+.pedido-historico:last-child {
+  border-bottom: 0;
+}
+
+.pedido-historico__descricao {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.pedido-historico__descricao strong {
+  overflow-wrap: anywhere;
+  font: 700 13.6px var(--fonte-titulo);
+  text-transform: uppercase;
+}
+
+.pedido-historico__descricao span,
+.pedido-historico time {
+  color: var(--texto-suave);
+  font-size: 10.4px;
+}
+
+.pedidos-historico__vazio {
+  padding: 28px 0;
+  color: var(--texto-suave);
+  font-size: 12.8px;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .indicadores {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .pedidos-historico {
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard main,
+  .contentor {
+    width: 100%;
+    padding-inline: 16px;
+  }
+
+  .cabecalho {
+    overflow-x: auto;
+  }
+
+  .menu {
+    justify-content: flex-start;
+  }
+
+  .boas-vindas {
+    margin-block: 24px;
+  }
+
+  .indicadores {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .indicador {
+    min-height: 128px;
+  }
+
+  .pedidos-historico {
+    padding-inline: 20px;
+  }
+
+  .pedidos-historico__cabecalho {
+    display: none;
+  }
+
+  .pedido-historico {
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    padding: 14px 0;
+  }
+
+  .pedido-historico__descricao {
+    grid-column: 1 / -1;
+  }
+
+  .pedido-historico time {
+    text-align: left;
+  }
+
+  .pedido-historico .estado {
+    justify-self: end;
+  }
+}
+
 .painel-principal {
   display: grid;
   grid-template-columns: 1.6fr 1fr;

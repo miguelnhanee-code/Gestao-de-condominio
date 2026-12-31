@@ -707,6 +707,14 @@ select.campo:has(option[value=""]:checked) {
   margin-bottom: 48px;
 }
 
+.residencia-activa {
+  margin-top: 6px;
+  color: var(--texto);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
 .cartao {
   min-height: 0;
   padding: 25.6px 28.8px;
@@ -741,6 +749,132 @@ select.campo:has(option[value=""]:checked) {
   color: var(--texto-suave);
   font-size: 10.4px;
   text-transform: uppercase;
+}
+
+.mensagens__lista,
+.dependentes__lista {
+  display: grid;
+  align-content: start;
+}
+
+.mensagem-residente,
+.dependente-residente {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.mensagem-residente:last-child,
+.dependente-residente:last-child {
+  border-bottom: 0;
+}
+
+.mensagem-residente {
+  grid-template-columns: 42px 1fr;
+}
+
+.mensagem-residente__icone,
+.dependente-residente__icone {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--verde-suave);
+  color: #4f7218;
+}
+
+.mensagem-residente__conteudo,
+.dependente-residente {
+  min-width: 0;
+}
+
+.mensagem-residente__conteudo strong,
+.dependente-residente strong {
+  display: block;
+  font: 700 13.6px var(--fonte-titulo);
+  text-transform: uppercase;
+}
+
+.mensagem-residente__conteudo p {
+  margin: 3px 0;
+  color: var(--texto);
+  font-size: 12.8px;
+  overflow-wrap: anywhere;
+}
+
+.mensagem-residente__data,
+.dependente-residente span {
+  color: var(--texto-suave);
+  font-size: 10.4px;
+}
+
+.dependente-residente {
+  grid-template-columns: 42px 1fr;
+  gap: 12px;
+}
+
+.estado-lista {
+  padding: 18px 0;
+  color: var(--texto-suave);
+  font-size: 12.8px;
+}
+
+@media (max-width: 1100px) {
+  .dashboard main,
+  .contentor {
+    padding-inline: 32px;
+  }
+
+  .indicadores {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .painel-principal {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard main,
+  .contentor {
+    width: 100%;
+    padding-inline: 16px;
+  }
+
+  .cabecalho {
+    overflow-x: auto;
+  }
+
+  .menu {
+    justify-content: flex-start;
+  }
+
+  .boas-vindas {
+    margin-block: 24px;
+  }
+
+  .indicadores,
+  .painel-principal {
+    grid-template-columns: 1fr;
+  }
+
+  .indicadores {
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .indicador {
+    min-height: 128px;
+  }
+
+  .painel-principal {
+    gap: 16px;
+  }
 }
 
 .periodo {

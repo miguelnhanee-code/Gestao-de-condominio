@@ -80,11 +80,13 @@ class FacturaController
             }
 
             foreach ($facturas as $factura) {
-                if ($factura['idArrendamento'] == $arrendamento['idArrendamento']
+                if (
+                    $factura['idArrendamento'] == $arrendamento['idArrendamento']
                     && $factura['tipo'] == 'Renda'
                     && $factura['mes_referencia'] == $mes
-                    && date('Y', strtotime($factura['data_emissao'])) == date('Y')) {
-                    continue 2;
+                    && date('Y', strtotime($factura['data_emissao'])) == date('Y')
+                ) {
+                    // continue 2;
                 }
             }
 
@@ -95,7 +97,7 @@ class FacturaController
                 $arrendamento['idArrendamento'],
                 null,
                 $mes,
-                date('j') <= 10 ? date('Y-m-10') : date('Y-m-d', strtotime('+10 days')),
+                date('Y-m-10'),
                 'Renda',
                 date('Y-m-d'),
                 $residencia['valorMensal'],
@@ -109,6 +111,7 @@ class FacturaController
 
         return msgReturn("Rendas geradas: " . $total, 1);
     }
+
 
     public function edicaoFactura($idFactura, $factura)
     {

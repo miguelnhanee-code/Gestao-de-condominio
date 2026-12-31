@@ -66,19 +66,20 @@
   </div>
 
   <!-- MODAL NOVO -->
-  <div class="sobreposicao" id="modal-leitura">
+ 
+<div class="sobreposicao" id="modal-leitura">
     <a class="sobreposicao__fechar" href="#" aria-label="Fechar modal"></a>
     <form class="modal" id="form-nova">
-      <a class="modal__fechar" href="#" aria-label="Fechar modal">&times;</a>
-      <h2 class="modal__titulo">Nova leitura de água</h2>
-      <select class="campo select-residencia" name="idResidencia" required>
-        <option value="" selected disabled>Selecione a residência</option>
-      </select>
-      <input class="campo" type="date" name="data_leitura" required>
-      <input class="campo" type="number" name="leitura" min="0" placeholder="Leitura" required>
-      <button class="botao" type="submit">Registar</button>
+        <a class="modal__fechar" href="#" aria-label="Fechar modal">&times;</a>
+        <h2 class="modal__titulo">Nova leitura de água</h2>
+        <select class="campo select-residencia" name="idResidencia" required>
+            <option value="" selected disabled>Selecione a residência</option>
+        </select>
+        <input class="campo" type="number" name="leitura" min="0" placeholder="Leitura" required>
+        <button class="botao" type="submit">Registar</button>
     </form>
-  </div>
+</div>
+
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/admin-leituras-agua.js"></script>

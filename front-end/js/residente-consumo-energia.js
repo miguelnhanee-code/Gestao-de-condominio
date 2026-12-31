@@ -1,4 +1,3 @@
-
 function validarObrigatorio(valor, campo) {
     if (valor.trim() == "") {
         throw new Error(campo + " NÃO FOI PREENCHIDO");
@@ -16,9 +15,9 @@ function validarInteiro(valor, campo) {
 function validarData(valor, campo) {
     validarObrigatorio(valor, campo);
 
- if (valor == "" || valor > new Date().toISOString().split("T")[0]) {
-    throw new Error(campo + " DATA INVÁLIDA");
-}
+    if (valor > new Date().toISOString().split("T")[0]) {
+        throw new Error(campo + " DATA INVÁLIDA");
+    }
 }
 
 function validarCampo(elemento) {
@@ -28,9 +27,9 @@ function validarCampo(elemento) {
     $(elemento).next(".erro").remove();
 
     try {
-        if (elemento.name == "dataPagamento") {
+        if (elemento.name == "data_pagamento") {
             validarData(valor, campo);
-        } else if (elemento.name == "valor" || elemento.name == "consumo") {
+        } else if (elemento.name == "valor") {
             validarInteiro(valor, campo);
         } else {
             validarObrigatorio(valor, campo);
@@ -38,7 +37,7 @@ function validarCampo(elemento) {
 
         return true;
     } catch (erro) {
-        $(elemento).after(`<span class="erro" style="color: red">${erro.message}</span>`);
+        $(elemento).after(`< span class="erro" style = "color: red" > ${erro.message}</span > `);
         return false;
     }
 }
@@ -66,29 +65,32 @@ $.ajax({
             return;
         }
 
-        $("#idUtilizador").val(dados.idUtilizador);
         let idResidencia = 0;
 
         $.ajax({
             url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=arrendamento",
             method: "GET",
             dataType: "json",
-        }).done(function (arrendamentos) {
-            arrendamentos.forEach(function (arrendamento) {
-                if (arrendamento.idUtilizador == dados.idUtilizador && arrendamento.estado == "Ativo") {
-                    idResidencia = arrendamento.idResidencia;
+        })
+            .done(function (arrendamentos) {
+                arrendamentos.forEach(function (arrendamento) {
+                    if (arrendamento.idUtilizador == dados.idUtilizador && arrendamento.estado == "Ativo") {
+                        idResidencia = arrendamento.idResidencia;
+                    }
+                });
+
+                if (!idResidencia) {
+                    $("#resultado").text("Não tem nenhum arrendamento activo.");
+                    return;
                 }
+
+                $("#idResidencia").val(idResidencia);
+
+                listarPagamentos(idResidencia);
+            })
+            .fail(function () {
+                $("#resultado").text("Arrendamento não encontrado.");
             });
-
-            if (!idResidencia) {
-                $("#resultado").text("Não tem nenhum arrendamento activo.");
-                return;
-            }
-
-            listarPagamentos(idResidencia);
-        }).fail(function () {
-            $("#resultado").text("Arrendamento não encontrado.");
-        });
     })
     .fail(function () {
         $("#resultado").text("Não foi possível verificar a sessão.");
@@ -105,31 +107,38 @@ function listarPagamentos(idResidencia) {
                 return pagamento.idResidencia == idResidencia;
             });
 
+            $("#lista-pagamentos").empty();
+
             if (meus.length == 0) {
                 $("#lista-pagamentos").append(`<tr><td colspan="5">SEM NENHUM PAGAMENTO DE ENERGIA REGISTADO</td></tr>`);
                 return;
             }
 
             meus.sort(function (a, b) {
-                return b.dataPagamento.localeCompare(a.dataPagamento) || b.idPagamentoEnergia - a.idPagamentoEnergia;
+                return b.dataPagamento.localeCompare(a.dataPagamento);
             });
 
             meus.forEach(function (pagamento) {
                 const data = pagamento.dataPagamento.split("-").reverse().join("/");
 
                 $("#lista-pagamentos").append(`
-                 <tr class="item-pagamento">
-                    <td>${pagamento.idPagamentoEnergia}</td>
-                    <td class="data">${data}</td>
-                    <td class="valor">${pagamento.valor} MZN</td>
-                    <td class="consumo">${pagamento.consumo}</td>
-                    <td>
-                        <div class="acoes">
-                            <a href="#modal-editar-pagamento" onclick="abrirEdicao(${pagamento.idPagamentoEnergia})" class="acao" aria-label="Editar pagamento"><i class="ph ph-pencil-simple"></i></a>
-                            <button type="button" onclick="removerPagamento(${pagamento.idPagamentoEnergia})" class="acao acao--remover" aria-label="Remover pagamento"><i class="ph ph-trash"></i></button>
-                        </div>
-                    </td>
-                </tr> `);
+                    <tr class="item-pagamento">
+                        <td>${pagamento.idPagamentoEnergia}</td>
+                        <td class="data">${data}</td>
+                        <td class="valor">${pagamento.valor} MZN</td>
+                        <td class="consumo">${pagamento.consumo}</td>
+                        <td>
+                            <div class="acoes">
+                                <a href="#modal-editar-pagamento" onclick="abrirEdicao(${pagamento.idPagamentoEnergia})" class="acao" aria-label="Editar pagamento">
+                                    <i class="ph ph-pencil-simple"></i>
+                                </a>
+                                <button type="button" onclick="removerPagamento(${pagamento.idPagamentoEnergia})" class="acao acao--remover" aria-label="Remover pagamento">
+                                    <i class="ph ph-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `);
             });
 
             const valores = meus.map(function (pagamento) {
@@ -169,7 +178,9 @@ $("#form-pagamento").on("submit", function (evento) {
             location.hash = "";
             location.reload();
         })
-        .fail(function () {
+        .fail(function (erro) {
+            console.log("Estado:", erro.status);
+            console.log("Resposta:", erro.responseText);
             alert("Não foi possível registar o pagamento.");
         });
 });

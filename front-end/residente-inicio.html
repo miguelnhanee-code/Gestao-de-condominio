@@ -34,16 +34,8 @@
         <div>
           <p>Área do residente</p>
           <h1 id="titulo-boas-vindas">Olá, !</h1>
-          
-            <p>Residência ativa:  · #</p>
-          
         </div>
       </section>
-
-      
-        <p role="alert">Não foi possível carregar todos os dados do painel. Tente novamente mais tarde.</p>
-      
-
       <section class="indicadores" aria-label="Resumo do residente">
         <article class="indicador">
           <div class="indicador__topo">
@@ -51,27 +43,45 @@
             <span class="indicador__icone">
               <i class="ph ph-envelope" aria-hidden="true"></i>
             </span></div>
-            <strong></strong>
+            <strong id="mensagens-recebidas">0</strong>
         </article>
         <article class="indicador">
-          <div class="indicador__topo"><span>Pagamentos pendentes</span><span class="indicador__icone"><i class="ph ph-wallet" aria-hidden="true"></i></span></div><strong></strong>
+          <div class="indicador__topo"><span>Pagamentos pendentes</span><span class="indicador__icone"><i class="ph ph-wallet" aria-hidden="true"></i></span></div><strong id="pagamentos-pendentes">0</strong>
         </article>
         <article class="indicador">
-          <div class="indicador__topo"><span>Pedidos de manutenção</span><span class="indicador__icone"><i class="ph ph-wrench" aria-hidden="true"></i></span></div><strong></strong>
+          <div class="indicador__topo"><span>Pedidos de manutenção</span><span class="indicador__icone"><i class="ph ph-wrench" aria-hidden="true"></i></span></div><strong id="pedidos-manutencao">0</strong>
         </article>
         <article class="indicador">
-          <div class="indicador__topo"><span>Dependentes</span><span class="indicador__icone"><i class="ph ph-users" aria-hidden="true"></i></span></div><strong></strong>
+          <div class="indicador__topo"><span>Dependentes</span><span class="indicador__icone"><i class="ph ph-users" aria-hidden="true"></i></span></div><strong id="total-dependentes">0</strong>
         </article>
       </section>
 
       <div class="painel-principal">
-      
+        <section class="cartao mensagens-recentes" aria-labelledby="titulo-mensagens">
+          <div class="cartao__cabecalho">
+            <div>
+              <p class="eyebrow">Comunicação</p>
+              <h2 id="titulo-mensagens">Mensagens recebidas</h2>
+            </div>
+          </div>
+          <div class="mensagens__lista" id="lista-mensagens-residente"></div>
+        </section>
+
+        <section class="cartao dependentes-residente" aria-labelledby="titulo-dependentes">
+          <div class="cartao__cabecalho">
+            <div>
+              <p class="eyebrow">Família</p>
+              <h2 id="titulo-dependentes">Dependentes</h2>
+            </div>
+          </div>
+          <div class="dependentes__lista" id="lista-dependentes-residente"></div>
+        </section>
       </div>
 
     </main>
   </div>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="js/dashboard-graficos.js"></script>
+  <script src="js/residente-inicio.js"></script>
 </body>
 
 </html>

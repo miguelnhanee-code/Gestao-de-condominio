@@ -5,14 +5,9 @@ $.ajax({
 })
     .done(function (dados) {
         if (dados.id == 1) {
-            $(".utilizador strong").text(dados.nome);
-            $("#titulo-boas-vindas").text("Olá, " + dados.nome + " !");
-        } else {
-            $("#resultado").text(dados.msg);
+            $("#nome-tecnico").text(dados.nome);
+            $("#titulo-boas-vindas").text("Olá, " + dados.nome + "!");
         }
-    })
-    .fail(function () {
-        $("#resultado").text("Não foi possível verificar a sessão.");
     });
 
 $.ajax({
@@ -21,44 +16,43 @@ $.ajax({
     dataType: "json",
 })
     .done(function (dados) {
-        const novos = dados.filter(function (pedido) {
-            return pedido.estado == "Em análise";
-        });
-        const rejeitados = dados.filter(function (pedido) {
-            return pedido.estado == "Rejeitado";
-        });
-        const aprovados = dados.filter(function (pedido) {
-            return pedido.estado == "Aceite";
-        });
-        const concluidos = dados.filter(function (pedido) {
-            return pedido.estado == "Concluído";
-        });
+        $("#novos").text(contarPorEstado(dados, "Em análise"));
+        $("#rejeitados").text(contarPorEstado(dados, "Rejeitado"));
+        $("#aprovados").text(contarPorEstado(dados, "Aceite"));
+        $("#concluidos").text(contarPorEstado(dados, "Concluído"));
 
-        $("#novos").text(novos.length);
-        $("#rejeitados").text(rejeitados.length);
-        $("#aprovados").text(aprovados.length);
-        $("#concluidos").text(concluidos.length);
+        listarHistorico(dados);
     })
     .fail(function () {
         $("#resultado").text("Pedidos não encontrados.");
     });
 
-$("a[href='logout.php']").on("click", function (evento) {
-    evento.preventDefault();
+function contarPorEstado(pedidos, estado) {
+    return pedidos.filter(function (pedido) {
+        return pedido.estado == estado;
+    }).length;
+}
 
-    $.ajax({
-        url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=sessao&funcao=sair",
-        method: "POST",
-        dataType: "json",
-    })
-        .done(function (dados) {
-            if (dados.id == 1) {
-                window.location.href = "login.html";
-            } else {
-                $("#resultado").text(dados.msg);
-            }
-        })
-        .fail(function () {
-            $("#resultado").text("Não foi possível terminar a sessão.");
-        });
-});
+function listarHistorico(pedidos) {
+    if (pedidos.length == 0) {
+        return;
+    }
+
+    $(".pedidos-historico__lista").empty();
+
+    // os mais recentes primeiro
+    pedidos.sort(function (a, b) {
+        return b.data_pedido.localeCompare(a.data_pedido) || b.idPedidoManutencao - a.idPedidoManutencao;
+    });
+
+    pedidos.forEach(function (pedido) {
+        const data = pedido.data_pedido.split("-").reverse().join("/");
+
+        $(".pedidos-historico__lista").append(`
+         <article class="pedidos-historico__item">
+            <span>${pedido.categoria} - Residência ${pedido.idResidencia}</span>
+            <span>${data}</span>
+            <span>${pedido.estado}</span>
+        </article> `);
+    });
+}
