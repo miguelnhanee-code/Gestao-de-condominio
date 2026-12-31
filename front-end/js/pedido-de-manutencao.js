@@ -1,3 +1,34 @@
+function validarObrigatorio(valor, campo) {
+    if (valor.trim() == "") {
+        throw new Error(campo + " NÃO FOI PREENCHIDO");
+    }
+}
+
+function validarCampo(elemento) {
+    $(elemento).next(".erro").remove();
+
+    const valor = $(elemento).val() || "";
+    const campo = elemento.name.toUpperCase();
+
+    try {
+        validarObrigatorio(valor, campo);
+        return true;
+    } catch (erro) {
+        $(elemento).after(`<span class="erro" style="color: red">${erro.message}</span>`);
+        return false;
+    }
+}
+
+$("#form-pedido .campo").on("blur", function () {
+    validarCampo(this);
+});
+
+$("#form-pedido .campo").on("input change", function () {
+    if ($(this).next(".erro").length) {
+        validarCampo(this);
+    }
+});
+
 $.ajax({
     url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=sessao",
     method: "GET",
@@ -28,13 +59,14 @@ $.ajax({
                 const data = pedido.data_pedido.split("-").reverse().join("/");
 
                 $("#lista-pedidos").append(`
-             <tr>
-                <td>${pedido.idPedidoManutencao}</td>
-                <td>${pedido.descricao}</td>
-                <td>${data}</td>
-                <td>${pedido.categoria}</td>
-                <td>${pedido.estado}</td>
-            </tr> `);
+                    <tr>
+                        <td>${pedido.idPedidoManutencao}</td>
+                        <td>${pedido.descricao}</td>
+                        <td>${data}</td>
+                        <td>${pedido.categoria}</td>
+                        <td>${pedido.estado}</td>
+                    </tr>
+                `);
             });
         }).fail(function () {
             $("#resultado").text("Pedidos não encontrados.");
@@ -46,6 +78,16 @@ $.ajax({
 
 $("#form-pedido").on("submit", function (evento) {
     evento.preventDefault();
+
+    let valido = true;
+
+    $(this).find(".campo").each(function () {
+        if (!validarCampo(this)) {
+            valido = false;
+        }
+    });
+
+    if (!valido) return;
 
     $.ajax({
         url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=pedidoManutencao&funcao=gravar",

@@ -1,3 +1,54 @@
+function validarObrigatorio(valor, campo) {
+    if (valor.trim() == "") {
+        throw new Error(campo + " NÃO FOI PREENCHIDO");
+    }
+}
+
+function validarTelefone(valor) {
+    const metodo = $("#metodo-pagamento").val();
+    const prefixo = valor.charAt(0) + valor.charAt(1);
+
+    if (metodo == "mpesa" && prefixo != "84" && prefixo != "85") {
+        throw new Error("M-PESA DEVE COMEÇAR COM 84 OU 85");
+    }
+
+    if (metodo == "emola" && prefixo != "86" && prefixo != "87") {
+        throw new Error("E-MOLA DEVE COMEÇAR COM 86 OU 87");
+    }
+    if (metodo == "mkesh" && prefixo != "82" && prefixo != "83") {
+        throw new Error("MKESH DEVE COMEÇAR COM 82 OU 83");
+    }
+}
+
+function validarCampo(elemento) {
+    $(elemento).next(".erro").remove();
+    const valor = $(elemento).val() || "";
+    const campo = elemento.name.toUpperCase();
+
+    try {
+        validarObrigatorio(valor, campo);
+
+        if (elemento.id == "telefone") {
+            validarTelefone(valor);
+        }
+
+        return true;
+    } catch (erro) {
+        $(elemento).after(`<span class="erro" style="color: red">${erro.message}</span>`);
+        return false;
+    }
+}
+
+$("#form-renda .campo").on("blur", function () {
+    validarCampo(this);
+});
+
+$("#form-renda .campo").on("input change", function () {
+    if ($(this).next(".erro").length) {
+        validarCampo(this);
+    }
+});
+
 const idResidencia = new URLSearchParams(window.location.search).get("id");
 
 $("#idResidencia").val(idResidencia);
@@ -37,6 +88,13 @@ $.ajax({
 
 $("#form-renda").on("submit", function (evento) {
     evento.preventDefault();
+    let valido = true;
+    $(this).find(".campo").each(function () {
+        if (!validarCampo(this)) {
+            valido = false;
+        }
+    });
+    if (!valido) return;
 
     $.ajax({
         url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=arrendamento&funcao=arrendar",
@@ -49,7 +107,6 @@ $("#form-renda").on("submit", function (evento) {
                 window.location.href = "login.html?arrendar=" + idResidencia;
                 return;
             }
-
             if (dados.id == 1) {
                 alert(dados.msg);
                 window.location.href = "residente-inicio.html";

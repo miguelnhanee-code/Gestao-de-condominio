@@ -1,3 +1,38 @@
+function validarObrigatorio(valor, campo) {
+    if (valor.trim() == "") {
+        throw new Error(campo + " NÃO FOI PREENCHIDO");
+    }
+}
+
+function validarCampo(elemento) {
+    $(elemento).next(".erro").remove();
+
+    const valor = $(elemento).val() || "";
+    const campo = $("label[for='" + elemento.id + "']").text().trim().toUpperCase();
+    try {
+        validarObrigatorio(valor, campo);
+
+        if (elemento.id == "conteudo-mensagem" || elemento.id == "editar-conteudo") {
+            if (valor.trim().length < 100) {
+                throw new Error("A MENSAGEM DEVE TER NO MÍNIMO 100 CARACTERES");
+            }
+        }
+        return true;
+    } catch (erro) {
+        $(elemento).after(`<span class="erro" style="color: red">${erro.message}</span>`);
+        return false;
+    }
+}
+
+$("#form-mensagem .campo, #form-editar .campo").on("blur", function () {
+    validarCampo(this);
+});
+$("#form-mensagem .campo, #form-editar .campo").on("input", function () {
+    if ($(this).next(".erro").length) {
+        validarCampo(this);
+    }
+});
+
 $.ajax({
     url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=mensagem",
     method: "GET",
@@ -9,21 +44,25 @@ $.ajax({
         }
 
         dados.forEach(function (mensagem) {
-            const data = mensagem.data_envio.split("-").reverse().join("/");
 
             $("#lista-mensagens").append(`
-             <tr>
-                <td>${mensagem.idMensagem}</td>
-                <td>${mensagem.tipo}</td>
-                <td>${mensagem.conteudo}</td>
-                <td>${data}</td>
-                <td>
-                    <div class="acoes">
-                        <a href="#modal-editar-mensagem" onclick="abrirEdicao(${mensagem.idMensagem})" class="acao" aria-label="Editar mensagem"><i class="ph ph-pencil-simple"></i></a>
-                        <button type="button" onclick="removerMensagem(${mensagem.idMensagem})" class="acao acao--remover" aria-label="Eliminar mensagem"><i class="ph ph-trash"></i></button>
-                    </div>
-                </td>
-            </tr> `);
+                <tr>
+                    <td>${mensagem.idMensagem}</td>
+                    <td>${mensagem.tipo}</td>
+                    <td>${mensagem.conteudo}</td>
+                    <td>${ mensagem.data_envio}</td>
+                    <td>
+                        <div class="acoes">
+                            <a href="#modal-editar-mensagem" onclick="abrirEdicao(${mensagem.idMensagem})" class="acao" aria-label="Editar mensagem">
+                                <i class="ph ph-pencil-simple"></i>
+                            </a>
+                            <button type="button" onclick="removerMensagem(${mensagem.idMensagem})" class="acao acao--remover" aria-label="Eliminar mensagem">
+                                <i class="ph ph-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `);
         });
     })
     .fail(function () {
@@ -32,6 +71,16 @@ $.ajax({
 
 $("#form-mensagem").on("submit", function (evento) {
     evento.preventDefault();
+
+    let valido = true;
+
+    $(this).find(".campo").each(function () {
+        if (!validarCampo(this)) {
+            valido = false;
+        }
+    });
+
+    if (!valido) return;
 
     $.ajax({
         url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=mensagem&funcao=gravar",
@@ -67,6 +116,16 @@ function abrirEdicao(id) {
 
 $("#form-editar").on("submit", function (evento) {
     evento.preventDefault();
+
+    let valido = true;
+
+    $(this).find(".campo").each(function () {
+        if (!validarCampo(this)) {
+            valido = false;
+        }
+    });
+
+    if (!valido) return;
 
     $.ajax({
         url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=mensagem&funcao=editar&id=" + $("#editar-id").val(),

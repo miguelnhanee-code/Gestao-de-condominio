@@ -1,3 +1,60 @@
+
+function validarObrigatorio(valor, campo) {
+    if (valor.trim() == "") {
+        throw new Error(campo + " NÃO FOI PREENCHIDO");
+    }
+}
+
+function validarInteiro(valor, campo) {
+    validarObrigatorio(valor, campo);
+
+    if (!/^[0-9]+$/.test(valor.trim())) {
+        throw new Error(campo + " DEVE CONTER APENAS NÚMEROS INTEIROS");
+    }
+}
+
+function validarData(valor, campo) {
+    validarObrigatorio(valor, campo);
+
+ if (valor == "" || valor > new Date().toISOString().split("T")[0]) {
+    throw new Error(campo + " DATA INVÁLIDA");
+}
+}
+
+function validarCampo(elemento) {
+    const valor = $(elemento).val() || "";
+    const campo = $("label[for='" + elemento.id + "']").text().trim().toUpperCase();
+
+    $(elemento).next(".erro").remove();
+
+    try {
+        if (elemento.name == "dataPagamento") {
+            validarData(valor, campo);
+        } else if (elemento.name == "valor" || elemento.name == "consumo") {
+            validarInteiro(valor, campo);
+        } else {
+            validarObrigatorio(valor, campo);
+        }
+
+        return true;
+    } catch (erro) {
+        $(elemento).after(`<span class="erro" style="color: red">${erro.message}</span>`);
+        return false;
+    }
+}
+
+$("#form-pagamento, #form-editar").attr("novalidate", "novalidate");
+
+$("#form-pagamento .campo, #form-editar .campo").on("blur", function () {
+    validarCampo(this);
+});
+
+$("#form-pagamento .campo, #form-editar .campo").on("input change", function () {
+    if ($(this).next(".erro").length > 0) {
+        validarCampo(this);
+    }
+});
+
 $.ajax({
     url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=sessao",
     method: "GET",
@@ -53,7 +110,6 @@ function listarPagamentos(idResidencia) {
                 return;
             }
 
-            // o mais recente fica em primeiro
             meus.sort(function (a, b) {
                 return b.dataPagamento.localeCompare(a.dataPagamento) || b.idPagamentoEnergia - a.idPagamentoEnergia;
             });
@@ -92,6 +148,16 @@ function listarPagamentos(idResidencia) {
 $("#form-pagamento").on("submit", function (evento) {
     evento.preventDefault();
 
+    let valido = true;
+
+    $(this).find(".campo").each(function () {
+        if (!validarCampo(this)) {
+            valido = false;
+        }
+    });
+
+    if (!valido) return;
+
     $.ajax({
         url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=pagamentoEnergia&funcao=gravar",
         method: "POST",
@@ -126,6 +192,16 @@ function abrirEdicao(id) {
 
 $("#form-editar").on("submit", function (evento) {
     evento.preventDefault();
+
+    let valido = true;
+
+    $(this).find(".campo").each(function () {
+        if (!validarCampo(this)) {
+            valido = false;
+        }
+    });
+
+    if (!valido) return;
 
     $.ajax({
         url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=pagamentoEnergia&funcao=editar&id=" + $("#editar-id").val(),

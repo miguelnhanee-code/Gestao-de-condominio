@@ -1,3 +1,50 @@
+
+function validarObrigatorio(valor, campo) {
+    if (valor.trim() == "") {
+        throw new Error(campo + " NÃO FOI PREENCHIDO");
+    }
+}
+
+function validarLeitura(valor, campo) {
+    validarObrigatorio(valor, campo);
+
+    if (valor.trim().length > 5) {
+        throw new Error("LEITURA INVÁLIDA");
+    }
+}
+
+function validarCampo(elemento) {
+    const valor = $(elemento).val() || "";
+    const campo = $("label[for='" + elemento.id + "']").text().trim().toUpperCase();
+
+    $(elemento).next(".erro").remove();
+
+    try {
+        if (elemento.name == "leitura") {
+            validarLeitura(valor, campo);
+        } else {
+            validarObrigatorio(valor, campo);
+        }
+
+        return true;
+    } catch (erro) {
+        $(elemento).after(`<span class="erro" style="color: red">${erro.message}</span>`);
+        return false;
+    }
+}
+
+$("#form-nova, #form-editar").attr("novalidate", "novalidate");
+
+$("#form-nova .campo, #form-editar .campo").on("blur", function () {
+    validarCampo(this);
+});
+
+$("#form-nova .campo, #form-editar .campo").on("input change", function () {
+    if ($(this).next(".erro").length > 0) {
+        validarCampo(this);
+    }
+});
+
 $.ajax({
     url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=residencia",
     method: "GET",
@@ -23,7 +70,6 @@ $.ajax({
         }
 
         dados.forEach(function (leitura) {
-
             $("#lista-leituras").append(`
              <tr class="item-leitura">
                 <td>${leitura.idLeituraAgua}</td>
@@ -46,6 +92,16 @@ $.ajax({
 
 $("#form-nova").on("submit", function (evento) {
     evento.preventDefault();
+
+    let valido = true;
+
+    $(this).find(".campo").each(function () {
+        if (!validarCampo(this)) {
+            valido = false;
+        }
+    });
+
+    if (!valido) return;
 
     $.ajax({
         url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=leituraAgua&funcao=gravar",
@@ -82,6 +138,16 @@ function abrirEdicao(id) {
 
 $("#form-editar").on("submit", function (evento) {
     evento.preventDefault();
+
+    let valido = true;
+
+    $(this).find(".campo").each(function () {
+        if (!validarCampo(this)) {
+            valido = false;
+        }
+    });
+
+    if (!valido) return;
 
     $.ajax({
         url: "http://localhost/Gestao-de-condominio/back-end/api/index.php?object=leituraAgua&funcao=editar&id=" + $("#editar-id").val(),

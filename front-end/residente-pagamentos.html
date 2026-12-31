@@ -57,38 +57,42 @@
 
   <div class="sobreposicao" id="modal-pagamento">
     <a class="sobreposicao__fechar" href="#" aria-label="Fechar modal"></a>
-    <form class="modal pagamento-formulario" id="form-pagamento">
-      <a class="modal__fechar" href="#" aria-label="Fechar modal">&times;</a>
-      <h2 class="modal__titulo">Efetuar pagamento</h2>
-      <input type="hidden" id="idUtilizador" name="idUtilizador">
-      <div class="pagamento-formulario__grade">
+<form class="modal pagamento-formulario" id="form-pagamento">
+    <a class="modal__fechar" href="#" aria-label="Fechar modal">&times;</a>
+    <h2 class="modal__titulo">Efetuar pagamento</h2>
+    <input type="hidden" id="idUtilizador" name="idUtilizador">
+    <input type="hidden" id="idFactura" name="idFactura">
+    <div class="pagamento-formulario__grade">
         <div class="pagamento-formulario__campo">
-          <label for="metodo-pagamento">Método de pagamento</label>
-          <select class="campo" id="metodo-pagamento" name="metodo-pagamento" required>
-            <option value="" selected disabled>Selecione o método</option>
-            <option>MPESA</option>
-            <option>Emola</option>
-            <option>Transferência bancária</option>
-          </select>
+            <label for="metodo-pagamento">Método de pagamento</label>
+            <select class="campo" id="metodo-pagamento" name="metodo" required>
+                <option value="" selected disabled>Selecione o método</option>
+                <option value="MPESA">MPESA</option>
+                <option value="Emola">Emola</option>
+            </select>
         </div>
         <div class="pagamento-formulario__campo">
-          <label for="valor-pagamento">Valor (MT)</label>
-          <input class="campo" id="valor-pagamento" name="valor-pagamento" type="text" placeholder="Ex: 50.000,00" required>
+            <label for="valor-pagamento">Valor (MT)</label>
+            <input class="campo" id="valor-pagamento" name="valor" type="text" placeholder="Ex: 50.000,00" required readonly >
         </div>
         <div class="pagamento-formulario__campo">
-          <label for="tipo-pagamento">Tipo</label>
-          <select class="campo" id="tipo-pagamento" name="tipo-pagamento" required>
-            <option value="" selected disabled>Selecione o tipo</option>
-            <option>Água</option>
-            <option>Renda</option>
-          </select>
+            <label for="tipo-pagamento">Tipo</label>
+            <select class="campo" id="tipo-pagamento" name="tipo-pagamento" required>
+                <option value="" selected disabled>Selecione o tipo</option>
+                <option value="Água">Água</option>
+                <option value="Renda">Renda</option>
+            </select>
+<div class="pagamento-formulario__campo">
+    <label for="telefone-pagamento">Número de telefone</label>
+    <input  class="campo"  id="telefone-pagamento"  name="telefone"  type="tel"  placeholder="Ex: 84XXXXXXX"  required >
+</div>
         </div>
-      </div>
-      <div class="modal__acoes">
-        <button class="botao pagamento-formulario__botao" type="submit">Efetuar pagamento</button>
+    </div>
+    <div class="modal__acoes">
+        <button class="botao pagamento-formulario__botao" type="submit"> Efetuar pagamento </button>
         <a class="botao botao--claro" href="#">Cancelar</a>
-      </div>
-    </form>
+    </div>
+</form>
   </div>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

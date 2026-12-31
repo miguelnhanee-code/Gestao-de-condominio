@@ -2,6 +2,8 @@
 
 include_once(__DIR__ . "/../api/bd.php");
 include_once(__DIR__ . "/../Model/pagamentoModel.php");
+include_once(__DIR__ . "/../Model/facturaModel.php");
+
 
 class PagamentoController
 {
@@ -22,25 +24,33 @@ class PagamentoController
         }
     }
 
+
     public function criacaoPagamento($pagamento)
     {
         $this->pagamento = new Pagamento(
-            $pagamento['idPagamento'],
+            null,
             $pagamento['idFactura'],
             $pagamento['metodo'],
             $pagamento['valor'],
-            $pagamento['data_pagamento'],
-            $pagamento['estado'],
-            $pagamento['telefone'],
-            $pagamento['referencia'],
-            $pagamento['transacao']
+            date('Y-m-d'),
+            'Pago',
+            $pagamento['telefone'] ?? '',
+            $pagamento['referencia'] ?? '',
+            $pagamento['transacao'] ?? ''
         );
 
         if ($this->pagamento->save()) {
-            return msgReturn("Sucesso! Pagamento adicionado", 1);
+            $factura = Factura::getFactura($pagamento['idFactura']);
+
+            if ($factura != null) {
+                $factura->setEstado('Pago');
+                $factura->update();
+            }
+
+            return msgReturn("Sucesso! Pagamento efectuado", 1);
         }
 
-        return msgReturn("Erro! Não consegui adicionar pagamento", 0);
+        return msgReturn("Erro! Não consegui efectuar pagamento", 0);
     }
 
     public function edicaoPagamento($idPagamento, $pagamento)
